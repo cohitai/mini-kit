@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-kit support</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #667085; --line: #e3e6ea;
+    --accent: #2f6fed; --accent-soft: #e8efff; --user: #2f6fed; --user-text: #fff;
+    --bot: #ffffff; --tool: #f1f3f6; --warn: #b54708; --warn-soft: #fff4e5;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --panel: #161a20; --text: #e6e8eb; --muted: #98a2b3; --line: #262c35;
+      --accent: #6b9bff; --accent-soft: #1c2740; --user: #3a6fe0; --user-text: #fff;
+      --bot: #1b2028; --tool: #20262f; --warn: #fdb022; --warn-soft: #2f2310;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: grid; grid-template-columns: 300px 1fr; height: 100vh;
+  }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--line); padding: 20px;
+    display: flex; flex-direction: column; gap: 18px; overflow-y: auto;
+  }
+  h1 { font-size: 18px; margin: 0; }
+  h1 small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .04em; display: block; margin-bottom: 6px; }
+  input[type=text], select, textarea {
+    width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+  }
+  input[type=text] { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); padding: 8px 12px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+  .examples { display: flex; flex-direction: column; gap: 6px; }
+  .examples button { text-align: left; font-size: 13.5px; }
+  main { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  header { padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header .who { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; }
+  header .who code { color: var(--text); }
+  #log { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column;
+    gap: 16px; }
+  .empty { margin: auto; text-align: center; color: var(--muted); max-width: 420px; }
+  .msg { max-width: 760px; display: flex; flex-direction: column; gap: 6px; }
+  .msg.user { align-self: flex-end; align-items: flex-end; }
+  .bubble { padding: 11px 15px; border-radius: var(--radius); white-space: normal;
+    overflow-wrap: anywhere; }
+  .user .bubble { background: var(--user); color: var(--user-text);
+    border-bottom-right-radius: 4px; }
+  .bot .bubble { background: var(--bot); border: 1px solid var(--line);
+    border-bottom-left-radius: 4px; }
+  .bot .bubble p { margin: 0 0 8px; } .bot .bubble p:last-child { margin: 0; }
+  .bot .bubble ul { margin: 4px 0 8px; padding-left: 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+  .chip { border-radius: 999px; padding: 2px 10px; border: 1px solid var(--line);
+    background: var(--tool); color: var(--text); font-size: 12.5px; }
+  .chip.kb { background: var(--accent-soft); border-color: transparent; color: var(--accent);
+    cursor: pointer; }
+  .chip.esc { background: var(--warn-soft); color: var(--warn); border-color: transparent;
+    font-weight: 600; }
+  .chip code { font-size: 11.5px; color: var(--muted); }
+  a.cite { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 600;
+    background: var(--accent-soft); border-radius: 6px; padding: 0 5px; cursor: pointer; }
+  .typing { color: var(--muted); font-style: italic; }
+  .error .bubble { border-color: var(--warn); color: var(--warn); }
+  form#composer { border-top: 1px solid var(--line); background: var(--panel); padding: 14px 24px;
+    display: flex; gap: 10px; align-items: flex-end; }
+  form#composer textarea { resize: none; min-height: 44px; max-height: 160px; }
+  .attach { padding: 9px 11px; }
+  .shot { max-width: 220px; max-height: 260px; border-radius: 10px; display: block; margin-bottom: 6px;
+    border: 1px solid var(--line); }
+  #pending { display: flex; align-items: center; gap: 10px; padding: 10px 24px 0;
+    background: var(--panel); border-top: 1px solid var(--line); font-size: 13px;
+    color: var(--muted); }
+  #pending[hidden] { display: none; }
+  #pending img { height: 48px; border-radius: 6px; border: 1px solid var(--line); }
+  #pending + form#composer { border-top: 0; }
+  .chip.ok { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    color: var(--text); width: min(640px, 92vw); max-height: 80vh; padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog .head { display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  dialog .head h2 { font-size: 16px; margin: 0; }
+  dialog .body { padding: 4px 18px 14px; overflow-y: auto; max-height: calc(80vh - 60px);
+    font-size: 14px; }
+  dialog .body h3, .bot .bubble h3 { font-size: 14px; margin: 14px 0 4px; }
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; }
+    .examples { display: none; }
+    main { height: calc(100vh - 220px); }
+    #log, header, form#composer { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Mini-kit<small>Support agent demo</small></h1>
+  <div>
+    <label for="customer">Signed-in customer</label>
+    <input id="customer" type="text" spellcheck="false" autocomplete="off">
+    <p class="hint">Olist <code>customer_unique_id</code>. The order tools only see this
+      customer's orders.</p>
+  </div>
+  <div>
+    <label for="sample">Or pick a sample customer</label>
+    <select id="sample"><option value="">Loading…</option></select>
+  </div>
+  <button id="reset">New conversation</button>
+  <div>
+    <label>Try asking</label>
+    <div class="examples">
+      <button>Where is my order?</button>
+      <button>How long do I have to return an item?</button>
+      <button>My package arrived damaged, what can I do?</button>
+      <button>Can I pay in installments?</button>
+      <button>I want a refund, please get me a human.</button>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div class="who">Chatting as <code id="who"></code></div>
+    <a href="/docs" target="_blank" class="hint" style="margin:0">API docs</a>
+  </header>
+  <div id="log">
+    <div class="empty" id="empty">
+      <p><strong>Ask anything about orders, shipping, returns or payments.</strong></p>
+      <p>Each answer shows the help-center articles it cites and the tools the agent called.</p>
+    </div>
+  </div>
+  <div id="pending" hidden>
+    <img id="pending-img" alt="Screenshot to send">
+    <span id="pending-name"></span>
+    <button type="button" id="pending-clear" title="Remove the screenshot">✕</button>
+  </div>
+  <form id="composer">
+    <button type="button" class="attach" id="attach"
+      title="Attach an order screenshot (png, jpeg or webp, up to 5 MB)">📎</button>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <textarea id="input" rows="1" placeholder="Type a message…" autofocus></textarea>
+    <button class="primary" id="send">Send</button>
+  </form>
+</main>
+
+<dialog id="article">
+  <div class="head"><h2 id="art-title"></h2><button id="art-close">Close</button></div>
+  <div class="body" id="art-body"></div>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const log = $("#log"), input = $("#input"), customer = $("#customer"), sample = $("#sample");
+const TEST_CUSTOMER = "861eff4711a542e4b93843c6dd7febb0";
+let turns = [];
+let busy = false;
+let attached = null;  // data URL of the screenshot waiting to be sent
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Minimal markdown: paragraphs, ## headings, bullet lists, **bold**, *italic*, `code`, and
+// [kb:id] citation links. `unwrap` joins hard-wrapped lines (help-center articles).
+function render(text, unwrap = false) {
+  const inline = (s) => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<em>$2</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[kb:([a-z0-9-]+)\]/g, '<a class="cite" data-kb="$1">$1</a>');
+  const out = [];
+  for (const block of text.trim().split(/\n{2,}/)) {
+    let lines = block.split("\n");
+    if (/^#{1,3} /.test(lines[0])) {
+      out.push("<h3>" + inline(lines.shift().replace(/^#+ /, "")) + "</h3>");
+      if (!lines.length) continue;
+    }
+    if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) {
+      out.push("<ul>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*([-*]|\d+\.)\s+/, "")) + "</li>").join("") + "</ul>");
+    } else {
+      out.push("<p>" + lines.map(inline).join(unwrap ? " " : "<br>") + "</p>");
+    }
+  }
+  return out.join("");
+}
+
+function add(role, html, cls = "") {
+  $("#empty")?.remove();
+  const el = document.createElement("div");
+  el.className = `msg ${role} ${cls}`;
+  el.innerHTML = `<div class="bubble">${html}</div>`;
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+  return el;
+}
+
+function argsLabel(args) {
+  const parts = Object.entries(args || {}).map(([k, v]) => {
+    const s = typeof v === "string" ? v : JSON.stringify(v);
+    return `${k}=${s.length > 40 ? s.slice(0, 37) + "…" : s}`;
+  });
+  return parts.length ? ` <code>${esc(parts.join(", "))}</code>` : "";
+}
+
+function meta(res) {
+  const chips = [];
+  if (res.escalated) chips.push('<span class="chip esc">Handed to a human</span>');
+  for (const id of res.citations) chips.push(`<span class="chip kb" data-kb="${esc(id)}">📄 ${esc(id)}</span>`);
+  for (const s of res.steps) chips.push(`<span class="chip">🔧 ${esc(s.name)}${argsLabel(s.arguments)}</span>`);
+  const shot = res.screenshot;
+  if (shot) {
+    if (shot.trustworthy) chips.push('<span class="chip ok">🖼 Screenshot matches our records</span>');
+    else if (!shot.order_found) chips.push('<span class="chip esc">🖼 Screenshot not matched to your orders</span>');
+    else chips.push(`<span class="chip esc">🖼 Screenshot differs from our records: ${esc(shot.mismatched.join(", "))}</span>`);
+  }
+  if (!res.citations.length && !res.steps.length && !res.escalated && !shot)
+    chips.push('<span class="chip">No tools or citations</span>');
+  return `<div class="meta">${chips.join("")}</div>`;
+}
+
+async function send(text, image = null) {
+  if ((!text && !image) || busy) return;
+  setCustomer(customer.value.trim());  // an id typed but not yet confirmed starts a new conversation
+  const cid = current;
+  if (!cid) { customer.focus(); return; }
+  busy = true; $("#send").disabled = true;
+  const shotHtml = image ? `<img class="shot" src="${image}" alt="Attached screenshot">` : "";
+  add("user", shotHtml + (text ? esc(text).replace(/\n/g, "<br>") : ""));
+  const pending = add("bot", '<span class="typing">Thinking…</span>');
+  try {
+    const r = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ customer_id: cid, message: text, history: turns, image }),
+    });
+    if (!r.ok) throw new Error(`${r.status} ${r.statusText}: ${(await r.text()).slice(0, 300)}`);
+    const res = await r.json();
+    pending.querySelector(".bubble").innerHTML = render(res.answer || "(empty answer)");
+    pending.insertAdjacentHTML("beforeend", meta(res));
+    // The agent was told what the screenshot check found; keep that with the turn.
+    const said = res.screenshot ? `${text || "I sent a screenshot."}\n\n${res.screenshot.note}` : text;
+    turns.push({ role: "user", content: said }, { role: "assistant", content: res.answer });
+  } catch (e) {
+    pending.classList.add("error");
+    pending.querySelector(".bubble").textContent = `Request failed. ${e.message} (details in the terminal running make api)`;
+  } finally {
+    busy = false; $("#send").disabled = false;
+    log.scrollTop = log.scrollHeight;
+    input.focus();
+  }
+}
+
+function reset() {
+  turns = [];
+  clearAttachment();
+  log.innerHTML = '<div class="empty" id="empty"><p><strong>New conversation.</strong></p><p>Ask about orders, shipping, returns or payments.</p></div>';
+}
+
+// The customer the conversation belongs to. Not customer.value: on a typed or pasted id the
+// field already holds the new value when "change" fires.
+let current = "";
+
+function setCustomer(id) {
+  if (id === current) return;
+  current = id;
+  customer.value = id;
+  if (sample.value !== id) sample.value = "";
+  $("#who").textContent = id || "nobody";
+  store.set("minifin.customer", id);
+  reset();
+}
+
+async function openArticle(id) {
+  const r = await fetch(`/kb/${encodeURIComponent(id)}`);
+  if (!r.ok) return;
+  const a = await r.json();
+  $("#art-title").textContent = a.title;
+  $("#art-body").innerHTML = render(a.body, true);
+  $("#article").showModal();
+}
+
+$("#composer").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text && !attached) return;
+  input.value = ""; input.style.height = "";
+  const image = attached;
+  clearAttachment();
+  send(text, image);
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); }
+});
+input.addEventListener("input", () => {
+  input.style.height = ""; input.style.height = Math.min(input.scrollHeight, 160) + "px";
+});
+customer.addEventListener("change", () => setCustomer(customer.value.trim()));
+sample.addEventListener("change", () => { if (sample.value) setCustomer(sample.value); });
+$("#reset").addEventListener("click", reset);
+document.querySelectorAll(".examples button").forEach((b) => b.addEventListener("click", () => send(b.textContent)));
+for (const el of [log, $("#art-body")]) {
+  el.addEventListener("click", (e) => {
+    const kb = e.target.closest("[data-kb]");
+    if (kb) openArticle(kb.dataset.kb);
+  });
+}
+function clearAttachment() {
+  attached = null;
+  $("#file").value = "";
+  $("#pending").hidden = true;
+}
+$("#attach").addEventListener("click", () => $("#file").click());
+$("#pending-clear").addEventListener("click", clearAttachment);
+$("#file").addEventListener("change", () => {
+  const f = $("#file").files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { add("bot", "That image is over 5 MB. Please attach a smaller one.", "error"); clearAttachment(); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    attached = reader.result;
+    $("#pending-img").src = attached;
+    $("#pending-name").textContent = f.name;
+    $("#pending").hidden = false;
+    input.focus();
+  };
+  reader.readAsDataURL(f);
+});
+$("#art-close").addEventListener("click", () => $("#article").close());
+
+// Usable right away; the sample list fills in when (and if) the database answers.
+const start = store.get("minifin.customer") || TEST_CUSTOMER;
+current = customer.value = start;
+$("#who").textContent = start;
+
+(async () => {
+  let data = { default: TEST_CUSTOMER, customers: [] };
+  try {
+    const r = await fetch("/demo/customers");
+    if (r.ok) data = await r.json();
+  } catch {}
+  const opts = ['<option value="">Choose…</option>'];
+  if (data.default) opts.push(`<option value="${esc(data.default)}">Test customer · ${esc(data.default.slice(0, 8))}…</option>`);
+  for (const c of data.customers) {
+    if (c.customer_id === data.default) continue;
+    opts.push(`<option value="${esc(c.customer_id)}">${esc(c.city || "?")} · ${c.orders} orders · ${esc(c.customer_id.slice(0, 8))}…</option>`);
+  }
+  if (!data.customers.length) opts.push('<option disabled>(database not reachable)</option>');
+  sample.innerHTML = opts.join("");
+  const cur = customer.value.trim();
+  sample.value = [...sample.options].some((o) => o.value === cur) ? cur : "";
+})();
+</script>
+</body>
+</html>

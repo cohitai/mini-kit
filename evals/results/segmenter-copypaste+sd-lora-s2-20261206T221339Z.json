@@ -1,0 +1,114 @@
+{
+  "backbone": "nvidia/mit-b2",
+  "train": [
+    "copypaste",
+    "sd-lora"
+  ],
+  "size": [
+    768,
+    512
+  ],
+  "pixel_threshold": 0.5,
+  "n_train": 2889,
+  "best_val_dice": 0.8637,
+  "epochs": 15,
+  "minutes": 12.7,
+  "threshold": 3.170500723070901e-10,
+  "calib_scores": {
+    "p50": 6.737524774202974e-11,
+    "p95": 3.170500723070901e-10,
+    "max": 0.004851553123444319
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4956,
+      "val_dice": 0.7314,
+      "val_intact_score": 0.069
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3319,
+      "val_dice": 0.7748,
+      "val_intact_score": 0.0019
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1731,
+      "val_dice": 0.8101,
+      "val_intact_score": 0.0059
+    },
+    {
+      "epoch": 4,
+      "loss": 0.1451,
+      "val_dice": 0.8187,
+      "val_intact_score": 0.0143
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1308,
+      "val_dice": 0.8271,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.1209,
+      "val_dice": 0.8346,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1138,
+      "val_dice": 0.8384,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 8,
+      "loss": 0.1074,
+      "val_dice": 0.8494,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 9,
+      "loss": 0.1028,
+      "val_dice": 0.8492,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 10,
+      "loss": 0.1008,
+      "val_dice": 0.8539,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 11,
+      "loss": 0.0964,
+      "val_dice": 0.8573,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 12,
+      "loss": 0.0938,
+      "val_dice": 0.86,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 13,
+      "loss": 0.0917,
+      "val_dice": 0.8612,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 14,
+      "loss": 0.092,
+      "val_dice": 0.8637,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 15,
+      "loss": 0.0908,
+      "val_dice": 0.8632,
+      "val_intact_score": 0.0
+    }
+  ]
+}

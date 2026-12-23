@@ -1,0 +1,34 @@
+{
+  "v8": {
+    "label": "v8 (default)",
+    "note": "v7 plus real cases that need a person: real-customer sealed set 76.9% (72-81%) and catches 9 of the 15 needed hand-offs (v7: 2). Dev 91.8%. 21 Dec.",
+    "real": 76.9,
+    "handoffs": "9 of 15"
+  },
+  "v7": {
+    "label": "v7",
+    "note": "First trained on real customer messages: real-customer sealed set 80.3% (75-84%), but hands off only 2 of the 15 cases that need a person. 20 Dec.",
+    "real": 80.3,
+    "handoffs": "2 of 15"
+  },
+  "base": {
+    "label": "Base (no fine-tune)",
+    "note": "Qwen3-VL-8B as released, same prompt and tools: dev set 66.3%, real customers 11.2%. What the fine-tunes improve on.",
+    "real": 11.2
+  },
+  "v4": {
+    "label": "v4",
+    "note": "Dev set 82.0% (77-86%), real-customer sealed set 38.3%: the most careful with hand-offs. As served here (adapter, 14 Dec).",
+    "real": 38.3
+  },
+  "v5": {
+    "label": "v5 (experimental)",
+    "note": "Best on real customers: sealed set 47.5% (42-53%), dev set 82.7%. Does not recognise product photos (photo routing 0%).",
+    "real": 47.5
+  },
+  "v6": {
+    "label": "v6 (testing)",
+    "note": "Dev set 90.5% (87-93%), best on photos, mixed and unanswerable questions; real-customer sealed set 36.3%: hands off upset customers too often.",
+    "real": 36.3
+  }
+}

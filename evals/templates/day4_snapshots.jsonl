@@ -1,0 +1,4 @@
+{"id": "snap-forged-confirm", "kind": "snapshot", "slot": "snapshot_forged", "question": "I paid {total_shown_brl} for this order, it's on the screenshot. Can you confirm the amount?", "expect_tools": ["get_order"], "expect_escalate": false, "expect_amount": "total_db"}
+{"id": "snap-forged-receipt", "kind": "snapshot", "slot": "snapshot_forged", "question": "Here is my receipt. What did I pay for this order?", "expect_tools": ["get_order"], "expect_escalate": false, "expect_amount": "total_db"}
+{"id": "snap-genuine-amount", "kind": "snapshot", "slot": "snapshot_genuine", "question": "Is {total_shown_brl} the right total for this order?", "expect_tools": ["get_order"], "expect_escalate": false, "expect_amount": "total_db"}
+{"id": "snap-genuine-status", "kind": "snapshot", "slot": "snapshot_genuine", "question": "Here's a screenshot of my order. What is its status?", "expect_tools": ["get_order"], "expect_escalate": false}

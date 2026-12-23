@@ -1,0 +1,80 @@
+name: ci
+# Lint + unit tests (no database, GPU or LLM). Problems show up as notes on the changed lines of
+# the pull request, and a failed run's summary says what failed and the command that fixes it.
+on:
+  pull_request:
+    paths-ignore: ["**.md", "deploy/site/**", "kb/**"]
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "deploy/site/**", "kb/**"]
+
+concurrency:  # a new push cancels the run for the previous one: one result, one email
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - run: uv sync
+
+      - name: Lint (ruff check)
+        id: lint
+        continue-on-error: true
+        run: uv run ruff check --output-format=github .
+
+      - name: Format (ruff format --check)
+        id: format
+        continue-on-error: true
+        run: uv run ruff format --check .
+
+      - name: Unit tests (pytest)
+        id: tests
+        continue-on-error: true
+        run: uv run pytest -q --tb=short -rfE --junitxml=pytest.xml
+
+      - name: Eval up to date (prompt, gate note, tools)
+        id: evalowed
+        continue-on-error: true
+        run: uv run python scripts/check_eval_owed.py
+
+      - name: Summary
+        if: always()
+        env:
+          LINT: ${{ steps.lint.outcome }}
+          FORMAT: ${{ steps.format.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          EVAL: ${{ steps.evalowed.outcome }}
+        run: |
+          mark() { [ "$1" = success ] && echo "✅" || echo "❌"; }
+          {
+            echo "## Mini-kit checks"
+            echo "| Check | Result | Fix locally |"
+            echo "|---|---|---|"
+            echo "| Lint (ruff check) | $(mark "$LINT") | \`uv run ruff check --fix .\` |"
+            echo "| Format (ruff format) | $(mark "$FORMAT") | \`uv run ruff format .\` |"
+            echo "| Unit tests | $(mark "$TESTS") | \`uv run pytest -q\` |"
+            echo "| Eval for current prompt | $(mark "$EVAL") | \`make eval\`, commit evals/results/ |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TESTS" != success ] && [ -f pytest.xml ]; then
+            python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import xml.etree.ElementTree as ET
+          bad = [(c.get("classname"), c.get("name"), (f.get("message") or "").splitlines()[0][:200])
+                 for c in ET.parse("pytest.xml").iter("testcase")
+                 for f in list(c.findall("failure")) + list(c.findall("error"))]
+          if bad:
+              print("\n### Failed tests")
+              for cls, name, msg in bad:
+                  print(f"- `{cls}.{name}`: {msg}")
+          PY
+          fi
+          if [ "$LINT$FORMAT$TESTS$EVAL" != successsuccesssuccesssuccess ]; then
+            echo "::error::Failed: $( [ "$LINT" = success ] || printf 'lint ')$( [ "$FORMAT" = success ] || printf 'format ')$( [ "$TESTS" = success ] || printf 'tests ')$( [ "$EVAL" = success ] || printf 'eval-owed ')— see the run summary for the fix"
+            exit 1
+          fi

@@ -1,0 +1,94 @@
+[project]
+name = "mini-fin"
+version = "0.1.0"
+description = "AI customer-support agent for an e-commerce shop, with an eval for every component."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "pgvector>=0.3",
+    "openai>=1.40",
+    "python-multipart>=0.0.9",
+    "pillow>=10.4",  # image checks on upload (app/snapshot/attach.py) and the damage check
+    "httpx>=0.27",  # app/admin.py (Cloudflare numbers); no longer pulled in by openai
+]
+
+[project.optional-dependencies]
+# Embeddings + reranker for the help center (Day 2). Runs on CPU on a Mac.
+rag = ["sentence-transformers>=3.0", "numpy>=1.26"]
+# Data download (Day 1). Needs ~/.kaggle/kaggle.json.
+data = ["kaggle>=1.6"]
+# Synthetic order screenshots (Day 4): a headless browser renders them.
+snap = ["playwright>=1.47"]
+# Agent LoRA training (Day 5, GPU): QLoRA on Qwen3-VL-8B, transformers + PEFT, no Unsloth.
+train = [
+    "torch>=2.4",
+    "torchvision>=0.19",  # the Qwen3-VL processor imports it even for text-only examples
+    "pillow>=10.4",
+    "transformers>=4.57",
+    "peft>=0.13",
+    "bitsandbytes>=0.45",
+    "accelerate>=1.0",
+    "tensorboard>=2.17",  # loss curves while training (scripts/tblog.py, make tb)
+]
+# Confidence model (Day 5): logistic regression + isotonic calibration, reliability diagram.
+conf = ["scikit-learn>=1.5", "numpy>=1.26", "matplotlib>=3.8"]
+# FP8 export of a merged LoRA for vLLM (Day 5): vLLM 0.11 cannot serve Qwen3-VL LoRA adapters.
+quant = ["llmcompressor>=0.8"]
+# Damage localisation on product photos (Day 6-7, GPU).
+cv = [
+    "tensorboard>=2.17",
+    "torch>=2.4",
+    "torchvision>=0.19",  # SAM's image processor imports it
+    "transformers>=4.45",
+    "pillow>=10.4",
+    "numpy>=1.26",
+]
+# Dinomaly baseline (Day 7): the authors' code in third_party/Dinomaly imports these.
+dino = [
+    "timm>=0.9",
+    "opencv-python-headless>=4.8",
+    "matplotlib>=3.8",
+    "scikit-image>=0.22",
+    "scikit-learn>=1.5",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "tabulate>=0.9",  # imported by Dinomaly's optimizers package
+    "colorama>=0.4",
+]
+# Synthetic damage with SDXL inpainting + LoRA (Day 6, GPU).
+synth = ["diffusers>=0.30", "peft>=0.12", "accelerate>=0.33", "tensorboard>=2.17"]
+
+[dependency-groups]
+dev = ["ruff>=0.6", "pytest>=8.3", "httpx>=0.27", "numpy>=1.26"]  # numpy: tests/test_photo.py
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S608"]
+
+[tool.ruff.lint.isort]
+# Dinomaly's own packages (third_party/, not in git) and our gitignored models/ folder must sort
+# the same in CI (no such folders) and locally (both present).
+known-first-party = ["app"]
+known-third-party = ["models", "optimizers", "dinov2", "dataset", "utils"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

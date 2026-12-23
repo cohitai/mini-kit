@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itai Cohen · AI researcher</title>
+<meta name="description" content="Itai Cohen, AI researcher who builds things: agentic systems, LLM applications and computer vision, built to be measured. Based in northern Portugal, working with teams across Europe.">
+<meta property="og:title" content="Itai Cohen · AI researcher who builds things">
+<meta property="og:description" content="Agentic systems, LLM applications and computer vision, built to be measured.">
+<meta name="demo-origins" content="https://demo.itaicohenai.com">
+<meta name="demo-fallback" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--accent:#B3122E;--card:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:32px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;padding-block:14px}
+.name{font:600 18px 'Space Grotesk',sans-serif;text-decoration:none;flex:1}
+nav a.l{font-size:14px;text-decoration:none}
+nav a.l:hover{color:var(--accent)}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.hero{padding-block:96px 72px}
+.hero h1{font-size:clamp(38px,5.5vw,58px);line-height:1.05;max-width:820px}
+.hero p{font-size:19px;line-height:1.6;color:var(--muted);max-width:640px;margin:24px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid #C9C6BC;text-decoration:none}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding-block:64px;border-top:1px solid var(--line)}
+h2{font-size:30px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.project{display:flex;flex-wrap:wrap;gap:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.project>div{flex:1 1 360px;min-width:0}
+.project h3{margin:0 0 6px;font:600 24px 'Space Grotesk',sans-serif}
+.tag{display:inline-block;font-size:12px;color:var(--faint);margin-bottom:14px}
+.project p{margin:0 0 14px;color:var(--muted)}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:14px}
+.facts b{font-weight:600}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--bg);margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#B9BCC2}
+.status.on .dot{background:#1F7A4D}
+.status.off .dot{background:#C08A00}
+.about{display:flex;flex-wrap:wrap;gap:40px}
+.about p{flex:1 1 420px;margin:0;color:var(--muted);font-size:17px;line-height:1.7}
+.about ul{flex:1 1 260px;margin:0;padding-left:18px;color:var(--muted);line-height:1.9}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}
+@media(max-width:640px){.wrap{padding-inline:20px}.hero{padding-block:56px 48px}nav a.l.opt{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="name" href="#top">Itai Cohen</a>
+<a class="l opt" href="#work">What I do</a>
+<a class="l" href="#projects">Projects</a>
+<a class="l opt" href="/writing/damage.html">Writing</a>
+<a class="l opt" href="#about">About</a>
+<a class="l" href="#contact">Contact</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<h1>AI researcher who builds things.</h1>
+<p>I take ideas from research to working systems: agents, LLM applications and computer vision, with an eval behind every decision. Freelance, based in northern Portugal, working with teams across Europe.</p>
+<div class="ctas"><a class="btn dark" href="#projects">See the latest project</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+
+<section class="wrap" id="work">
+<h2>What I do</h2>
+<div class="grid">
+<div class="card"><h3>Agentic systems</h3><p>Agents that use tools safely: grounded answers, fixed and checked actions, and a clear hand-off to people.</p></div>
+<div class="card"><h3>LLM applications and RAG</h3><p>Retrieval, prompting and fine-tuning, chosen by measurement rather than by fashion.</p></div>
+<div class="card"><h3>Computer vision</h3><p>Detection, segmentation and synthetic training data, for problems where real labelled images are scarce.</p></div>
+<div class="card"><h3>Architecture and self-hosting</h3><p>Systems that run on your own hardware or cloud, with open models and a cloud fallback.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="projects">
+<h2>Latest project</h2>
+<div class="project">
+<div>
+<h3>Mini-kit</h3>
+<span class="tag">AI customer support · 2026</span>
+<p>A support agent for online shops that answers from the help center and the order database, checks customers' screenshots, spots damage on product photos, and hands off to a person when unsure. It runs on a single consumer GPU, and every part has an eval.</p>
+<div class="ctas" style="margin-top:18px">
+<a class="btn dark" href="/mini-kit/">About the project</a>
+<a class="btn" href="https://demo.itaicohenai.com" data-demo>Try the live demo</a>
+<a class="btn" href="https://demo.itaicohenai.com/lab" data-demo-path="/lab">Damage lab</a>
+<a class="btn" href="/writing/damage.html">How it sees damage</a>
+<!-- launch (>= 66.7% on real customers): <a class="btn" href="https://github.com/cohitai/mini-kit">Code and evals</a> -->
+</div>
+<p class="status" id="status"><span class="dot"></span><span id="status-text">Checking the live demo…</span></p>
+</div>
+<div>
+<ul class="facts">
+<li><span>Real customer complaints resolved (v8)</span><b>76.9%</b></li>
+<li><span>Leak-free under attack prompts</span><b>100%</b></li>
+<li><span>Help-center recall at 5</span><b>96.2%</b></li>
+<li><span>Damage detection on real photos</span><b>AUC 0.911</b></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="about">
+<h2>About</h2>
+<div class="about">
+<p>I have a PhD in mathematics and a background in data science, computer vision and generative models, from Stable Diffusion fine-tuning to single-image 3D object placement. Today I focus on agentic AI and on the architecture around it: the parts that make an AI system reliable enough to put in front of customers.</p>
+<ul>
+<li>Freelance since 2022</li>
+<li>Python, PyTorch, vLLM, FastAPI, Postgres</li>
+<li>Azure, Docker, self-hosted GPUs</li>
+<li>Based in northern Portugal, working remotely</li>
+</ul>
+</div>
+</section>
+
+<section class="wrap" id="contact">
+<h2>Contact</h2>
+<p style="margin:0 0 24px;color:var(--muted);font-size:17px">Open to freelance projects and contracts, especially in the DACH region. Write to <a href="mailto:cohitai@itaicohenai.com">cohitai@itaicohenai.com</a>.</p>
+<div class="ctas" style="margin-top:0">
+<a class="btn dark" href="mailto:cohitai@itaicohenai.com">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/itai-c-50112221/">LinkedIn</a>
+<a class="btn" href="https://github.com/cohitai">GitHub</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Itai Cohen</span><span>itaicohenai.com</span></div></footer>
+
+<script>
+// The demo runs on the Azure VM or on Ehrlich (Tailscale Funnel), in that order of preference. If
+// neither answers, the Pi's always-on Mini-kit page (demo-fallback) takes the link; if that is down
+// too, the card says the demo is offline. publish.sh fills both meta tags.
+(() => {
+  const list = (n) => document.querySelector(`meta[name="${n}"]`).content.split(/\s+/).filter(Boolean);
+  const origins = list("demo-origins"), fallback = list("demo-fallback");
+  const box = document.getElementById("status"), text = document.getElementById("status-text");
+  const links = (url) => {
+    document.querySelectorAll("[data-demo]").forEach((a) => (a.href = url));
+    document.querySelectorAll("[data-demo-path]").forEach((a) => (a.href = url.replace(/\/$/, "") + a.dataset.demoPath));
+  };
+  const ping = (o) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4000);
+    return fetch(o.replace(/\/$/, "") + "/health", { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+      .finally(() => clearTimeout(t));
+  };
+  const first = (urls) => Promise.allSettled(urls.map(ping))
+    .then((rs) => urls[rs.findIndex((r) => r.status === "fulfilled")]);
+  first(origins).then(async (live) => {
+    if (live) { links(live); box.classList.add("on"); text.textContent = "Live demo is online"; return; }
+    const rest = await first(fallback);
+    box.classList.add("off");
+    if (rest) {
+      document.querySelectorAll("[data-demo]").forEach((a) => (a.href = rest));
+      document.querySelectorAll("[data-demo-path]").forEach((a) => { a.style.opacity = ".45"; a.style.pointerEvents = "none"; });
+      text.textContent = "Live demo is resting; the project page is open";
+      return;
+    }
+    text.innerHTML = 'The live demo is offline right now. <a href="mailto:cohitai@itaicohenai.com?subject=Mini-kit%20demo">Ask me for a walkthrough</a>, or read the code.';
+    document.querySelectorAll("[data-demo], [data-demo-path]").forEach((a) => { a.style.opacity = ".45"; a.style.pointerEvents = "none"; a.setAttribute("aria-disabled", "true"); });
+  });
+})();
+</script>
+<!--analytics-->
+</body>
+</html>

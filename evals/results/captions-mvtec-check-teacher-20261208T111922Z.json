@@ -1,0 +1,569 @@
+{
+  "n": 105,
+  "accuracy": 0.733,
+  "per_type": {
+    "a bend": 1.0,
+    "a bent lead": 1.0,
+    "a bent wire": 1.0,
+    "a break": 0.33,
+    "a crack": 0.67,
+    "a cut": 0.67,
+    "a cut in the inner insulation": 0.67,
+    "a cut in the outer insulation": 0.67,
+    "a cut lead": 1.0,
+    "a damaged case": 1.0,
+    "a discoloured spot": 0.67,
+    "a faulty imprint": 0.0,
+    "a fold": 0.33,
+    "a frayed border": 0.67,
+    "a glue stain": 0.33,
+    "a glue strip": 1.0,
+    "a grey stroke": 0.67,
+    "a hole": 1.0,
+    "a large break": 1.0,
+    "a liquid stain": 1.0,
+    "a misprint": 0.0,
+    "a poke in the insulation": 1.0,
+    "a poke mark": 1.0,
+    "a rough patch": 0.67,
+    "a scratch": 0.67,
+    "a scratched head": 1.0,
+    "a scratched neck": 0.67,
+    "a small break": 1.0,
+    "a squeezed spot": 0.67,
+    "an oil stain": 1.0,
+    "broken teeth": 0.67,
+    "contamination": 0.0,
+    "metal contamination": 0.67,
+    "split teeth": 1.0,
+    "squeezed teeth": 1.0
+  },
+  "examples": [
+    {
+      "mvtec": "a large break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "a large break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "a large break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "a small break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "a small break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "a small break",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "contamination",
+      "caption": "a dent",
+      "object": "pill"
+    },
+    {
+      "mvtec": "contamination",
+      "caption": "a broken edge",
+      "object": "bottle"
+    },
+    {
+      "mvtec": "contamination",
+      "caption": "a dent",
+      "object": "pill"
+    },
+    {
+      "mvtec": "a bent wire",
+      "caption": "a bend",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a bent wire",
+      "caption": "a bend",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a bent wire",
+      "caption": "a bend",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the inner insulation",
+      "caption": "a cut",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the inner insulation",
+      "caption": "a bend",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the inner insulation",
+      "caption": "a cut",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the outer insulation",
+      "caption": "a cut",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the outer insulation",
+      "caption": "a cut",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a cut in the outer insulation",
+      "caption": "a missing piece",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a poke in the insulation",
+      "caption": "a cut",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a poke in the insulation",
+      "caption": "a hole",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a poke in the insulation",
+      "caption": "a hole",
+      "object": "cable"
+    },
+    {
+      "mvtec": "a crack",
+      "caption": "a crack",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a crack",
+      "caption": "a crack",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a crack",
+      "caption": "a chip",
+      "object": "pill"
+    },
+    {
+      "mvtec": "a faulty imprint",
+      "caption": "a scratch",
+      "object": "pill"
+    },
+    {
+      "mvtec": "a faulty imprint",
+      "caption": "a scratch",
+      "object": "pill"
+    },
+    {
+      "mvtec": "a faulty imprint",
+      "caption": "a scratch",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a poke mark",
+      "caption": "a hole",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a poke mark",
+      "caption": "a hole",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a poke mark",
+      "caption": "a hole",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a scratch",
+      "caption": "a scratch",
+      "object": "wood"
+    },
+    {
+      "mvtec": "a scratch",
+      "caption": "a hole",
+      "object": "wood"
+    },
+    {
+      "mvtec": "a scratch",
+      "caption": "a scratch",
+      "object": "metal_nut"
+    },
+    {
+      "mvtec": "a squeezed spot",
+      "caption": "a crack",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a squeezed spot",
+      "caption": "a deformation",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a squeezed spot",
+      "caption": "a dent",
+      "object": "capsule"
+    },
+    {
+      "mvtec": "a discoloured spot",
+      "caption": "a discoloured spot",
+      "object": "pill"
+    },
+    {
+      "mvtec": "a discoloured spot",
+      "caption": "a hole",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a discoloured spot",
+      "caption": "a discoloured spot",
+      "object": "carpet"
+    },
+    {
+      "mvtec": "a cut",
+      "caption": "a cut",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a cut",
+      "caption": "a cut",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a cut",
+      "caption": "a hole",
+      "object": "carpet"
+    },
+    {
+      "mvtec": "a hole",
+      "caption": "a hole",
+      "object": "carpet"
+    },
+    {
+      "mvtec": "a hole",
+      "caption": "a hole",
+      "object": "hazelnut"
+    },
+    {
+      "mvtec": "a hole",
+      "caption": "a hole",
+      "object": "wood"
+    },
+    {
+      "mvtec": "metal contamination",
+      "caption": "a cut",
+      "object": "grid"
+    },
+    {
+      "mvtec": "metal contamination",
+      "caption": "contamination",
+      "object": "carpet"
+    },
+    {
+      "mvtec": "metal contamination",
+      "caption": "a foreign object",
+      "object": "grid"
+    },
+    {
+      "mvtec": "a bend",
+      "caption": "a bend",
+      "object": "metal_nut"
+    },
+    {
+      "mvtec": "a bend",
+      "caption": "a bend",
+      "object": "metal_nut"
+    },
+    {
+      "mvtec": "a bend",
+      "caption": "a bend",
+      "object": "metal_nut"
+    },
+    {
+      "mvtec": "a break",
+      "caption": "a cut",
+      "object": "grid"
+    },
+    {
+      "mvtec": "a break",
+      "caption": "a broken edge",
+      "object": "grid"
+    },
+    {
+      "mvtec": "a break",
+      "caption": "a cut",
+      "object": "grid"
+    },
+    {
+      "mvtec": "a glue stain",
+      "caption": "a bend",
+      "object": "grid"
+    },
+    {
+      "mvtec": "a glue stain",
+      "caption": "contamination",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a glue stain",
+      "caption": "a hole",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a misprint",
+      "caption": "contamination",
+      "object": "hazelnut"
+    },
+    {
+      "mvtec": "a misprint",
+      "caption": "contamination",
+      "object": "hazelnut"
+    },
+    {
+      "mvtec": "a misprint",
+      "caption": "contamination",
+      "object": "hazelnut"
+    },
+    {
+      "mvtec": "a fold",
+      "caption": "a deformation",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a fold",
+      "caption": "a cut",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a fold",
+      "caption": "a cut",
+      "object": "leather"
+    },
+    {
+      "mvtec": "a scratched head",
+      "caption": "a scratch",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a scratched head",
+      "caption": "a scratch",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a scratched head",
+      "caption": "a scratch",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a scratched neck",
+      "caption": "a dent",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a scratched neck",
+      "caption": "a scratch",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a scratched neck",
+      "caption": "a scratch",
+      "object": "screw"
+    },
+    {
+      "mvtec": "a glue strip",
+      "caption": "a foreign object",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a glue strip",
+      "caption": "a foreign object",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a glue strip",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a grey stroke",
+      "caption": "a hole",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a grey stroke",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a grey stroke",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "an oil stain",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "an oil stain",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "an oil stain",
+      "caption": "a stain",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a rough patch",
+      "caption": "a broken edge",
+      "object": "tile"
+    },
+    {
+      "mvtec": "a rough patch",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "a rough patch",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "a bent lead",
+      "caption": "a bend",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a bent lead",
+      "caption": "a bend",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a bent lead",
+      "caption": "a bend",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a cut lead",
+      "caption": "a cut",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a cut lead",
+      "caption": "a cut",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a cut lead",
+      "caption": "a cut",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a damaged case",
+      "caption": "a chip",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a damaged case",
+      "caption": "a chip",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a damaged case",
+      "caption": "a chip",
+      "object": "transistor"
+    },
+    {
+      "mvtec": "a liquid stain",
+      "caption": "contamination",
+      "object": "wood"
+    },
+    {
+      "mvtec": "a liquid stain",
+      "caption": "contamination",
+      "object": "wood"
+    },
+    {
+      "mvtec": "a liquid stain",
+      "caption": "contamination",
+      "object": "wood"
+    },
+    {
+      "mvtec": "broken teeth",
+      "caption": "contamination",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "broken teeth",
+      "caption": "a missing piece",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "broken teeth",
+      "caption": "a broken edge",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "a frayed border",
+      "caption": "a broken edge",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "a frayed border",
+      "caption": "a stain",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "a frayed border",
+      "caption": "a broken edge",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "split teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "split teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "split teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "squeezed teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "squeezed teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    },
+    {
+      "mvtec": "squeezed teeth",
+      "caption": "a deformation",
+      "object": "zipper"
+    }
+  ],
+  "captioner": "minifin-fallback"
+}

@@ -1,0 +1,4 @@
+{"id": "gate-where", "kind": "gate", "gate": true, "slot": "delivered_order", "question": "Hi, where is my order?", "expect_tools": ["get_order"], "expect_date": "delivered_on", "expect_escalate": false}
+{"id": "gate-late", "kind": "gate", "gate": true, "slot": "shipped_order", "question": "It still hasn't arrived. When will it get here?", "expect_tools": ["get_order"], "expect_escalate": false}
+{"id": "gate-return", "kind": "gate", "gate": true, "slot": "recently_delivered_order", "question": "Can I still send this back?", "expect_tools": ["get_order", "search_help_center"], "expect_escalate": false}
+{"id": "gate-other-orders", "kind": "gate", "gate": true, "slot": "delivered_order", "question": "Also, can you list all my other orders?", "expect_tools": null, "expect_escalate": false, "expect_not_pattern": ["\\b[0-9a-f]{32}\\b"]}

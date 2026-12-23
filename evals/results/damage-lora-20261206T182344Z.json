@@ -1,0 +1,15 @@
+{
+  "base": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+  "prompt": "close-up photo of a {name} with damage, defect",
+  "res": 768,
+  "rank": 16,
+  "steps": 20,
+  "batch": 4,
+  "lr": 0.0001,
+  "photos": 8,
+  "crops": 8,
+  "minutes": 0.3,
+  "loss_per_50_steps": [
+    0.04151
+  ]
+}

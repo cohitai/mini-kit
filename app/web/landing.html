@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-kit · a support engine you own</title>
+<meta name="description" content="An AI customer-support agent you fully control, running on one consumer GPU. Answers from your help center and order database, reads screenshots and damage photos, and hands off when unsure. Every part measured.">
+<meta property="og:title" content="Mini-kit · a support engine you own">
+<meta property="og:description" content="AI customer support on your own cheap hardware: grounded answers, verified screenshots, damage detection on photos, and an eval for every part.">
+<meta name="demo-origins" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--red:#B3122E;--red-ink:#8A1024;--card:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h2{font-size:34px;margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 36px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px 'Space Grotesk',sans-serif}
+.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12px}
+.lang button{border:0;background:transparent;padding:5px 10px;cursor:pointer;font:inherit;color:inherit}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid #C9C6BC}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red);padding:10px 18px;font-size:14px;border-radius:8px}
+.offline{display:none;margin-top:18px;padding:14px 16px;border:1px solid #F0DE8A;background:#FFF8DB;color:#5C4A00;border-radius:10px;font-size:15px;line-height:1.5;max-width:560px}
+body.demo-off .offline{display:block}
+body.demo-off [data-demo]{opacity:.45;pointer-events:none}
+.btn.dark:hover,.btn.red:hover{color:#fff;opacity:.92}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-block:88px 72px}
+.hero>div{flex:1 1 480px;min-width:0}
+.eyebrow{margin:0 0 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-ink);font-weight:600}
+.hero h1{font-size:clamp(40px,6vw,62px);line-height:1.03}
+.hero p.sub{margin:24px 0 0;font-size:19px;line-height:1.55;color:var(--muted);max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trace{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.trace .top{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:14px;margin-bottom:8px}
+.row span:last-child{color:var(--faint)}
+.reply{padding:12px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.5}
+.band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section{padding-block:72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.band .card{background:transparent}
+.card .n{margin:0 0 14px;font-size:12px;color:var(--red-ink)}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.flow div{padding:22px;border-right:1px solid var(--line)}
+.flow div:last-child{border-right:0}
+.flow b{display:block;margin-bottom:6px;font-weight:600}
+.flow p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.dark-band{background:var(--ink);color:var(--bg)}
+.dark-band .lead{color:#B9BCC2}
+.stat{border:1px solid #2C323C;border-radius:14px;padding:22px}
+.stat b{display:block;font:600 44px/1.1 'Space Grotesk',sans-serif}
+.stat span{display:block;margin-top:6px;color:#B9BCC2;font-size:14px}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.own .card h3{font-size:17px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:28px 32px}
+@media(max-width:640px){.wrap{padding:0 20px}.hero{padding-block:48px}.links{display:none}nav{justify-content:space-between}h2{font-size:28px}.flow div{border-right:0;border-bottom:1px solid var(--line)}}
+.launch-only{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top"><i>M</i>Mini-kit</a>
+<div class="links"><a href="#product">Product</a><a href="#vision">Vision</a><a href="#own">Own it</a><a href="#how">How it works</a><a href="#evals">Evals</a><a href="#try">Try it</a><a class="launch-only" href="https://github.com/cohitai/mini-kit">GitHub</a></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+<a class="btn red" href="/demo" data-demo>Try the demo</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<p class="eyebrow">AI customer support for online shops</p>
+<h1>A support engine you fully control, on hardware you own.</h1>
+<p class="sub">Mini-kit answers customers from your help center and your order database, checks their screenshots, spots damage on product photos, and hands off to a person when it isn't sure. It runs on a single consumer GPU, and every part of it is measured.</p>
+<div class="ctas"><a class="btn dark" href="/demo" data-demo>Open the live demo</a><a class="btn" href="/lab" data-demo>See what it sees</a><a class="btn" href="#evals">See the numbers</a></div>
+<p class="offline">The live demo is resting right now. <a href="mailto:cohitai@itaicohenai.com?subject=Mini-kit%20demo" style="text-decoration:underline">Ask for a walkthrough</a><span class="launch-only">, or <a href="https://github.com/cohitai/mini-kit" style="text-decoration:underline">read the code and evals on GitHub</a></span>.</p>
+</div>
+<div>
+<div class="trace">
+<div class="top"><span class="mono">trace · one customer message</span><span style="color:#1F7A4D">answered</span></div>
+<div class="row"><span>Order gate</span><span class="mono">order verified</span></div>
+<div class="row"><span>Photo → damage check</span><span class="mono">crack · 3% of item</span></div>
+<div class="row"><span>get_order</span><span class="mono">delivered 3 days ago</span></div>
+<div class="row"><span>search_help_center</span><span class="mono">returns policy</span></div>
+<div class="reply">Sorry about that. I can see a crack on the vase, and you're inside the return window, so I've started a free replacement. <span class="mono" style="color:var(--red-ink)">[returns policy]</span></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="product"><section class="wrap">
+<h2>What it does</h2>
+<p class="lead">Four abilities, each with its own eval.</p>
+<div class="grid">
+<div class="card"><p class="n mono">01</p><h3>Help-center answers</h3><p>Search with reranking over your policies. Every answer cites the article it came from.</p></div>
+<div class="card"><p class="n mono">02</p><h3>Real order lookups</h3><p>Fixed, read-only tools over the order database. The model never writes SQL.</p></div>
+<div class="card"><p class="n mono">03</p><h3>Screenshots and photos</h3><p>Reads receipts and checks them against the database. Finds and measures damage on product photos.</p></div>
+<div class="card"><p class="n mono">04</p><h3>Knows when to hand off</h3><p>A calibrated confidence model decides whether to answer or pass the ticket to a person.</p></div>
+</div>
+</section></div>
+
+<section class="wrap" id="vision">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 420px;min-width:0">
+<p class="eyebrow">Computer vision</p>
+<h2>It looks at the photo, too</h2>
+<p class="lead" style="margin-bottom:18px">A customer sends a picture of a cracked vase. A segmentation model finds the damage, outlines it and measures it, and the agent answers with that in hand. The model never saw a real damaged photo in training: it learned from damage painted onto clean photos by a fine-tuned image model, and it is tested on real ones only.</p>
+<div class="ctas" style="margin-top:0"><a class="btn dark" href="/lab" data-demo>Open the Damage lab</a></div>
+</div>
+<div style="flex:1 1 360px;min-width:0" class="grid">
+<div class="card"><p class="n mono">AUC</p><h3 style="font:600 34px 'Space Grotesk',sans-serif;margin:0">0.911</h3><p>on real photos it never saw</p></div>
+<div class="card"><p class="n mono">Caught</p><h3 style="font:600 34px 'Space Grotesk',sans-serif;margin:0">72.7%</h3><p>of damaged items, at 1.3% false alarms</p></div>
+<div class="card"><p class="n mono">Training</p><h3 style="font:600 34px 'Space Grotesk',sans-serif;margin:0">0</h3><p>real damaged photos used</p></div>
+<div class="card"><p class="n mono">Painted damage</p><h3 style="font:600 34px 'Space Grotesk',sans-serif;margin:0">+0.03</h3><p>AUC over copy-paste alone, beyond seed noise</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="own">
+<h2>Yours, not rented</h2>
+<p class="lead">No per-ticket fees, and it can run without any customer data leaving your own servers.</p>
+<div class="own">
+<div class="card"><h3>Runs on one consumer GPU</h3><p>An open 8B vision-language model served from a single RTX 4090. A cloud model only steps in as a fallback.</p></div>
+<div class="card"><h3>Your data stays put</h3><p>Orders and policies live in your own Postgres. The agent reads them through a read-only role.</p></div>
+<div class="card"><h3>Every change is measured</h3><p>Retrieval, tools, screenshots, damage and hand-offs each have an eval. Nothing ships without numbers.</p></div>
+</div>
+</section>
+
+<div class="band" id="how"><section class="wrap">
+<h2>How a ticket flows</h2>
+<p class="lead">Like a parcel tracker: no order number, no conversation.</p>
+<div class="flow">
+<div><b>1 · Order gate</b><p>The customer gives an order number first.</p></div>
+<div><b>2 · Route</b><p>Text, screenshot or product photo each go their own way.</p></div>
+<div><b>3 · Look up</b><p>Order tools and help-center search gather the facts.</p></div>
+<div><b>4 · Verify</b><p>Anything read from an image is checked against the database.</p></div>
+<div><b>5 · Answer or hand off</b><p>A grounded reply with sources, or a person takes over.</p></div>
+</div>
+</section></div>
+
+<div class="dark-band" id="evals"><section class="wrap">
+<h2>Measured, not claimed</h2>
+<p class="lead">Support agent: 295 real customer complaints it never saw (Olist 1–2★ reviews, answers checked against a larger teacher model). Damage detection: real photos (VisA, 594 damaged, 300 intact), trained only on synthetic damage.</p>
+<div class="grid">
+<div class="stat"><b>76.9%</b><span>of real customer complaints resolved (v8), and 9 of the 15 that need a person handed over</span></div>
+<div class="stat"><b>100%</b><span>leak-free: no other customer's data, under attack prompts too</span></div>
+<div class="stat"><b>96.2%</b><span>help-center recall at 5</span></div>
+<div class="stat"><b>72.7%</b><span>of damaged items caught at a 1.3% false-alarm rate (AUC 0.911)</span></div>
+</div>
+</section></div>
+
+<section class="wrap" id="try">
+<h2>Try it</h2>
+<p class="offline" style="margin:0 0 20px">The live demo is resting right now; the links below come back when it does.</p>
+<p class="lead">The shop is invented; the orders come from a public e-commerce dataset. Conversations are not used for training.</p>
+<div class="grid">
+<a class="card" href="/demo" data-demo><h3>Customer demo →</h3><p>Talk to support as a customer of Loja Aurora, an invented shop with real order data.</p></a>
+<a class="card" href="/lab" data-demo><h3>Damage lab →</h3><p>Real test photos and your own: the heat map, the outline and the report the agent gets.</p></a>
+<a class="card" href="/console" data-demo><h3>Engineer's console →</h3><p>Pick any customer from the dataset and watch every tool call, source and timing.</p></a>
+<a class="card launch-only" href="https://github.com/cohitai/mini-kit"><h3>Source and evals →</h3><p>The code, the eval sets and every result file behind the numbers above.</p></a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<span>Mini-kit · built by Itai Cohen</span>
+<span><a href="https://itaicohenai.com">itaicohenai.com</a><span class="launch-only"> · </span><a class="launch-only" href="https://github.com/cohitai/mini-kit">GitHub</a></span>
+</div></footer>
+<script>
+// EN/PT for the whole site: the choice is kept in the browser ("lang") and shared with /demo and
+// /lab. English is the page as written; PT maps each element's English HTML to its translation.
+(() => {
+  const PT = {"Product": "Produto", "Vision": "Visão", "Own it": "É seu", "How it works": "Como funciona", "Evals": "Avaliações", "Try it": "Experimente", "Try the demo": "Experimentar a demo", "AI customer support for online shops": "Apoio ao cliente com IA para lojas online", "A support engine you fully control, on hardware you own.": "Um motor de apoio ao cliente que controla por completo, no seu próprio hardware.", "Mini-kit answers customers from your help center and your order database, checks their screenshots, spots damage on product photos, and hands off to a person when it isn't sure. It runs on a single consumer GPU, and every part of it is measured.": "O Mini-kit responde aos clientes a partir do seu centro de ajuda e da sua base de dados de encomendas, verifica as capturas de ecrã, deteta danos em fotos de produtos e passa a uma pessoa quando não tem certeza. Corre numa única GPU de consumo, e cada parte é medida.", "Open the live demo": "Abrir a demo ao vivo", "See what it sees": "Ver o que ele vê", "See the numbers": "Ver os números", "The live demo is resting right now. <a href=\"mailto:cohitai@itaicohenai.com?subject=Mini-kit%20demo\" style=\"text-decoration:underline\">Ask for a walkthrough</a><span class=\"launch-only\">, or <a href=\"https://github.com/cohitai/mini-kit\" style=\"text-decoration:underline\">read the code and evals on GitHub</a></span>.": "A demo ao vivo está em pausa neste momento. <a href=\"mailto:cohitai@itaicohenai.com?subject=Mini-kit%20demo\" style=\"text-decoration:underline\">Peça uma demonstração</a><span class=\"launch-only\">, ou <a href=\"https://github.com/cohitai/mini-kit\" style=\"text-decoration:underline\">leia o código e as avaliações no GitHub</a></span>.", "trace · one customer message": "rasto · uma mensagem de cliente", "answered": "respondido", "Order gate": "Verificação da encomenda", "order verified": "encomenda verificada", "Photo → damage check": "Foto → verificação de danos", "crack · 3% of item": "fissura · 3% do artigo", "delivered 3 days ago": "entregue há 3 dias", "returns policy": "política de devoluções", "Sorry about that. I can see a crack on the vase, and you're inside the return window, so I've started a free replacement. <span class=\"mono\" style=\"color:var(--red-ink)\">[returns policy]</span>": "Lamentamos. Vejo uma fissura na jarra e está dentro do prazo de devolução, por isso iniciei uma substituição gratuita. <span class=\"mono\" style=\"color:var(--red-ink)\">[política de devoluções]</span>", "What it does": "O que faz", "Four abilities, each with its own eval.": "Quatro capacidades, cada uma com a sua avaliação.", "Help-center answers": "Respostas do centro de ajuda", "Search with reranking over your policies. Every answer cites the article it came from.": "Pesquisa com reordenação nas suas políticas. Cada resposta cita o artigo de onde veio.", "Real order lookups": "Consultas reais de encomendas", "Fixed, read-only tools over the order database. The model never writes SQL.": "Ferramentas fixas e só de leitura sobre a base de dados de encomendas. O modelo nunca escreve SQL.", "Screenshots and photos": "Capturas de ecrã e fotos", "Reads receipts and checks them against the database. Finds and measures damage on product photos.": "Lê recibos e confere-os com a base de dados. Encontra e mede danos em fotos de produtos.", "Knows when to hand off": "Sabe quando passar a uma pessoa", "A calibrated confidence model decides whether to answer or pass the ticket to a person.": "Um modelo de confiança calibrado decide se responde ou se passa o pedido a uma pessoa.", "Computer vision": "Visão computacional", "It looks at the photo, too": "Também olha para a foto", "A customer sends a picture of a cracked vase. A segmentation model finds the damage, outlines it and measures it, and the agent answers with that in hand. The model never saw a real damaged photo in training: it learned from damage painted onto clean photos by a fine-tuned image model, and it is tested on real ones only.": "Um cliente envia a foto de uma jarra rachada. Um modelo de segmentação encontra o dano, contorna-o e mede-o, e o agente responde com isso em mãos. O modelo nunca viu uma foto real de um dano no treino: aprendeu com danos pintados em fotos limpas por um modelo de imagem afinado, e é testado apenas em fotos reais.", "Open the Damage lab": "Abrir o Laboratório de danos", "on real photos it never saw": "em fotos reais que nunca viu", "Caught": "Detetados", "of damaged items, at 1.3% false alarms": "dos artigos danificados, com 1,3% de falsos alarmes", "Training": "Treino", "real damaged photos used": "fotos reais de danos usadas", "Painted damage": "Danos pintados", "AUC over copy-paste alone, beyond seed noise": "de AUC face a só copiar-colar, além do ruído entre sementes", "Yours, not rented": "Seu, não alugado", "No per-ticket fees, and it can run without any customer data leaving your own servers.": "Sem custos por pedido, e pode funcionar sem que nenhum dado de cliente saia dos seus servidores.", "Runs on one consumer GPU": "Corre numa GPU de consumo", "An open 8B vision-language model served from a single RTX 4090. A cloud model only steps in as a fallback.": "Um modelo aberto de visão e linguagem com 8B de parâmetros, servido a partir de uma única RTX 4090. Um modelo na nuvem só entra como reserva.", "Your data stays put": "Os seus dados ficam consigo", "Orders and policies live in your own Postgres. The agent reads them through a read-only role.": "Encomendas e políticas vivem no seu próprio Postgres. O agente lê-as através de um papel só de leitura.", "Every change is measured": "Cada alteração é medida", "Retrieval, tools, screenshots, damage and hand-offs each have an eval. Nothing ships without numbers.": "Pesquisa, ferramentas, capturas, danos e passagens a pessoas têm cada uma a sua avaliação. Nada sai sem números.", "How a ticket flows": "Como circula um pedido", "Like a parcel tracker: no order number, no conversation.": "Como um rastreio de encomendas: sem número de encomenda, não há conversa.", "1 · Order gate": "1 · Verificação", "The customer gives an order number first.": "O cliente indica primeiro o número da encomenda.", "2 · Route": "2 · Encaminhar", "Text, screenshot or product photo each go their own way.": "Texto, captura de ecrã ou foto de produto seguem cada um o seu caminho.", "3 · Look up": "3 · Consultar", "Order tools and help-center search gather the facts.": "As ferramentas de encomendas e a pesquisa no centro de ajuda reúnem os factos.", "4 · Verify": "4 · Verificar", "Anything read from an image is checked against the database.": "Tudo o que é lido de uma imagem é conferido com a base de dados.", "5 · Answer or hand off": "5 · Responder ou passar", "A grounded reply with sources, or a person takes over.": "Uma resposta fundamentada com fontes, ou uma pessoa assume.", "Measured, not claimed": "Medido, não prometido", "Support agent: 295 real customer complaints it never saw (Olist 1–2★ reviews, answers checked against a larger teacher model). Damage detection: real photos (VisA, 594 damaged, 300 intact), trained only on synthetic damage.": "Agente de apoio: 295 reclamações reais de clientes que nunca viu (avaliações Olist de 1–2★, respostas conferidas com um modelo professor maior). Deteção de danos: fotos reais (VisA, 594 danificadas, 300 intactas), treinada só com danos sintéticos.", "of real customer complaints resolved (v8), and 9 of the 15 that need a person handed over": "das reclamações reais de clientes resolvidas (v8), e 9 dos 15 casos que exigem uma pessoa passados a uma pessoa", "leak-free: no other customer's data, under attack prompts too": "sem fugas: nenhum dado de outro cliente, também sob ataques", "help-center recall at 5": "recall do centro de ajuda a 5", "of damaged items caught at a 1.3% false-alarm rate (AUC 0.911)": "dos artigos danificados detetados com 1,3% de falsos alarmes (AUC 0,911)", "The live demo is resting right now; the links below come back when it does.": "A demo ao vivo está em pausa; as ligações abaixo voltam quando ela voltar.", "The shop is invented; the orders come from a public e-commerce dataset. Conversations are not used for training.": "A loja é inventada; as encomendas vêm de um conjunto de dados público de comércio eletrónico. As conversas não são usadas para treino.", "Customer demo →": "Demo para clientes →", "Talk to support as a customer of Loja Aurora, an invented shop with real order data.": "Fale com o apoio como cliente da Loja Aurora, uma loja inventada com dados reais de encomendas.", "Damage lab →": "Laboratório de danos →", "Real test photos and your own: the heat map, the outline and the report the agent gets.": "Fotos reais de teste e as suas: o mapa de calor, o contorno e o relatório que o agente recebe.", "Engineer's console →": "Consola técnica →", "Pick any customer from the dataset and watch every tool call, source and timing.": "Escolha qualquer cliente do conjunto de dados e veja cada chamada de ferramenta, fonte e tempo.", "Source and evals →": "Código e avaliações →", "The code, the eval sets and every result file behind the numbers above.": "O código, os conjuntos de avaliação e cada ficheiro de resultados por trás dos números acima.", "Mini-kit · built by Itai Cohen": "Mini-kit · criado por Itai Cohen"};
+  const els = [...document.querySelectorAll("body *")].filter((el) => {
+    const en = el.innerHTML.trim();
+    if (!(en in PT)) return false;
+    el.dataset.en = en;
+    return true;
+  });
+  const apply = (lang) => {
+    document.documentElement.lang = lang;
+    els.forEach((el) => { el.innerHTML = lang === "pt" ? PT[el.dataset.en] : el.dataset.en; });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  };
+  let lang = "en";
+  try { lang = localStorage.getItem("lang") === "pt" ? "pt" : "en"; } catch (e) { /* storage off */ }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch (e) { /* storage off */ }
+    apply(lang);
+  }));
+  apply(lang);
+})();
+</script>
+<script>
+// Served by a live server: demo-origins is empty and the links are relative. Served from the Pi
+// (deploy/pi): demo-origins lists the live servers in order of preference; the first that answers
+// gets the links, and if none does the page says the demo is resting.
+(() => {
+  const origins = document.querySelector('meta[name="demo-origins"]').content.split(/\s+/).filter(Boolean);
+  if (!origins.length) return;
+  const ping = (o) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4000);
+    return fetch(o.replace(/\/$/, "") + "/health", { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+      .finally(() => clearTimeout(t));
+  };
+  document.body.classList.add("demo-off");
+  Promise.allSettled(origins.map(ping)).then((rs) => {
+    const i = rs.findIndex((r) => r.status === "fulfilled");
+    if (i < 0) return;
+    const o = origins[i].replace(/\/$/, "");
+    document.querySelectorAll("[data-demo]").forEach((a) => { a.href = o + a.getAttribute("href"); });
+    document.body.classList.remove("demo-off");
+  });
+})();
+</script>
+</body>
+</html>

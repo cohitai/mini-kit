@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "method": "sd-lora",
+    "n": 1197,
+    "kept": 868,
+    "kept_share": 0.7251,
+    "dropped_not_visible": 329,
+    "inspector_false_alarm_outside": 318,
+    "kept_share_by_object": {
+      "candle": 0.94,
+      "capsules": 0.082,
+      "cashew": 0.84,
+      "chewinggum": 0.99,
+      "fryum": 0.65,
+      "macaroni1": 0.79,
+      "macaroni2": 0.34,
+      "pcb1": 0.58,
+      "pcb2": 0.86,
+      "pcb3": 0.71,
+      "pcb4": 0.92,
+      "pipe_fryum": 0.98
+    }
+  }
+}

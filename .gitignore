@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+models/
+.terraform/
+*.tfstate*
+terraform.tfvars
+third_party/
+evals/.checkpoint*.json
+
+# TensorBoard curves (scripts/tblog.py, make tb)
+runs/
+logs/

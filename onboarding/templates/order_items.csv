@@ -1,0 +1,5 @@
+order_id,line,product_id,product_name,category,quantity,unit_price,shipping_cost
+MS-260001,1,SKU-77,Ceramic vase (white),home,1,24.90,3.50
+MS-260001,2,SKU-12,Linen napkins (set of 4),kitchen,2,9.95,0.00
+MS-260002,1,SKU-301,Desk lamp,lighting,1,39.00,4.95
+MS-260003,1,SKU-77,Ceramic vase (white),home,1,24.90,3.50

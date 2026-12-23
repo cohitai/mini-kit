@@ -1,0 +1,17 @@
+# SITE_ADDRESS: the Azure DNS name, later also the custom domain (comma-separated).
+{$SITE_ADDRESS} {
+	encode gzip
+	request_body {
+		max_size 8MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# The API docs stay private.
+	@private path /docs /redoc /openapi.json
+	respond @private 404
+	reverse_proxy api:8000
+}

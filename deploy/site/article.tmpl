@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Itai Cohen</title>
+<meta name="description" content="{lede}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{lede}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{url}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--accent:#B3122E;--card:#FFFFFF}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif}}
+a{{color:inherit}}
+.wrap{{max-width:760px;margin:0 auto;padding-inline:32px}}
+header{{border-bottom:1px solid var(--line)}}
+nav{{display:flex;align-items:center;gap:24px;padding-block:14px;max-width:1040px;margin:0 auto;padding-inline:32px}}
+.name{{font:600 18px 'Space Grotesk',sans-serif;text-decoration:none;flex:1}}
+nav a.l{{font-size:14px;text-decoration:none}}
+nav a.l:hover{{color:var(--accent)}}
+article{{padding-block:64px 48px}}
+.kicker{{font-size:13px;color:var(--faint);margin:0 0 12px}}
+h1,h2{{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em}}
+h1{{font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 20px}}
+h2{{font-size:26px;margin:48px 0 12px}}
+article>p:first-of-type{{font-size:20px;color:var(--muted)}}
+p,li{{color:#2A2F38}}
+li{{margin-bottom:8px}}
+code{{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px}}
+.table{{overflow-x:auto;margin:20px 0}}
+table{{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px}}
+th,td{{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}}
+th{{font-weight:600;background:var(--bg)}}
+.ctas{{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}}
+.btn{{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid #C9C6BC;text-decoration:none}}
+.btn.dark{{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+footer{{border-top:1px solid var(--line);font-size:13px;color:var(--faint)}}
+footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}}
+article img{{max-width:100%;height:auto;border-radius:8px}}
+@media(max-width:640px){{.wrap,nav{{padding-inline:20px}}article{{padding-block:40px}}}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="name" href="/">Itai Cohen</a>
+<a class="l" href="/#projects">Projects</a>
+<a class="l" href="/#contact">Contact</a>
+</nav></header>
+<main class="wrap"><article>
+<p class="kicker">{kicker}</p>
+{body}
+<div class="ctas">
+<a class="btn dark" href="https://demo.itaicohenai.com/lab">Try the Damage lab</a>
+<a class="btn" href="https://github.com/cohitai/mini-kit">Code and evals</a>
+</div>
+</article></main>
+<footer><div class="wrap"><span>Itai Cohen · <a href="mailto:cohitai@itaicohenai.com">cohitai@itaicohenai.com</a></span><a href="/">itaicohenai.com</a></div></footer>
+<!--analytics-->
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Serve the public demo from Ehrlich instead of the Azure VM ($0). Reuses the local stack
+# (`make up`: Postgres, LiteLLM, and vLLM when the GPU is free) and adds only the API, in the
+# same image as on Azure, on 127.0.0.1:8100. Tailscale Funnel publishes that port over HTTPS.
+#   deploy/home/serve.sh up | down | status
+name: veneres-home
+
+services:
+  api:
+    restart: unless-stopped
+    build: ../..
+    network_mode: host  # reaches Postgres (:5432) and LiteLLM (:4000) on localhost
+    env_file: ../../.env
+    environment:
+      PG_HOST: 127.0.0.1
+      LLM_BASE_URL: http://127.0.0.1:4000/v1
+      # Public demo caps, as on Azure.
+      RATE_PER_MINUTE: "6"
+      RATE_PER_DAY: "60"
+      RATE_GLOBAL_PER_DAY: "1500"
+      ENABLE_DAMAGE_CV: "true"   # the segmenter runs on CPU in the container (models/ is mounted)
+    command: ["uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8100",
+              "--proxy-headers", "--forwarded-allow-ips", "127.0.0.1"]
+    volumes:
+      - ../../models:/srv/models:ro
+      - ../../data/demo:/srv/data/demo:ro   # demo receipt and photos (make_demo_assets.py)

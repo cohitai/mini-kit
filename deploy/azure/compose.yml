@@ -1,0 +1,68 @@
+# Production stack on the Azure VM: Caddy (HTTPS) -> API -> LiteLLM -> home 4090 / OpenRouter.
+# Run from the repo root on the VM: docker compose -f deploy/azure/compose.yml up -d --build
+# /opt/veneres/.env is written by deploy/azure/fetch-env.sh from env.prod + Key Vault secrets.
+name: veneres
+
+x-env: &env
+  env_file: /opt/veneres/.env
+
+services:
+  postgres:
+    <<: *env
+    restart: unless-stopped
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${PG_DB:-minifin}
+      POSTGRES_USER: ${PG_USER:-minifin}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?run fetch-env.sh first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../../db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-minifin} -d ${PG_DB:-minifin}"]
+      interval: 5s
+      retries: 20
+
+  litellm:
+    <<: *env
+    restart: unless-stopped
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: ["/bin/sh", "/config/entrypoint.sh"]
+    volumes:
+      - ../litellm:/config:ro
+
+  api:
+    <<: *env
+    restart: unless-stopped
+    build: ../..
+    environment:
+      PG_HOST: postgres
+      LLM_BASE_URL: http://litellm:4000/v1
+    volumes:
+      - ../../models:/srv/models:ro
+      - ../../data/demo:/srv/data/demo:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:  # the app must answer /health, not just have started (the image has no curl)
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      start_period: 90s
+      retries: 3
+
+  caddy:
+    restart: unless-stopped
+    image: caddy:2
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  pgdata:
+  caddy_data:

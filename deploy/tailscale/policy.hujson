@@ -1,0 +1,20 @@
+// Paste into Tailscale admin → Access controls.
+// The cloud host (Azure VM) may reach only the vLLM port on the 4090; nothing else crosses the tailnet.
+{
+  "tagOwners": {
+    "tag:cloud": ["autogroup:admin"],
+    "tag:gpu": ["autogroup:admin"],
+  },
+  "acls": [
+    {"action": "accept", "src": ["tag:cloud"], "dst": ["tag:gpu:8001"]},
+    {"action": "accept", "src": ["autogroup:admin"], "dst": ["*:*"]},
+  ],
+  "ssh": [
+    {"action": "check", "src": ["autogroup:admin"], "dst": ["tag:cloud", "tag:gpu"], "users": ["root", "autogroup:nonroot"]},
+  ],
+  // Fails the policy save if someone widens access by mistake.
+  "tests": [
+    {"src": "tag:cloud", "accept": ["tag:gpu:8001"], "deny": ["tag:gpu:22", "tag:gpu:5432", "tag:gpu:3000"]},
+    {"src": "tag:gpu", "deny": ["tag:cloud:22", "tag:cloud:5432", "tag:cloud:4000"]},
+  ],
+}

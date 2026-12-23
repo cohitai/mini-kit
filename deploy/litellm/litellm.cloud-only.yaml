@@ -1,0 +1,10 @@
+# No GPU yet: the app's "minifin" model is served by FALLBACK_MODEL directly.
+# FALLBACK_MODEL picks the provider by prefix: openrouter/<id> or anthropic/<id> (Mac dev),
+# bedrock/<id> (AWS). entrypoint.sh fills in a default when it is empty.
+model_list:
+  - model_name: minifin
+    litellm_params:
+      model: os.environ/FALLBACK_MODEL
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

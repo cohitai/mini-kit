@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage lab · Mini-kit</title>
+<meta name="description" content="See what Mini-kit's vision model sees: a damage segmenter trained only on synthetic damage, tested on real photos. Try the gallery or your own photo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--red:#B3122E;--red-ink:#8A1024;--card:#FFFFFF;--ok:#1F7A4D;--ok-bg:#E6F4EC;--bad-bg:#FBE9EC;--warn-bg:#FFF8DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:28px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px 'Space Grotesk',sans-serif;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.links{display:flex;gap:20px;font-size:14px;flex:1}
+.links a{text-decoration:none}.links a:hover{color:var(--red)}
+.links a.on{color:var(--red);font-weight:500}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.intro{padding-block:44px 24px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.intro h1{font-size:clamp(32px,4.5vw,46px);line-height:1.08}
+.intro p{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:620px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:600 22px 'Space Grotesk',sans-serif}
+.stat span{font-size:12px;color:var(--faint)}
+.lab{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;gap:18px;padding-bottom:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:16px;margin-bottom:4px}
+.panel .hint{margin:0 0 12px;font-size:12.5px;color:var(--faint)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:560px;overflow:auto}
+.thumb{position:relative;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;aspect-ratio:3/2;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--ink)}
+.thumb .dot{position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
+.dot.ok{background:var(--ok)}.dot.miss{background:var(--red)}
+.upload{display:block;width:100%;margin-top:12px;padding:11px;border:1px dashed #B9B5A8;border-radius:10px;background:var(--bg);font:inherit;font-weight:500;cursor:pointer}
+.upload:hover{border-color:var(--ink)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--faint);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.stage{position:relative;background:#111;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:420px}
+.stage img{display:block;max-width:100%;max-height:560px}
+.stage .layer{position:absolute;pointer-events:none}
+.stage .empty{color:#bbb;padding:40px;text-align:center}
+.busy{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:none;align-items:center;justify-content:center;font-weight:500}
+.busy.on{display:flex}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.toggle{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:3px}
+.caption{margin-top:10px;font-size:13px;color:var(--faint)}
+.verdict{border-radius:10px;padding:12px 14px;font-weight:600;font-size:16px;margin-bottom:12px}
+.verdict.hit{background:var(--bad-bg);color:var(--red-ink)}
+.verdict.none{background:var(--ok-bg);color:var(--ok)}
+.verdict.off{background:var(--warn-bg);color:#5C4A00}
+.verdict small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px;margin:0}
+.rows dt{color:var(--faint)}.rows dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#E8E6DF,#F2C14E 55%,#B3122E);margin:14px 0 4px}
+.meter i{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+.meter b{position:absolute;top:-6px;width:2px;height:20px;background:#fff;outline:1px solid var(--ink)}
+.meter-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint)}
+.note{margin-top:14px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--muted)}
+.note b{display:block;color:var(--ink);font-weight:600;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.zoom{margin-top:14px;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.zoom img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bad-bg);color:var(--red-ink);margin-bottom:4px}
+.zoom p{margin:0;font-size:13px;color:var(--muted)}
+.zoom small{display:block;margin-top:4px;font-size:11.5px;color:var(--faint)}
+.prob{height:8px;border-radius:4px;background:#E8E6DF;margin:12px 0 4px;overflow:hidden}
+.prob i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#F2C14E,#B3122E)}
+.truth{margin-top:12px;font-size:13px;padding:8px 12px;border-radius:8px}
+.truth.ok{background:var(--ok-bg);color:var(--ok)}.truth.miss{background:var(--bad-bg);color:var(--red-ink)}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;font-weight:500}
+pre{background:#14181F;color:#E8E6DF;border-radius:8px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;white-space:pre-wrap;word-break:break-all}
+.learn{padding-block:8px 48px}
+.learn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
+.learn .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.learn .card h3{margin:0 0 6px;font-size:16px}
+.learn .card p{margin:0;color:var(--muted);font-size:14px}
+.learn img{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:16px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12px}
+.lang button{border:0;background:transparent;padding:5px 10px;cursor:pointer;font:inherit;color:inherit}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px}
+@media(max-width:1060px){.lab{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(6,1fr);max-height:none}}
+@media(max-width:640px){.wrap{padding-inline:16px}.gallery{grid-template-columns:repeat(4,1fr)}.links{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/"><i>M</i>Mini-kit</a>
+<div class="links"><a href="/">Product</a><a href="/demo">Support demo</a><a class="on" href="/lab">Damage lab</a><a href="/#evals">Evals</a></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+</nav></div></header>
+
+<main class="wrap">
+<section class="intro">
+<div>
+<h1>See what Mini-kit sees</h1>
+<p>When a customer sends a photo of a broken item, a segmentation model looks for the damage. It never saw a real damaged photo in training: it learned from damage we painted onto clean photos. Here it works on real ones.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>0.911</b><span>AUC on real photos</span></div>
+<div class="stat"><b>72.7%</b><span>caught at 1.3% false alarms</span></div>
+<div class="stat"><b>0</b><span>real damaged photos in training</span></div>
+</div>
+</section>
+
+<section class="lab">
+<div class="panel">
+<h2>Real test photos</h2>
+<p class="hint" id="gallery-hint">Random picks, one damaged and one intact per object. The model never saw them.</p>
+<div class="gallery" id="gallery"></div>
+<div class="legend"><span><i class="dot ok" style="position:static;display:inline-block"></i><span>model right</span></span><span><i class="dot miss" style="position:static;display:inline-block"></i><span>model wrong</span></span></div>
+<button class="upload" id="upload" type="button">Upload your own photo</button>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<p class="hint" style="margin-top:8px">Works best on objects like these: candles, circuit boards, capsules, pasta, nuts, gum. Your photo is checked and not stored.</p>
+</div>
+
+<div>
+<div class="stage" id="stage"><div class="empty">Pick a photo on the left, or upload your own.</div><div class="busy" id="busy">Looking for damage…</div></div>
+<div class="toggles">
+<label class="toggle"><input type="checkbox" id="t-heat" checked><span class="sw" style="background:linear-gradient(90deg,#F2C14E,#E0262A)"></span><span>Heat map</span></label>
+<label class="toggle"><input type="checkbox" id="t-outline" checked><span class="sw" style="background:#DC2626"></span><span>Model's outline</span></label>
+<label class="toggle" id="truth-toggle"><input type="checkbox" id="t-truth" checked><span class="sw" style="background:#16A34A"></span><span>Real damage (ground truth)</span></label>
+</div>
+<p class="caption" id="caption"></p>
+</div>
+
+<div class="panel" id="report">
+<h2>Report</h2>
+<p class="hint">What the segmenter returns, and what the support agent is told.</p>
+<div id="report-body"><p class="hint">No photo yet.</p></div>
+<details><summary>Use the API</summary>
+<pre id="curl"></pre>
+<pre id="json">{}</pre>
+</details>
+</div>
+</section>
+
+<section class="learn">
+<h2>How it learned without real damage</h2>
+<div class="grid">
+<div class="card"><h3>1 · Clean photos</h3><p>Ordinary photos of intact products, the kind every shop already has.</p></div>
+<div class="card"><h3>2 · Painted damage</h3><p>Real defects copied onto them, and new damage painted by an image model (SDXL inpainting, fine-tuned with a LoRA). A quality check drops paintings the damage is not visible in.</p></div>
+<div class="card"><h3>3 · Tested on real photos only</h3><p>Painted damage taught a segmenter; it is judged only on real damaged photos it never saw. Painted damage added +0.03 AUC beyond seed noise, and an equal-size control shows it is the new damage, not more data.</p></div>
+</div>
+<img id="pairs" alt="Clean source photo, the same photo with painted damage, and the damage mask, side by side for several products" hidden>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Mini-kit · built by Itai Cohen</span><span>Photos: VisA (Zou et al., ECCV 2022, CC BY 4.0) · <a href="https://www.itaicohenai.com">itaicohenai.com</a></span></div></footer>
+
+<script>
+const PT = {"Product": "Produto", "Support demo": "Demo de apoio", "Damage lab": "Laboratório de danos", "Evals": "Avaliações", "See what Mini-kit sees": "Veja o que o Mini-kit vê", "When a customer sends a photo of a broken item, a segmentation model looks for the damage. It never saw a real damaged photo in training: it learned from damage we painted onto clean photos. Here it works on real ones.": "Quando um cliente envia a foto de um artigo partido, um modelo de segmentação procura o dano. Nunca viu uma foto real de um dano no treino: aprendeu com danos que pintámos em fotos limpas. Aqui trabalha com fotos reais.", "AUC on real photos": "AUC em fotos reais", "caught at 1.3% false alarms": "detetados com 1,3% de falsos alarmes", "real damaged photos in training": "fotos reais de danos no treino", "Real test photos": "Fotos reais de teste", "Random picks, one damaged and one intact per object. The model never saw them.": "Escolhidas ao acaso, uma danificada e uma intacta por objeto. O modelo nunca as viu.", "model right": "modelo certo", "model wrong": "modelo errado", "Upload your own photo": "Carregar a sua foto", "Works best on objects like these: candles, circuit boards, capsules, pasta, nuts, gum. Your photo is checked and not stored.": "Funciona melhor com objetos como estes: velas, placas de circuito, cápsulas, massa, frutos secos, pastilhas. A sua foto é verificada e não é guardada.", "Pick a photo on the left, or upload your own.": "Escolha uma foto à esquerda, ou carregue a sua.", "Heat map": "Mapa de calor", "Model's outline": "Contorno do modelo", "Real damage (ground truth)": "Dano real (verdade de referência)", "Report": "Relatório", "What the segmenter returns, and what the support agent is told.": "O que o segmentador devolve, e o que é dito ao agente de apoio.", "No photo yet.": "Ainda sem foto.", "Use the API": "Usar a API", "How it learned without real damage": "Como aprendeu sem danos reais", "1 · Clean photos": "1 · Fotos limpas", "Ordinary photos of intact products, the kind every shop already has.": "Fotos normais de produtos intactos, das que qualquer loja já tem.", "2 · Painted damage": "2 · Danos pintados", "Real defects copied onto them, and new damage painted by an image model (SDXL inpainting, fine-tuned with a LoRA). A quality check drops paintings the damage is not visible in.": "Defeitos reais copiados para elas, e danos novos pintados por um modelo de imagem (SDXL inpainting, afinado com uma LoRA). Um controlo de qualidade descarta as pinturas em que o dano não se vê.", "3 · Tested on real photos only": "3 · Testado só em fotos reais", "Painted damage taught a segmenter; it is judged only on real damaged photos it never saw. Painted damage added +0.03 AUC beyond seed noise, and an equal-size control shows it is the new damage, not more data.": "Os danos pintados ensinaram um segmentador; é avaliado apenas em fotos reais de danos que nunca viu. Os danos pintados acrescentaram +0,03 de AUC além do ruído entre sementes, e um controlo do mesmo tamanho mostra que é o dano novo, não mais dados.", "Mini-kit · built by Itai Cohen": "Mini-kit · criado por Itai Cohen"};
+const DYN = {"Looking for damage…": "À procura de danos…", "clearly intact": "claramente intacto", "threshold": "limiar", "certain": "certo", "Damage check unavailable": "Verificação de danos indisponível", "The server isn't running the model right now.": "O servidor não está a correr o modelo agora.", "Damage found": "Dano encontrado", "of the photo": "da foto", "Possible damage": "Possível dano", "below the bar for a clear finding; a person would take a look": "abaixo da fasquia para uma conclusão clara; uma pessoa veria", "No clear damage": "Sem dano claro", "score below the threshold": "pontuação abaixo do limiar", "calibrated probability of damage (half of the photos sent assumed damaged)": "probabilidade calibrada de dano (assume-se que metade das fotos enviadas tem dano)", "No description available.": "Sem descrição disponível.", "Close-up of the outlined region, described by the vision-language model.": "Ampliação da região contornada, descrita pelo modelo de visão e linguagem (em inglês).", "This photo is really damaged": "Esta foto tem mesmo dano", "This photo is really intact": "Esta foto está mesmo intacta", "the model is right": "o modelo acertou", "the model is wrong here": "o modelo erra aqui", "Score": "Pontuação", "Threshold": "Limiar", "Damaged area": "Área danificada", "Where": "Onde", "Model": "Modelo", "Time": "Tempo", "s on CPU": "s no CPU", "What the support agent is told": "O que é dito ao agente de apoio (em inglês)", "real VisA test photo · result computed by the same model": "foto real de teste VisA · resultado calculado pelo mesmo modelo", "That photo is larger than 5 MB.": "Essa foto tem mais de 5 MB.", "Your photo · checked live": "A sua foto · verificada ao vivo", "Couldn't check that photo": "Não foi possível verificar essa foto", "The gallery isn't set up on this server yet; upload a photo instead.": "A galeria ainda não está configurada neste servidor; carregue antes uma foto.", "Random picks, one damaged and one intact per object, never seen in training. The model gets": "Escolhidas ao acaso, uma danificada e uma intacta por objeto, nunca vistas no treino. O modelo acerta", "of": "de", "right.": ".", "minor": "ligeiro", "major": "grave", "upper": "em cima", "lower": "em baixo", "middle": "ao meio", "left": "à esquerda", "right": "à direita", "centre": "ao centro"};
+let lang = "en";
+try { lang = localStorage.getItem("lang") === "pt" ? "pt" : "en"; } catch (e) { /* storage off */ }
+const T = (en) => (lang === "pt" && en in DYN ? DYN[en] : en);
+let rerender = () => {};
+const statics = [...document.querySelectorAll("body *")].filter((el) => {
+  const en = el.innerHTML.trim();
+  if (!(en in PT)) return false;
+  el.dataset.en = en;
+  return true;
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  statics.forEach((el) => { el.innerHTML = lang === "pt" ? PT[el.dataset.en] : el.dataset.en; });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  rerender();
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("lang", lang); } catch (e) { /* storage off */ }
+  applyLang();
+}));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let current = null;
+
+function layers(src, heat, outline, truth) {
+  const st = $("#stage");
+  st.innerHTML = `<img id="photo" alt="Product photo">` +
+    (heat ? `<img class="layer" id="l-heat" alt="">` : "") +
+    (outline ? `<img class="layer" id="l-outline" alt="">` : "") +
+    (truth ? `<img class="layer" id="l-truth" alt="">` : "") +
+    `<div class="busy" id="busy">${T("Looking for damage…")}</div>`;
+  const photo = $("#photo");
+  const fit = () => document.querySelectorAll(".stage .layer").forEach((l) => {
+    l.style.left = photo.offsetLeft + "px"; l.style.top = photo.offsetTop + "px";
+    l.style.width = photo.clientWidth + "px"; l.style.height = photo.clientHeight + "px";
+  });
+  photo.onload = fit; window.onresize = fit;
+  photo.src = src;
+  if (heat) $("#l-heat").src = heat;
+  if (outline) $("#l-outline").src = outline;
+  if (truth) $("#l-truth").src = truth;
+  $("#truth-toggle").style.display = truth ? "" : "none";
+  applyToggles();
+}
+
+function applyToggles() {
+  for (const k of ["heat", "outline", "truth"]) {
+    const l = $(`#l-${k}`);
+    if (l) l.style.display = $(`#t-${k}`).checked ? "" : "none";
+  }
+}
+
+function where(box) {
+  if (!box) return "—";
+  const x = (box[0] + box[2]) / 2, y = (box[1] + box[3]) / 2;
+  return `${T(y < 0.4 ? "upper" : y > 0.6 ? "lower" : "middle")} ${T(x < 0.4 ? "left" : x > 0.6 ? "right" : "centre")}`;
+}
+
+function meter(score, thr) {
+  // Log scale: two decades below the threshold on the left, certainty (1) on the right.
+  const lo = Math.log10(Math.max(thr, 1e-12)) - 2, pos = (v) => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 1e-12)) - lo) / -lo * 100));
+  return `<div class="meter"><b style="left:${pos(thr).toFixed(1)}%" title="threshold"></b><i style="left:calc(${pos(score).toFixed(1)}% - 1px)" title="this photo"></i></div>
+    <div class="meter-l"><span>${T("clearly intact")}</span><span>${T("threshold")}</span><span>${T("certain")}</span></div>`;
+}
+
+const pct = (r) => r.probability == null ? "" : ` · ${(r.probability * 100).toFixed(0)}%`;
+
+function report(r, truth) {
+  const v = !r.available ? `<div class="verdict off">${T("Damage check unavailable")}<small>${T("The server isn't running the model right now.")}</small></div>`
+    : r.detected ? `<div class="verdict hit">${T("Damage found")}${pct(r)}<small>${esc(T(r.severity))} · ${(r.area_frac * 100).toFixed(2)}% ${T("of the photo")}</small></div>`
+    : r.probability != null && r.probability >= 0.5 ? `<div class="verdict off">${T("Possible damage")}${pct(r)}<small>${T("below the bar for a clear finding; a person would take a look")}</small></div>`
+    : `<div class="verdict none">${T("No clear damage")}${pct(r)}<small>${T("score below the threshold")}</small></div>`;
+  const prob = r.probability == null ? "" : `<div class="prob"><i style="width:${(r.probability * 100).toFixed(0)}%"></i></div>
+    <div class="meter-l"><span>${T("calibrated probability of damage (half of the photos sent assumed damaged)")}</span><span>${(r.probability * 100).toFixed(0)}%</span></div>`;
+  const zoom = !r.crop_png && !r.crop ? "" : `<div class="zoom"><img src="${r.crop_png || r.crop}" alt="Close-up of the detected damage">
+    <div>${r.damage_type && r.damage_type !== "none" ? `<span class="pill">${esc(r.damage_type)}</span>` : ""}
+    <p>${esc(r.description || T("No description available."))}</p><small>${T("Close-up of the outlined region, described by the vision-language model.")}</small></div></div>`;
+  const t = truth == null ? "" : `<div class="truth ${truth.correct ? "ok" : "miss"}">${T(truth.damaged ? "This photo is really damaged" : "This photo is really intact")}: ${T(truth.correct ? "the model is right" : "the model is wrong here")}.</div>`;
+  $("#report-body").innerHTML = v + prob + zoom + (r.available ? meter(r.score, r.threshold) + `
+    <dl class="rows" style="margin-top:14px">
+      <dt>${T("Score")}</dt><dd>${r.score.toExponential(2)}</dd>
+      <dt>${T("Threshold")}</dt><dd>${r.threshold.toExponential(2)}</dd>
+      <dt>${T("Damaged area")}</dt><dd>${(r.area_frac * 100).toFixed(2)}%</dd>
+      <dt>${T("Where")}</dt><dd>${where(r.box)}</dd>
+      <dt>${T("Model")}</dt><dd>${esc(r.model)}</dd>
+      ${r.ms != null ? `<dt>${T("Time")}</dt><dd>${(r.ms / 1000).toFixed(2)} ${T("s on CPU")}</dd>` : ""}
+    </dl>` : "") + t +
+    `<div class="note"><b>${T("What the support agent is told")}</b>${esc(r.note.replace(/^\[|\]$/g, ""))}</div>`;
+  const cut = (v) => (v ? "data:image/…;base64,…" : null);
+  $("#json").textContent = JSON.stringify({ ...r, heatmap_png: cut(r.heatmap_png), mask_png: cut(r.mask_png), crop_png: cut(r.crop_png), crop: undefined }, null, 2);
+}
+
+let last = null;
+function pick(item, btn) {
+  last = () => pick(item, btn);
+  document.querySelectorAll(".thumb").forEach((b) => b.classList.remove("on"));
+  btn.classList.add("on");
+  const f = (n) => n ? `/lab/files/${n}` : null;
+  layers(f(item.image), f(item.heat), f(item.outline), f(item.truth));
+  report({ ...item.report, crop: f(item.crop) }, { damaged: item.damaged, correct: item.correct });
+  $("#caption").textContent = `${item.object.replace(/_/g, " ")} · ${T("real VisA test photo · result computed by the same model")}`;
+}
+
+async function upload(file) {
+  if (file.size > 5 * 1024 * 1024) { $("#caption").textContent = T("That photo is larger than 5 MB."); return; }
+  const url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
+  document.querySelectorAll(".thumb").forEach((b) => b.classList.remove("on"));
+  layers(url, null, null, null);
+  $("#busy").classList.add("on");
+  $("#caption").textContent = T("Your photo · checked live");
+  try {
+    const r = await fetch("/damage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: url }) });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.detail || r.status);
+    layers(url, body.heatmap_png, body.mask_png, null);
+    report(body, null);
+    last = () => { layers(url, body.heatmap_png, body.mask_png, null); report(body, null); $("#caption").textContent = T("Your photo · checked live"); };
+  } catch (e) {
+    $("#busy").classList.remove("on");
+    $("#report-body").innerHTML = `<div class="verdict off">${T("Couldn't check that photo")}<small>${esc(e.message)}</small></div>`;
+  }
+}
+
+$("#upload").onclick = () => $("#file").click();
+$("#file").onchange = () => { const f = $("#file").files[0]; if (f) upload(f); $("#file").value = ""; };
+["heat", "outline", "truth"].forEach((k) => ($(`#t-${k}`).onchange = applyToggles));
+$("#curl").textContent = `curl -s ${location.origin}/damage \\\n  -H "Content-Type: application/json" \\\n  -d "{\\"image\\": \\"data:image/jpeg;base64,$(base64 -w0 photo.jpg)\\"}" | jq '{detected, severity, area_frac, score, threshold}'`;
+
+(async () => {
+  const r = await fetch("/lab/samples");
+  const d = r.ok ? await r.json() : { items: [] };
+  if (!d.items.length) { $("#gallery-hint").textContent = T("The gallery isn't set up on this server yet; upload a photo instead."); return; }
+  const hint = () => ($("#gallery-hint").textContent = `${T("Random picks, one damaged and one intact per object, never seen in training. The model gets")} ${d.correct} ${T("of")} ${d.items.length} ${T("right.")}`.replace(" .", "."));
+  hint();
+  const g = $("#gallery");
+  d.items.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.className = "thumb"; b.type = "button"; b.title = `${it.object} (${it.damaged ? "damaged" : "intact"})`;
+    b.innerHTML = `<img src="/lab/files/${esc(it.image)}" alt="${esc(it.object)}" loading="lazy"><i class="dot ${it.correct ? "ok" : "miss"}"></i>`;
+    b.onclick = () => pick(it, b);
+    g.appendChild(b);
+    if (i === 0) pick(it, b);
+  });
+  rerender = () => { hint(); if (last) last(); };
+  if (d.pairs) { const p = $("#pairs"); p.src = `/lab/files/${d.pairs}`; p.hidden = false; }
+})();
+applyLang();
+</script>
+</body>
+</html>

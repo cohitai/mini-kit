@@ -1,0 +1,9 @@
+{
+  "model": "models/segmenter-copypaste+sd-lora",
+  "n_damaged": 594,
+  "n_intact": 998,
+  "brier_cv": 0.0969,
+  "ece_cv": 0.0241,
+  "probability_at_threshold": 0.8792,
+  "knots": 36
+}

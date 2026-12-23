@@ -1,0 +1,7227 @@
+{
+  "summary": {
+    "model": "SegFormer trained on synthetic damage (models/segmenter-control-equal-size)",
+    "method": "segmenter",
+    "box_threshold": null,
+    "n_damaged": 594,
+    "n_intact": 300,
+    "image_auroc": 0.8753,
+    "recall": 0.6919,
+    "false_alarm_rate": 0.04,
+    "precision": 0.9716,
+    "pixel_iou": 0.33,
+    "pixel_dice": 0.393,
+    "hit_rate": 0.5488,
+    "by_object": {
+      "candle": {
+        "recall": 0.6591,
+        "false_alarms": 0.027,
+        "iou": 0.2711
+      },
+      "capsules": {
+        "recall": 0.5714,
+        "false_alarms": 0.0,
+        "iou": 0.1628
+      },
+      "cashew": {
+        "recall": 0.7719,
+        "false_alarms": 0.1818,
+        "iou": 0.3397
+      },
+      "chewinggum": {
+        "recall": 0.931,
+        "false_alarms": 0.0,
+        "iou": 0.7064
+      },
+      "fryum": {
+        "recall": 0.6957,
+        "false_alarms": 0.0,
+        "iou": 0.1483
+      },
+      "macaroni1": {
+        "recall": 0.6667,
+        "false_alarms": 0.0,
+        "iou": 0.3637
+      },
+      "macaroni2": {
+        "recall": 0.5686,
+        "false_alarms": 0.0,
+        "iou": 0.3161
+      },
+      "pcb1": {
+        "recall": 0.54,
+        "false_alarms": 0.0,
+        "iou": 0.186
+      },
+      "pcb2": {
+        "recall": 0.5789,
+        "false_alarms": 0.0357,
+        "iou": 0.2757
+      },
+      "pcb3": {
+        "recall": 0.5714,
+        "false_alarms": 0.0286,
+        "iou": 0.28
+      },
+      "pcb4": {
+        "recall": 0.7551,
+        "false_alarms": 0.1481,
+        "iou": 0.3281
+      },
+      "pipe_fryum": {
+        "recall": 0.9767,
+        "false_alarms": 0.1304,
+        "iou": 0.5236
+      }
+    },
+    "seconds": 29.7
+  },
+  "cases": [
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9999991655349731,
+      "flagged": true,
+      "iou": 0.48828571428571427,
+      "dice": 0.6561720099827222,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6223758320532514,
+      "dice": 0.7672400189364053,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5181130035144633,
+      "dice": 0.6825750155818716,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.023921558633446693,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5746575342465754,
+      "dice": 0.7298825576337538,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9999148845672607,
+      "flagged": true,
+      "iou": 0.209175148108765,
+      "dice": 0.3459798994974874,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7633151467913744,
+      "dice": 0.8657728009429793,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 9.47202316581297e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 9.413742702024663e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 2.1165657768107415e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 7.071956215076725e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 4.58710049111577e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 3.098972189974347e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 7.832918341721395e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9999025464057922,
+      "flagged": true,
+      "iou": 0.41944374843397647,
+      "dice": 0.5909973521624007,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 9.237791087635117e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.020804839208722115,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 2.6862267618610325e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 4.4030515344850585e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.7558310361209806e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.15948275862068967,
+      "dice": 0.275092936802974,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.7352351546287537,
+      "flagged": true,
+      "iou": 0.28888888888888886,
+      "dice": 0.4482758620689655,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 7.636299925728451e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 4.841710365965923e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.2722568213939667,
+      "flagged": true,
+      "iou": 0.4444444444444444,
+      "dice": 0.6153846153846154,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.5438400557954424e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 3.0405424844559548e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9512858390808105,
+      "flagged": true,
+      "iou": 0.6647727272727273,
+      "dice": 0.7986348122866894,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9998140931129456,
+      "flagged": true,
+      "iou": 0.34265734265734266,
+      "dice": 0.5104166666666666,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8236518448438979,
+      "dice": 0.9032994397177838,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 3.3604741211945566e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8352382175420573,
+      "dice": 0.9102232174095585,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7163042336379872,
+      "dice": 0.8347054322876817,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 9.729692607152174e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5277008310249307,
+      "dice": 0.6908431550317317,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5288711288711289,
+      "dice": 0.6918452692106639,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9778777956962585,
+      "flagged": true,
+      "iou": 0.343811394891945,
+      "dice": 0.5116959064327485,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7900262467191601,
+      "dice": 0.8826979472140762,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5264514743004458,
+      "dice": 0.6897716477252736,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.42334795904799893,
+      "dice": 0.5948622139187296,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.2596964324984583e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 0.9999999403953552,
+      "flagged": true,
+      "iou": 0.12565573770491803,
+      "dice": 0.22325784606422486,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7908872490132144,
+      "dice": 0.8832351109194576,
+      "hit": true
+    },
+    {
+      "object": "candle",
+      "anomalous": true,
+      "score": 3.945805019611726e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 9.347231877399054e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 4.8864832319361895e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9999871253967285,
+      "flagged": true,
+      "iou": 0.549034749034749,
+      "dice": 0.7088733798604188,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.546371724587715e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 7.675743374235822e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.35405323653962495,
+      "dice": 0.5229532000446777,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.9715239163442533e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 5.244213396871089e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8030075187969925,
+      "dice": 0.890742285237698,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.751542938466244e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8682719546742209,
+      "dice": 0.9294920394238059,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 3.4194180820179554e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.8523619174957275,
+      "flagged": true,
+      "iou": 0.22825024437927663,
+      "dice": 0.3716673298846001,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.00015085062477737665,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9539708495140076,
+      "flagged": true,
+      "iou": 0.6881720430107527,
+      "dice": 0.8152866242038217,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.1229665247979312e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9949468374252319,
+      "flagged": true,
+      "iou": 0.6,
+      "dice": 0.75,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.5120438234816902e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 5.079443532451933e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 7.2793056027364855e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.1719560872046628e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.9174013488054698e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9999629855155945,
+      "flagged": true,
+      "iou": 0.8381294964028777,
+      "dice": 0.9119373776908023,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.011973259039223194,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.42899289258414913,
+      "dice": 0.6004129129129129,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.3684851088201604,
+      "dice": 0.5385299503008109,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9999920725822449,
+      "flagged": true,
+      "iou": 0.32973300970873787,
+      "dice": 0.4959386693437985,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 7.599048473805325e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.184984276842883e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4348221670802316,
+      "dice": 0.6060990372975155,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 6.685327389277518e-05,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.014709051698446274,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 9.953766977321976e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.1214276729454298e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7724871991291377,
+      "dice": 0.8716420626435867,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.714349412241589,
+      "dice": 0.8333766817203793,
+      "hit": true
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9999276995658875,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.364864415405066e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 5.917885070871876e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 0.9998710751533508,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.5487956190062278e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.1711015490689647e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 2.4957327871000246e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 4.241860196430025e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 3.239151447065325e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.370057400862379e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 6.348063186223385e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.832814039426367e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": true,
+      "score": 1.1660090948328872e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.40586189766517633,
+      "dice": 0.5773851590106007,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.2461232046234727e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9995492696762085,
+      "flagged": true,
+      "iou": 0.43440762596459376,
+      "dice": 0.6056962025316456,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.126523319072703e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9997661709785461,
+      "flagged": true,
+      "iou": 0.8121314237573716,
+      "dice": 0.896327289632729,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7898486197684773,
+      "dice": 0.882587064676617,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7264728385615914,
+      "dice": 0.8415688012408598,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 2.998460368885958e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.2055652121034655e-07,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.1867466731541043e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 5.25344039103981e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 3.746037702256899e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 2.7909938804526746e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6353512278697887,
+      "dice": 0.7770211279902217,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7736486486486487,
+      "dice": 0.8723809523809524,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999992847442627,
+      "flagged": true,
+      "iou": 0.7958280657395702,
+      "dice": 0.886307638155579,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8277966101694916,
+      "dice": 0.905786350148368,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.326518562255517,
+      "dice": 0.49229399655038114,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.026413260027766228,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8761056148856712,
+      "dice": 0.933961934695303,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8251775848460932,
+      "dice": 0.9042162162162162,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7429172200088535,
+      "dice": 0.8524985713378628,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.3001555209953344,
+      "dice": 0.46172248803827753,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 5.012544893046034e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.944511890411377,
+      "flagged": true,
+      "iou": 0.029361556845339705,
+      "dice": 0.05704809286898839,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999996423721313,
+      "flagged": true,
+      "iou": 0.5228241022519781,
+      "dice": 0.6866506794564349,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 6.750303094271715e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 9.359818475829229e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.6618236303329468,
+      "flagged": true,
+      "iou": 0.0858806404657933,
+      "dice": 0.1581769436997319,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 6.830039311900293e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9121249914169312,
+      "flagged": true,
+      "iou": 0.7295597484276729,
+      "dice": 0.8436363636363636,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 9.984774118620976e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6742209631728046,
+      "dice": 0.805414551607445,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999996423721313,
+      "flagged": true,
+      "iou": 0.37593984962406013,
+      "dice": 0.546448087431694,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7071547420965059,
+      "dice": 0.8284600389863548,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.999959409236908,
+      "flagged": true,
+      "iou": 0.5095890410958904,
+      "dice": 0.6751361161524501,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999275207519531,
+      "flagged": true,
+      "iou": 0.5426008968609866,
+      "dice": 0.7034883720930233,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5416666666666666,
+      "dice": 0.7027027027027027,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.999992311000824,
+      "flagged": true,
+      "iou": 0.569023569023569,
+      "dice": 0.7253218884120172,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5951557093425606,
+      "dice": 0.7462039045553145,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.562152133580705,
+      "dice": 0.7197149643705463,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6426426426426426,
+      "dice": 0.7824497257769653,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.999990701675415,
+      "flagged": true,
+      "iou": 0.717948717948718,
+      "dice": 0.835820895522388,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999613761901855,
+      "flagged": true,
+      "iou": 0.36795774647887325,
+      "dice": 0.5379665379665379,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5791567223548131,
+      "dice": 0.7335012594458439,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999424815177917,
+      "flagged": true,
+      "iou": 0.3170289855072464,
+      "dice": 0.4814305364511692,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 7.4830010243776e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.4427729844168624e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 4.4913163466109296e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 3.713436155794447e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999890327453613,
+      "flagged": true,
+      "iou": 0.42357843796209166,
+      "dice": 0.5950897072710104,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5824803149606299,
+      "dice": 0.7361612140813534,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 4.175670476058713e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.010112329251447935,
+      "dice": 0.02002218755005547,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 0.9999414682388306,
+      "flagged": true,
+      "iou": 0.0024622536515221654,
+      "dice": 0.004912411699399703,
+      "hit": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 6.847818423416641e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.00376506414074193,
+      "dice": 0.007501883210021773,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7862681085492756,
+      "dice": 0.8803472499857217,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8335189998762224,
+      "dice": 0.9092013771687032,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7632686084142395,
+      "dice": 0.865742865008718,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6206247230837395,
+      "dice": 0.7659080035540975,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8875540605478136,
+      "dice": 0.9404276985743381,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.859160513405025,
+      "dice": 0.9242456551871202,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7955276096822995,
+      "dice": 0.8861212775481186,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6721525801738061,
+      "dice": 0.8039368992319367,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8937026676673262,
+      "dice": 0.9438679925061249,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8202127659574469,
+      "dice": 0.9012273524254821,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8952771670854272,
+      "dice": 0.944745373007571,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8163928037929467,
+      "dice": 0.8989165802553009,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8756051228629205,
+      "dice": 0.9336774699424987,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7867332382310984,
+      "dice": 0.8806387225548902,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7593152064451159,
+      "dice": 0.8631940469376074,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 8.517748312231177e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 7.20997150871483e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.3669301712779974,
+      "dice": 0.5368674698795181,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4100305992984551,
+      "dice": 0.5815910654739851,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7458820403825718,
+      "dice": 0.8544472342691928,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 6.518737633021132e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8543943094656554,
+      "dice": 0.9214807283482762,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8720537658157953,
+      "dice": 0.9316546156309518,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7742242990654206,
+      "dice": 0.8727468105055783,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7080952380952381,
+      "dice": 0.8291051017563423,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8171811805662212,
+      "dice": 0.8993942808846317,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8472944053806175,
+      "dice": 0.9173355399255275,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8129419717138103,
+      "dice": 0.8968207305006238,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9099057067085748,
+      "dice": 0.9528278841332494,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6373734880276475,
+      "dice": 0.7785315845017338,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8230175583985083,
+      "dice": 0.9029178623178111,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9087092831712631,
+      "dice": 0.9521714922048998,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.834326579261025,
+      "dice": 0.9096816114359974,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9005214940098661,
+      "dice": 0.9476572581243233,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8783461807988787,
+      "dice": 0.9352335472317564,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9999986290931702,
+      "flagged": true,
+      "iou": 0.4916256157635468,
+      "dice": 0.6591809775429326,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9992875456809998,
+      "flagged": true,
+      "iou": 0.35030777839955235,
+      "dice": 0.518856195607128,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9999999403953552,
+      "flagged": true,
+      "iou": 0.44039427189882835,
+      "dice": 0.6114912846998063,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9999932050704956,
+      "flagged": true,
+      "iou": 0.6262019230769231,
+      "dice": 0.770140428677014,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 7.776448235352618e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9999995231628418,
+      "flagged": true,
+      "iou": 0.45752608047690013,
+      "dice": 0.6278118609406953,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9020786376158277,
+      "dice": 0.9485187623436472,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8923913043478261,
+      "dice": 0.9431361286616887,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8580719204284621,
+      "dice": 0.9236154004529545,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6903295907279972,
+      "dice": 0.8167988000857082,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8429176755447942,
+      "dice": 0.9147643291180818,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9306784660766961,
+      "dice": 0.9640947288006112,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7357910906298003,
+      "dice": 0.8477876106194691,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8821961620469083,
+      "dice": 0.9374114981591617,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9111996251171509,
+      "dice": 0.9535368395243349,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.898876404494382,
+      "dice": 0.9467455621301775,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9999997019767761,
+      "flagged": true,
+      "iou": 0.7993808049535603,
+      "dice": 0.8885065381968341,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7179149416635303,
+      "dice": 0.8357980063533793,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7602435026925779,
+      "dice": 0.8637935621175845,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8182302771855011,
+      "dice": 0.9000293169158604,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 0.9614511132240295,
+      "flagged": true,
+      "iou": 0.15010645848119233,
+      "dice": 0.26103054612773835,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8565500889152341,
+      "dice": 0.9227330779054917,
+      "hit": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7931034482758621,
+      "dice": 0.8846153846153846,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5871864240039351,
+      "dice": 0.7399085767413032,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.492,
+      "dice": 0.6595174262734584,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 9.221461788611052e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6345884747487597,
+      "dice": 0.7764504455426281,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 9.99579752303248e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.7936115093153404e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.998426079750061,
+      "flagged": true,
+      "iou": 0.025435838811088882,
+      "dice": 0.049609810479375696,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 4.0929046263293856e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 9.705083264810455e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 4.915296503149591e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7206896551724138,
+      "dice": 0.8376753507014028,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.00034354382660239935,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.9999996423721313,
+      "flagged": true,
+      "iou": 0.34556962025316457,
+      "dice": 0.5136406396989652,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.696551724137931,
+      "dice": 0.8211382113821138,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8223938223938224,
+      "dice": 0.902542372881356,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 3.7949121622915527e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.9996103048324585,
+      "flagged": true,
+      "iou": 0.6611111111111111,
+      "dice": 0.7959866220735786,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 2.6888755111365015e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6470411782545061,
+      "dice": 0.7857012766860201,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.43236982533873,
+      "dice": 0.6037125575952177,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.739552430990443e-07,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.9714463949203491,
+      "flagged": true,
+      "iou": 0.006995026141117348,
+      "dice": 0.013892871284424966,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.9687507748603821,
+      "flagged": true,
+      "iou": 0.014585052492764724,
+      "dice": 0.02875077344561753,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.038469496195841286,
+      "dice": 0.07408883233790521,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.09799264299644428,
+      "dice": 0.1784941704691579,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 2.2806087144999765e-05,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.7234397242660293e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.05142834896356023,
+      "dice": 0.09782568448768848,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 5.33468487162736e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 7.531575918484634e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 2.3533114346108164e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.7856205403177228e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 2.5210205034653654e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 9.711480231100467e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 0.37760409712791443,
+      "flagged": true,
+      "iou": 0.03832752613240418,
+      "dice": 0.0738255033557047,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.3667156295582572e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.37599458269849334,
+      "dice": 0.546505905511811,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.10354986006775667,
+      "dice": 0.18766684463427658,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.02885705451922086,
+      "dice": 0.056095362115596514,
+      "hit": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 4.689351684739052e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.272924127215802e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 2.1020500617918714e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.4504393519576553e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 1.3537814202990717e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 7.385266287407433e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": true,
+      "score": 5.963382565532527e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.772172131264682e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 3.758923727836816e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 4.232055678121682e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.5123553798179756e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5496553009129868,
+      "dice": 0.7093904051941806,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 5.529792249103771e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 9.119919559452683e-05,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 4.880279513841401e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 5.993852636443364e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.9999587535858154,
+      "flagged": true,
+      "iou": 0.14618434093161545,
+      "dice": 0.25507998270644183,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8499095840867993,
+      "dice": 0.9188660801564027,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8424657534246576,
+      "dice": 0.9144981412639405,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7766233766233767,
+      "dice": 0.8742690058479532,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7722095671981777,
+      "dice": 0.87146529562982,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8555798687089715,
+      "dice": 0.9221698113207547,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8504398826979472,
+      "dice": 0.919175911251981,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7858508604206501,
+      "dice": 0.880085653104925,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.37506160670280925,
+      "dice": 0.5455197132616487,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4345830145371079,
+      "dice": 0.6058666666666667,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4535110533159948,
+      "dice": 0.6240214717065533,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4945447331878596,
+      "dice": 0.66179984072206,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7025495750708215,
+      "dice": 0.8252911813643927,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7294685990338164,
+      "dice": 0.8435754189944135,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.9999672174453735,
+      "flagged": true,
+      "iou": 0.7606901725431358,
+      "dice": 0.864081806561568,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.9999905228614807,
+      "flagged": true,
+      "iou": 0.7559661277906081,
+      "dice": 0.8610258658483121,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7333333333333333,
+      "dice": 0.8461538461538461,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8670520231213873,
+      "dice": 0.9287925696594427,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.999999463558197,
+      "flagged": true,
+      "iou": 0.7859751643535428,
+      "dice": 0.880163599182004,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9022164276401564,
+      "dice": 0.9485949280328992,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8257477243172952,
+      "dice": 0.9045584045584045,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.36581782566111654,
+      "dice": 0.5356758694872714,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7402214022140221,
+      "dice": 0.8507209499575912,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8453865336658354,
+      "dice": 0.9162162162162162,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 6.088736459464172e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 2.1233617641946978e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.328462201355407e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 2.471157586114714e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 3.630645784014064e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 2.349767602716213e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 5.280139520058569e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 4.3524930187777144e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.007779053412377834,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 2.6347217810251955e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 6.204404456866541e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.0018158404855057597,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 0.8699474930763245,
+      "flagged": true,
+      "iou": 0.2565789473684211,
+      "dice": 0.4083769633507853,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 1.6163039617822506e-07,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": true,
+      "score": 3.450482954914236e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.003579992102459073,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5525606469002695,
+      "dice": 0.7118055555555556,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.38618925831202044,
+      "dice": 0.5571955719557196,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5738434163701067,
+      "dice": 0.7292255511588468,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9955830574035645,
+      "flagged": true,
+      "iou": 0.47642679900744417,
+      "dice": 0.6453781512605042,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8565072302558399,
+      "dice": 0.9227082085080887,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9585977792739868,
+      "flagged": true,
+      "iou": 0.337995337995338,
+      "dice": 0.5052264808362369,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8145285935085008,
+      "dice": 0.8977853492333902,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7978056426332288,
+      "dice": 0.8875326939843069,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7576354679802956,
+      "dice": 0.8621076233183856,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8073555166374781,
+      "dice": 0.8934108527131783,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9999955892562866,
+      "flagged": true,
+      "iou": 0.7751396648044693,
+      "dice": 0.8733280881195908,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 6.3811809170033484e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8169934640522876,
+      "dice": 0.8992805755395683,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.2835347368289618e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9999950528144836,
+      "flagged": true,
+      "iou": 0.7339667458432304,
+      "dice": 0.8465753424657534,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7566371681415929,
+      "dice": 0.8614609571788413,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8682634730538922,
+      "dice": 0.9294871794871795,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7586206896551724,
+      "dice": 0.8627450980392157,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.8666589856147766,
+      "flagged": true,
+      "iou": 0.7040816326530612,
+      "dice": 0.8263473053892215,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8201438848920863,
+      "dice": 0.9011857707509882,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8045540796963947,
+      "dice": 0.8916929547844374,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8380462724935732,
+      "dice": 0.9118881118881119,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9984278678894043,
+      "flagged": true,
+      "iou": 0.8047337278106509,
+      "dice": 0.8918032786885246,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 5.202791530933837e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 5.884544934664504e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.685942787628015e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 4.353720856054011e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 3.276161633647412e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.3480590735647233e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.877670241512419e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 5.820379248011598e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.4001335681135263e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.141658767522813e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 4.2378080211680214e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9998294115066528,
+      "flagged": true,
+      "iou": 0.363855421686747,
+      "dice": 0.5335689045936396,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.6728162258172752e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.1112678485747374e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.0817564685970957e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.6907007871779243e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 7.288733852583995e-12,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.8996536982340828e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.3043589605920012e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 4.160037939127115e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.249873377879741e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 3.582366348009458e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.005547075066715479,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9998146295547485,
+      "flagged": true,
+      "iou": 0.28487654320987654,
+      "dice": 0.44343021859236126,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 0.9999973773956299,
+      "flagged": true,
+      "iou": 0.4287856071964018,
+      "dice": 0.6002098635886673,
+      "hit": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 2.5076067958207382e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": true,
+      "score": 1.2004968200085564e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 3.6038927397896714e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.5057988189681737e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 6.609806452173572e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.392308074388282e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 7.382977562642168e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 6.66703914298239e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 9.937635436774173e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 6.686058651172999e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7262584327970939,
+      "dice": 0.8414249210882309,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 9.153599406230839e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.5018600252325598e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5994661642330036,
+      "dice": 0.749582801609895,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 7.716706440508148e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.11028435081243515,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6966449207828518,
+      "dice": 0.821202966218072,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.3857046066156897e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9997064471244812,
+      "flagged": true,
+      "iou": 0.1828410689170183,
+      "dice": 0.3091557669441142,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.003053678199648857,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 3.6353109411635387e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 2.322910752639018e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.5236994999057174e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 4.908029538341907e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.7980245070603473e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 9.515889465294691e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.2392199766342316e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 7.177557159732117e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.590245851668115e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999638199806213,
+      "flagged": true,
+      "iou": 0.45924366244162773,
+      "dice": 0.6294269754418047,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 5.175880279928435e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999999403953552,
+      "flagged": true,
+      "iou": 0.08875649767096469,
+      "dice": 0.16304196183596595,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.7541870733772669e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.997002424536376e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999961256980896,
+      "flagged": true,
+      "iou": 0.008838383838383838,
+      "dice": 0.017521902377972465,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9996180534362793,
+      "flagged": true,
+      "iou": 0.5412186379928315,
+      "dice": 0.7023255813953488,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 6.6842233970021425e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 9.933661671013283e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6147172236503856,
+      "dice": 0.7613930348258706,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.796989966555184,
+      "dice": 0.8870277312488368,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.120757042727405e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7717733473242392,
+      "dice": 0.8711874444773468,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.4497226074895978,
+      "dice": 0.6204257354699833,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5862068965517241,
+      "dice": 0.7391304347826086,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 2.2890206397008228e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.2376127900282086e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.46284161738852486,
+      "dice": 0.6327979897301431,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999994039535522,
+      "flagged": true,
+      "iou": 0.5305555555555556,
+      "dice": 0.6932849364791288,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999997615814209,
+      "flagged": true,
+      "iou": 0.4412702160311652,
+      "dice": 0.6123351625849783,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7854785478547854,
+      "dice": 0.8798521256931608,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.8117830157279968,
+      "flagged": true,
+      "iou": 0.03282909559060187,
+      "dice": 0.06357120598317233,
+      "hit": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": true,
+      "score": 0.9999998211860657,
+      "flagged": true,
+      "iou": 0.5221273291925466,
+      "dice": 0.6860494771741903,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.3110833252394372e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 5.565454763711841e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6806550665301945,
+      "dice": 0.8099878197320342,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 4.599109634795262e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.3353995687026554e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.9701851606369019,
+      "flagged": true,
+      "iou": 0.16502115655853314,
+      "dice": 0.28329297820823246,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 4.743460832457025e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.9213505311199697e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.9999693036079407,
+      "flagged": true,
+      "iou": 0.7212619250023614,
+      "dice": 0.8380617900455468,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.57363370880267,
+      "dice": 0.7290562036055143,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5853933852579298,
+      "dice": 0.7384834460662157,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7618763071407231,
+      "dice": 0.8648465321349839,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6951219512195121,
+      "dice": 0.8201438848920863,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.2959561201952852e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6570793180133432,
+      "dice": 0.7930571709761116,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7959715402344925,
+      "dice": 0.886396607521482,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.999998152256012,
+      "flagged": true,
+      "iou": 0.6235718580877931,
+      "dice": 0.7681481481481481,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5838270142180095,
+      "dice": 0.7372358331774826,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5122036262203626,
+      "dice": 0.6774267927138575,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 5.1311248583374436e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6145347409771668,
+      "dice": 0.7612530413625304,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7239033544452264,
+      "dice": 0.8398421553952918,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 2.976043578239995e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 2.857680738088675e-05,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.04101083032490975,
+      "dice": 0.07879040088777917,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 7.569865845269419e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 8.79388992180985e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 2.460851245000839e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 9.840214754142096e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 3.5554179045327317e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 9.17631595709345e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 8.147638813627012e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 6.008326475237524e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 8.165312176400263e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 7.289082532002666e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0618687179553277e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 5.34296606957696e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 4.6611697140930275e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7705183585313174,
+      "dice": 0.8703873132052455,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7255351681957186,
+      "dice": 0.8409392999556934,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5834403080872914,
+      "dice": 0.7369274422375355,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7467296511627907,
+      "dice": 0.8550031204493447,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.00034531953861005604,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 6.105520256038943e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.6480478093328088e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 8.783765381714659e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.3882951732657745e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.7076998148901623e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 6.312928652052463e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7116883116883117,
+      "dice": 0.8315629742033384,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.9999997019767761,
+      "flagged": true,
+      "iou": 0.6895358306188925,
+      "dice": 0.8162429208338354,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7602836879432624,
+      "dice": 0.8638195004029009,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.769186463995709e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 5.5566842793730586e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.609146897810219,
+      "dice": 0.7571053937203204,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 0.9999997615814209,
+      "flagged": true,
+      "iou": 0.6803614457831325,
+      "dice": 0.8097798809779881,
+      "hit": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7039680873399118,
+      "dice": 0.8262690980778709,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 9.19173001601159e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9038385904192558,
+      "dice": 0.9494907761274196,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.9999997615814209,
+      "flagged": true,
+      "iou": 0.45550732501356483,
+      "dice": 0.6259086672879777,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.1439753770828247,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.027930522337555885,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 4.416527907280532e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.1824941026361557e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.9999927282333374,
+      "flagged": true,
+      "iou": 0.561945331913383,
+      "dice": 0.7195454545454546,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.608368684920941,
+      "dice": 0.7565040163049994,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 9.346966950429803e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 3.809771664808892e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 6.281636100169408e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 4.0258369554679874e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 9.472878731431322e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5694534456686109,
+      "dice": 0.7256710254645561,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.527348643006263,
+      "dice": 0.6905412793876435,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6620260663507109,
+      "dice": 0.7966494386027446,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.2932932502707217e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.326190823824902e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 9.061953964994984e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 3.2060958055080135e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 3.881829926943858e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 4.089529756501342e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 5.987370321758334e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 3.17361727175669e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 9.008600115878451e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 2.5704130490744603e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 5.253895582479906e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.2672955974842767,
+      "dice": 0.4218362282878412,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.9999999403953552,
+      "flagged": true,
+      "iou": 0.5649753800042817,
+      "dice": 0.7220246238030096,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6186569431783653,
+      "dice": 0.7644077341843439,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6776007497656982,
+      "dice": 0.8078212290502793,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5265563778841967,
+      "dice": 0.6898616854413232,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 7.168067250873378e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 5.355592705424961e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7972027972027972,
+      "dice": 0.8871595330739299,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.9999807476997375,
+      "flagged": true,
+      "iou": 0.5994116204952195,
+      "dice": 0.7495401594114041,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7133757961783439,
+      "dice": 0.8327137546468402,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6395958083832335,
+      "dice": 0.7801871718785666,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6031883555709583,
+      "dice": 0.7524859489840034,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7435226380528658,
+      "dice": 0.8528970279195437,
+      "hit": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": true,
+      "score": 0.9999994039535522,
+      "flagged": true,
+      "iou": 0.7197701749804126,
+      "dice": 0.8370539104024297,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8045162975647984,
+      "dice": 0.8916697495616928,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7579495930085087,
+      "dice": 0.8623109513753164,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6057802835404237,
+      "dice": 0.7544995909462776,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7891614990563495,
+      "dice": 0.882157926461724,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 4.0996886441213576e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999989867210388,
+      "flagged": true,
+      "iou": 0.4742821912982209,
+      "dice": 0.6434076109683972,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999956488609314,
+      "flagged": true,
+      "iou": 0.21263359387462116,
+      "dice": 0.3506971849513286,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999994039535522,
+      "flagged": true,
+      "iou": 0.5342136479990011,
+      "dice": 0.6964005941359594,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 2.286101447035449e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7075524215995547,
+      "dice": 0.8287328841556183,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999953508377075,
+      "flagged": true,
+      "iou": 0.6883892420095455,
+      "dice": 0.8154390289649259,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8684767717025782,
+      "dice": 0.9296093854152779,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.7823253983806353e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.999999463558197,
+      "flagged": true,
+      "iou": 0.3327188940092166,
+      "dice": 0.49930843706777317,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 5.436294123195573e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999792575836182,
+      "flagged": true,
+      "iou": 0.2069987906214645,
+      "dice": 0.3429975112317787,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 5.2062128913510364e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 6.433587690368725e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7582401863620574,
+      "dice": 0.8624989830666062,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999881982803345,
+      "flagged": true,
+      "iou": 0.6552827170947408,
+      "dice": 0.7917471865408662,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8755450581395349,
+      "dice": 0.9336433207400949,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 2.3194356157940632e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 7.031142335023333e-11,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.021179232746362686,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 8.519318583921631e-10,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.332083554572705e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 5.583421511801134e-07,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999983906745911,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7752629601803156,
+      "dice": 0.8734063376183675,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.47316569089889526,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 2.974813469336368e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.005615138448774815,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.223001283578995e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7208146209082831,
+      "dice": 0.8377597588377318,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.4499977607496106e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999998211860657,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 3.2857047638223946e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999877214431763,
+      "flagged": true,
+      "iou": 0.27081792026304974,
+      "dice": 0.4262104207768686,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.35437450339895826,
+      "dice": 0.5233035656085001,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999229907989502,
+      "flagged": true,
+      "iou": 0.45958429561200925,
+      "dice": 0.629746835443038,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999960064888,
+      "flagged": true,
+      "iou": 0.6986576145656535,
+      "dice": 0.8225996911617768,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5936241381664278,
+      "dice": 0.7449989291068752,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.999999463558197,
+      "flagged": true,
+      "iou": 0.5913343299416501,
+      "dice": 0.7431930786830103,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 2.3977464458369013e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999988675117493,
+      "flagged": true,
+      "iou": 0.482542740187816,
+      "dice": 0.6509663797303882,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5096016608278189,
+      "dice": 0.6751471915423954,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999960064888,
+      "flagged": true,
+      "iou": 0.20422617653945213,
+      "dice": 0.33918242356486655,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 0.9999977350234985,
+      "flagged": true,
+      "iou": 0.5284780275184595,
+      "dice": 0.6915088316663119,
+      "hit": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6169950738916257,
+      "dice": 0.7631378522467631,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8160762942779292,
+      "dice": 0.8987246811702926,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8120368291039749,
+      "dice": 0.8962696740612219,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7947565543071161,
+      "dice": 0.8856427378964942,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999997615814209,
+      "flagged": true,
+      "iou": 0.5194591029023746,
+      "dice": 0.6837421315389625,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7654512542022239,
+      "dice": 0.8671451589277868,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5047775047775048,
+      "dice": 0.670899854862119,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 2.096322004874196e-10,
+      "flagged": false,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 3.880182575244362e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.4965945149825188e-09,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7190016815647402,
+      "dice": 0.8365340060752716,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8217054263565892,
+      "dice": 0.902127659574468,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8,
+      "dice": 0.8888888888888888,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6943907156673114,
+      "dice": 0.819634703196347,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7192982456140351,
+      "dice": 0.8367346938775511,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5614950021729683,
+      "dice": 0.7191761758975787,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999992251396179,
+      "flagged": true,
+      "iou": 0.23177792915531334,
+      "dice": 0.3763307064841698,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6114234315268721,
+      "dice": 0.7588612894222718,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7768679631525077,
+      "dice": 0.8744239631336406,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.9116465863453815,
+      "dice": 0.9537815126050421,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7014157014157014,
+      "dice": 0.8245083207261724,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8658536585365854,
+      "dice": 0.9281045751633987,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.881578947368421,
+      "dice": 0.9370629370629371,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8547717842323651,
+      "dice": 0.9217002237136466,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.6842105263157895,
+      "dice": 0.8125,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8761261261261262,
+      "dice": 0.9339735894357744,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8769953051643192,
+      "dice": 0.9344672336168084,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8081039755351682,
+      "dice": 0.8938689217758985,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.7717889908256881,
+      "dice": 0.8711974110032362,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.8671978751660027,
+      "dice": 0.9288762446657184,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999971985816956,
+      "flagged": true,
+      "iou": 0.5607817157999337,
+      "dice": 0.7185908319185059,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.3911702767749699,
+      "dice": 0.5623614640211926,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999998211860657,
+      "flagged": true,
+      "iou": 0.5683192261185006,
+      "dice": 0.7247494217424827,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999999403953552,
+      "flagged": true,
+      "iou": 0.6600394597055699,
+      "dice": 0.7952093618577436,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.5442971518571991,
+      "dice": 0.7049124596294407,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9968984723091125,
+      "flagged": true,
+      "iou": 0.0024882012901784466,
+      "dice": 0.004964051022198946,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0377610770717638e-08,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 2.3165133825386874e-05,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9999974966049194,
+      "flagged": true,
+      "iou": 0.43037548408823034,
+      "dice": 0.6017657445556209,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.6419696807861328,
+      "flagged": true,
+      "iou": 0.0005528110000614235,
+      "dice": 0.0011050111378106747,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0210256959908293e-06,
+      "flagged": true,
+      "iou": 0.0,
+      "dice": 0.0,
+      "hit": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.9375182390213013,
+      "flagged": true,
+      "iou": 0.00464316941538276,
+      "dice": 0.009243420065424206,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 1.0,
+      "flagged": true,
+      "iou": 0.10246915826631246,
+      "dice": 0.1858902945229784,
+      "hit": true
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": true,
+      "score": 0.40531882643699646,
+      "flagged": true,
+      "iou": 5.365029275989299e-05,
+      "dice": 0.00010729482912079204,
+      "hit": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 9.264363581840129e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 6.384168194095707e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 4.452314905645238e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 8.637861259597202e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 5.912682843334238e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 5.951061865516749e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.6483460429927987e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 4.112472168360526e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.2955964079353066e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.6862668206218956e-10,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 2.8552889219657374e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 3.025565908920669e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 1.4245226526155008e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 0.04966321587562561,
+      "flagged": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 7.324277989662065e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 9.994854943684572e-10,
+      "flagged": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.3361704798153795e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.1255657517139639e-09,
+      "flagged": true
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 1.1866800597726268e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.1118938195452408e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.5360538322138915e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 5.184848383965601e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.0469697331316752e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 5.572754757654508e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.1719018810918413e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.231850871308282e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 3.3740846228091925e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 7.900392146042989e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.122180985970502e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.868068018664239e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.2471278310343124e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 9.964851166444078e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.734093229594947e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.861997778185298e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 4.778160089813355e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.243243008541839e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 2.8481089014986694e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 1.535922722339933e-09,
+      "flagged": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.1968590007960245e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 6.961217713374879e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.0270903919029628e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.3284400235977785e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.1894830953540492e-10,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 2.713690556988002e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 6.260292284565594e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.422274699211748e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.1987114079126115e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.2213134670258086e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.2467936405524682e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 9.355673874500425e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 6.628525506258143e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 9.223666275204323e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 5.692746621321909e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 9.864879746412925e-12,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 8.550770334847524e-12,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.0810610219513794e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 5.576228367942804e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 6.210617436996912e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 4.741500525540232e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 6.080489584059379e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.2684802780957867e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.0884141504741152e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.02300797641497e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 6.5854911801555e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 9.067407935603455e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 2.8406383148493752e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.3107036289650154e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 5.397080699021117e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 9.467251982364644e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.3975456902848293e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.1976440672523125e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 6.381924155807184e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.1257483834015147e-10,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.074684604142952e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.752191001822226e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 8.552613478540749e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 3.2143857020550115e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.089378240393124e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 6.562519971886616e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.0123848287468817e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 5.3830759294548614e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 2.3090654388546739e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.893297151001061e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 1.839834395944706e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 6.266322460923845e-10,
+      "flagged": true
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.3966858225522572e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.2075276542566904e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.597427828376908e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.350563844787489e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.511725744585135e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 8.933865799920504e-12,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 8.747869095770966e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.4118017518938153e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 6.54753820605869e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 4.839893416597185e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 4.929395086561428e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 6.978347066866064e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.293169460403476e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 1.4558089456162548e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.1259262272522719e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.5431669830867634e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.1194489085708526e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 1.2663570192472662e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.5758489091698422e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 3.625145669761132e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.711458917976529e-10,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.210415266963196e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.093080972958127e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 3.6536770137152175e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 8.448616112266549e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 3.906947682041917e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.958495072870939e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.374911197202458e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.7340534270468027e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.297440488379209e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 2.2169953373119e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 1.585023605421565e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.5610244000208162e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.502789143126293e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 8.324077538368613e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.7158022225238767e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.915429868690424e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.63878313697019e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.2646265071535332e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 8.202788448485876e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 5.605167024969049e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.7455356604578753e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 2.0597144823053526e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.8375160767969412e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 4.9361056908558965e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.704669986921317e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.7970981353895326e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 5.733191352219613e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 1.1491298884669376e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.862196326642753e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 2.9577555682447354e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 9.4983720888564e-10,
+      "flagged": true
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.4024014588498446e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.0760684704402834e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 3.42199636682583e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.263705625200508e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 2.241130059310592e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.5995117730316366e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 8.442871402003504e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 8.781463750606733e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.024743996937751e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 5.1812491796976445e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.830743625614751e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 4.256692220927505e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 5.073398368082849e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 8.76227909674121e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.2026278584098549e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 5.444872885895791e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.716252500700733e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 8.622032948712999e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.8659586376035264e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 5.862343249729562e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 2.7136354274759356e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.868599190992583e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 1.881790209767864e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 7.026657727893237e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.369014533154523e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.0359922081603088e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.185060799491211e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 2.9878911844694045e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 2.5809918438590707e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.500911796045948e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.589555743974902e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.6311106071652546e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 6.200246360776873e-08,
+      "flagged": true
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 4.5582787544518055e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 9.98559915310615e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 2.7863447660259055e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 2.7529718088503685e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 2.2811112374010456e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 1.8954784963831628e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.9782930502088014e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 9.243824455884564e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 1.975112434715598e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.999831272803121e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.701680463206401e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.655432471132535e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.693624962495477e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.117176056525393e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.470123160515982e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 4.642025999701538e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 8.492724579145516e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 8.73397621586891e-12,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.0970036471168463e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.0284943730010099e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 1.9169945145169898e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 7.508672156264495e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 5.919544021626422e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.9184673694968595e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 9.057726096939334e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.2698818559198077e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 6.170863126042647e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 5.4936891841217417e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 4.1270908912593995e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.946807811128217e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 5.281187986927449e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 7.349837405357107e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 6.077698760931227e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 1.4602537928842807e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 0.9998362064361572,
+      "flagged": true
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 3.878171395133023e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.066593242701977e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 5.6586086510934663e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.4885434551636934e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.1066290939165668e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.743412705867975e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 2.5764548827744704e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.4457710990087875e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 6.159994736520957e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.1535934494054665e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.0930714666734787e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 8.883551533278577e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.0174991404987566e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.7658626297323288e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 9.209834977985665e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 7.547508451555274e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.3807737939131037e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 4.3799453647297426e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 7.441884330994242e-10,
+      "flagged": true
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 0.02230430766940117,
+      "flagged": true
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 6.340721697695173e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.478564741283719e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.054174317283163e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.2278143779465012e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 5.738257785603551e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 9.139721618423025e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 4.604308045941252e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 6.627695614547235e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.5195650293620133e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 2.664713172340072e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 1.6732755458992443e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.170612301011232e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.0383947174341657e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 7.718489042352061e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 4.0600113548894257e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.111050661195545e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 2.0225689179032003e-11,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 2.725753234233963e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 1.2263196014217215e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.0588468990491151e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 4.8594305662730264e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 8.781231991550342e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.2780973288338835e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 4.3268687244246706e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 2.568400492286571e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 1.0087603669051148e-10,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 1.2990573894366975e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.7360032642254062e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 5.8169441485844686e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 3.7279335868278807e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 9.344058859994675e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 8.03607250188243e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 2.8896773862641112e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 5.468830249766299e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.668163940315992e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.2453908737608543e-10,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.9563829722901716e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.347004591201184e-10,
+      "flagged": false
+    },
+    {
+      "object": "fryum",
+      "anomalous": false,
+      "score": 3.269270965056137e-10,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.1968417496530677e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 7.817863023618088e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 2.289566973512347e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.878047188932143e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 6.488798387493944e-11,
+      "flagged": false
+    },
+    {
+      "object": "cashew",
+      "anomalous": false,
+      "score": 1.796771238737893e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 8.730891704056276e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.120309913229313e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 1.628300133615923e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 8.471024576239827e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.0193997035390368e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 7.143334534998047e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.525380377565e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 2.115972674854305e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb1",
+      "anomalous": false,
+      "score": 8.42785632948484e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.5443377687773818e-09,
+      "flagged": true
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 3.084700203603852e-11,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 1.7281502617816358e-10,
+      "flagged": false
+    },
+    {
+      "object": "capsules",
+      "anomalous": false,
+      "score": 2.1175843023524266e-10,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 1.3676994259359532e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.583581703268333e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb3",
+      "anomalous": false,
+      "score": 2.125599835034464e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb4",
+      "anomalous": false,
+      "score": 8.445553145719487e-10,
+      "flagged": true
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 1.461044479844631e-10,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 4.325978186781043e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 5.5497030582163376e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.0831993208524366e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 3.0202871453832714e-11,
+      "flagged": false
+    },
+    {
+      "object": "pcb2",
+      "anomalous": false,
+      "score": 3.830709638386054e-10,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 3.775665891048163e-11,
+      "flagged": false
+    },
+    {
+      "object": "pipe_fryum",
+      "anomalous": false,
+      "score": 1.269961774630346e-10,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 1.9098705256181958e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni2",
+      "anomalous": false,
+      "score": 6.209513458976801e-11,
+      "flagged": false
+    },
+    {
+      "object": "chewinggum",
+      "anomalous": false,
+      "score": 6.34863620008197e-11,
+      "flagged": false
+    },
+    {
+      "object": "macaroni1",
+      "anomalous": false,
+      "score": 3.547530325054282e-11,
+      "flagged": false
+    },
+    {
+      "object": "candle",
+      "anomalous": false,
+      "score": 6.926315770927616e-11,
+      "flagged": false
+    }
+  ]
+}

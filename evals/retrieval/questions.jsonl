@@ -1,0 +1,132 @@
+{"id": "r000", "question": "is the shop the one actually selling me this or someone else?", "relevant": ["about-marketplace"]}
+{"id": "r001", "question": "why is the same blender cheaper from another store on your site", "relevant": ["about-marketplace"]}
+{"id": "r002", "question": "do I really have to give my CPF to buy something?", "relevant": ["account-cpf"]}
+{"id": "r003", "question": "is it safe that sellers can see my cpf number", "relevant": ["account-cpf"]}
+{"id": "r004", "question": "how do I update the phone number on my account", "relevant": ["account-settings"]}
+{"id": "r005", "question": "I forgot my password and can't log in", "relevant": ["account-settings"]}
+{"id": "r006", "question": "I no longer have access to the email on my account", "relevant": ["account-settings"]}
+{"id": "r007", "question": "I own a small store, how can I sell my products here?", "relevant": ["become-seller"]}
+{"id": "r008", "question": "what commission do you charge sellers", "relevant": ["become-seller"]}
+{"id": "r009", "question": "where do I pay the bank slip and when is it due", "relevant": ["boleto"]}
+{"id": "r010", "question": "can I pay a boleto in installments", "relevant": ["boleto", "installments"]}
+{"id": "r011", "question": "didn't pay the boleto on time, can you send me a new one?", "relevant": ["boleto-expired"]}
+{"id": "r012", "question": "paid on the last day but my order got cancelled anyway", "relevant": ["boleto-expired"]}
+{"id": "r013", "question": "I need the invoice in my company's name", "relevant": ["business-purchases"]}
+{"id": "r014", "question": "buying with CNPJ for my office, can I still return it if I change my mind?", "relevant": ["business-purchases"]}
+{"id": "r015", "question": "the order is already on its way but I don't want it anymore", "relevant": ["cancel-after-shipping"]}
+{"id": "r016", "question": "can I just refuse the package when the courier comes?", "relevant": ["cancel-after-shipping", "damaged-package"]}
+{"id": "r017", "question": "I want to cancel what I ordered an hour ago", "relevant": ["cancel-order"]}
+{"id": "r018", "question": "where is the cancel button", "relevant": ["cancel-order"]}
+{"id": "r019", "question": "my order got cancelled and I didn't do anything", "relevant": ["canceled-by-seller"]}
+{"id": "r020", "question": "why would the store cancel my purchase", "relevant": ["canceled-by-seller"]}
+{"id": "r021", "question": "I cancelled, when does the money come back to my card?", "relevant": ["cancellation-refund", "refund-status"]}
+{"id": "r022", "question": "how do you refund a cancelled boleto order", "relevant": ["cancellation-refund", "refund-status"]}
+{"id": "r023", "question": "my credit card keeps getting refused at checkout", "relevant": ["card-declined"]}
+{"id": "r024", "question": "payment failed but I have limit on my card", "relevant": ["card-declined"]}
+{"id": "r025", "question": "I put the wrong apartment number, can I fix the address?", "relevant": ["change-order"]}
+{"id": "r026", "question": "can I add another item to an order I already placed", "relevant": ["change-order"]}
+{"id": "r027", "question": "nobody solved my problem, I want to file a complaint with Procon", "relevant": ["complaints-procon"]}
+{"id": "r028", "question": "how do I reach your ombudsman", "relevant": ["complaints-procon"]}
+{"id": "r029", "question": "I have a question about the voltage before I buy, can I ask the store?", "relevant": ["contact-seller"]}
+{"id": "r030", "question": "how do I send a message to the seller of my order", "relevant": ["contact-seller"]}
+{"id": "r031", "question": "how do I talk to a person?", "relevant": ["contact-support"]}
+{"id": "r032", "question": "are you open on saturday", "relevant": ["contact-support"]}
+{"id": "r033", "question": "my discount code says invalid", "relevant": ["coupons"]}
+{"id": "r034", "question": "I forgot to apply the promo code, can you add it now?", "relevant": ["coupons"]}
+{"id": "r035", "question": "the vase arrived shattered", "relevant": ["damaged-item"]}
+{"id": "r036", "question": "there's a big scratch on the table I received, what are my options?", "relevant": ["damaged-item"]}
+{"id": "r037", "question": "what photos do you need for a broken product", "relevant": ["damaged-item"]}
+{"id": "r038", "question": "the box is crushed, should I accept it from the delivery guy?", "relevant": ["damaged-package"]}
+{"id": "r039", "question": "package came wet and torn open", "relevant": ["damaged-package"]}
+{"id": "r040", "question": "app says delivered but I never got it", "relevant": ["delivered-not-received"]}
+{"id": "r041", "question": "someone signed for my package and it wasn't me", "relevant": ["delivered-not-received"]}
+{"id": "r042", "question": "how do I enter my CEP and address correctly", "relevant": ["delivery-address"]}
+{"id": "r043", "question": "my street has no number, how will the courier find me?", "relevant": ["delivery-address"]}
+{"id": "r044", "question": "why is everything taking so long, is there a Correios strike?", "relevant": ["delivery-delays"]}
+{"id": "r045", "question": "does black friday slow down deliveries", "relevant": ["delivery-delays"]}
+{"id": "r046", "question": "how many days to deliver to São Paulo", "relevant": ["delivery-times"]}
+{"id": "r047", "question": "how long does it take to ship to Bahia", "relevant": ["delivery-times"]}
+{"id": "r048", "question": "I see two charges on my card for one purchase", "relevant": ["double-charge"]}
+{"id": "r049", "question": "money taken twice", "relevant": ["double-charge"]}
+{"id": "r050", "question": "I want to delete the review I wrote", "relevant": ["edit-review"]}
+{"id": "r051", "question": "the seller offered me a discount to change my rating", "relevant": ["edit-review"]}
+{"id": "r052", "question": "can I trade this shirt for a different color", "relevant": ["exchange"]}
+{"id": "r053", "question": "wrong size, how do I swap it", "relevant": ["exchange"]}
+{"id": "r054", "question": "will they carry the wardrobe up to my 5th floor apartment?", "relevant": ["furniture-delivery"]}
+{"id": "r055", "question": "is assembly included with the sofa", "relevant": ["furniture-delivery"]}
+{"id": "r056", "question": "can I ship a present straight to my mom's house?", "relevant": ["gift-orders"]}
+{"id": "r057", "question": "will the price show on the package if it's a gift", "relevant": ["gift-orders"]}
+{"id": "r058", "question": "can I pay in 10x on my credit card", "relevant": ["installments"]}
+{"id": "r059", "question": "is there interest if I split the payment", "relevant": ["installments"]}
+{"id": "r060", "question": "do you deliver to Portugal?", "relevant": ["international-shipping"]}
+{"id": "r061", "question": "will I pay import taxes on my order", "relevant": ["international-shipping", "prices-and-taxes"]}
+{"id": "r062", "question": "where do I download the NF-e", "relevant": ["invoice-nota-fiscal"]}
+{"id": "r063", "question": "I need the receipt for my purchase for tax purposes", "relevant": ["invoice-nota-fiscal"]}
+{"id": "r064", "question": "the estimated date passed and still nothing", "relevant": ["late-delivery"]}
+{"id": "r065", "question": "my order is a week late, can I get my money back?", "relevant": ["late-delivery"]}
+{"id": "r066", "question": "how do I rate my purchase", "relevant": ["leave-review"]}
+{"id": "r067", "question": "how long do I have to leave a review", "relevant": ["leave-review"]}
+{"id": "r068", "question": "I wasn't home when they tried to deliver", "relevant": ["missed-delivery"]}
+{"id": "r069", "question": "where do I pick up my package from the post office?", "relevant": ["missed-delivery"]}
+{"id": "r070", "question": "the bed came without the screws", "relevant": ["missing-parts"]}
+{"id": "r071", "question": "the charger wasn't in the box", "relevant": ["missing-parts"]}
+{"id": "r072", "question": "why did I get two different tracking codes for one order", "relevant": ["multiple-sellers"]}
+{"id": "r073", "question": "only some of my items arrived, the rest is coming separately?", "relevant": ["multiple-sellers", "partial-delivery"]}
+{"id": "r074", "question": "my order still says created, why isn't it approved", "relevant": ["order-approval-delay", "order-status"]}
+{"id": "r075", "question": "payment under review for two days", "relevant": ["order-approval-delay"]}
+{"id": "r076", "question": "where can I see my old purchases", "relevant": ["order-history"]}
+{"id": "r077", "question": "an order I made is not showing in my account", "relevant": ["order-history"]}
+{"id": "r078", "question": "what does invoiced mean on my order", "relevant": ["order-status"]}
+{"id": "r079", "question": "what's the difference between processing and shipped", "relevant": ["order-status"]}
+{"id": "r080", "question": "my order status changed to unavailable", "relevant": ["order-unavailable", "order-status"]}
+{"id": "r081", "question": "the seller says the item is out of stock after I paid", "relevant": ["order-unavailable", "canceled-by-seller"]}
+{"id": "r082", "question": "when will this product be back in stock?", "relevant": ["out-of-stock"]}
+{"id": "r083", "question": "can you notify me when it's available again", "relevant": ["out-of-stock"]}
+{"id": "r084", "question": "the box came but one of the items I ordered wasn't inside", "relevant": ["partial-delivery"]}
+{"id": "r085", "question": "received 2 of my 3 products", "relevant": ["partial-delivery", "multiple-sellers"]}
+{"id": "r086", "question": "do you accept PayPal?", "relevant": ["payment-methods"]}
+{"id": "r087", "question": "what cards can I use", "relevant": ["payment-methods"]}
+{"id": "r088", "question": "can I pay cash on delivery", "relevant": ["payment-methods"]}
+{"id": "r089", "question": "do you store my credit card number?", "relevant": ["payment-security"]}
+{"id": "r090", "question": "is it safe to put my card on your site", "relevant": ["payment-security"]}
+{"id": "r091", "question": "how do I buy something on your site?", "relevant": ["place-order"]}
+{"id": "r092", "question": "what do I need to finish checkout", "relevant": ["place-order"]}
+{"id": "r093", "question": "the price went down the day after I bought it, can I get the difference back?", "relevant": ["price-change"]}
+{"id": "r094", "question": "it's cheaper now, do you have price protection", "relevant": ["price-change"]}
+{"id": "r095", "question": "does the price include ICMS", "relevant": ["prices-and-taxes"]}
+{"id": "r096", "question": "are there extra taxes added at checkout", "relevant": ["prices-and-taxes"]}
+{"id": "r097", "question": "I want you to delete all my data", "relevant": ["privacy-lgpd"]}
+{"id": "r098", "question": "how do I stop receiving marketing emails", "relevant": ["privacy-lgpd"]}
+{"id": "r099", "question": "what are the measurements of this table", "relevant": ["product-details"]}
+{"id": "r100", "question": "is this appliance 110 or 220 volts", "relevant": ["product-details"]}
+{"id": "r101", "question": "I sent the item back two weeks ago and still no refund", "relevant": ["refund-status"]}
+{"id": "r102", "question": "how long does a return refund take on credit card", "relevant": ["refund-status", "returns-window"]}
+{"id": "r103", "question": "I need proof of the reversal for my bank", "relevant": ["refund-status"]}
+{"id": "r104", "question": "do you deliver in rural areas of Amazonas?", "relevant": ["remote-areas", "delivery-times"]}
+{"id": "r105", "question": "the courier won't come to my neighbourhood because it's dangerous", "relevant": ["remote-areas"]}
+{"id": "r106", "question": "can I return makeup I already opened", "relevant": ["return-conditions"]}
+{"id": "r107", "question": "do I need the original box to send it back", "relevant": ["return-conditions"]}
+{"id": "r108", "question": "the seller refused my return", "relevant": ["return-rejected"]}
+{"id": "r109", "question": "they sent my returned item back to me, why?", "relevant": ["return-rejected"]}
+{"id": "r110", "question": "who pays the shipping when I send something back", "relevant": ["return-shipping-cost"]}
+{"id": "r111", "question": "how do I return a big fridge, it won't fit at the post office", "relevant": ["return-shipping-cost", "furniture-delivery"]}
+{"id": "r112", "question": "how many days do I have to give something back", "relevant": ["returns-window"]}
+{"id": "r113", "question": "I changed my mind about the purchase, can I still return it?", "relevant": ["returns-window"]}
+{"id": "r114", "question": "you asked me to review the order but it hasn't even arrived", "relevant": ["review-before-delivery"]}
+{"id": "r115", "question": "got the satisfaction survey email before the delivery", "relevant": ["review-before-delivery"]}
+{"id": "r116", "question": "my review was never published", "relevant": ["review-guidelines"]}
+{"id": "r117", "question": "why was my comment removed", "relevant": ["review-guidelines"]}
+{"id": "r118", "question": "got an SMS saying I need to pay a fee for my package to be released", "relevant": ["scams-phishing"]}
+{"id": "r119", "question": "someone called asking for my card security code, was that you?", "relevant": ["scams-phishing"]}
+{"id": "r120", "question": "how can I tell if a store is trustworthy", "relevant": ["seller-reputation"]}
+{"id": "r121", "question": "what do the seller stars mean", "relevant": ["seller-reputation"]}
+{"id": "r122", "question": "why is the freight so expensive", "relevant": ["shipping-cost"]}
+{"id": "r123", "question": "why am I paying shipping twice in one order", "relevant": ["shipping-cost", "multiple-sellers"]}
+{"id": "r124", "question": "where's my tracking number", "relevant": ["track-order"]}
+{"id": "r125", "question": "tracking hasn't updated in 3 days", "relevant": ["track-order"]}
+{"id": "r126", "question": "how do I use my gift card", "relevant": ["vouchers"]}
+{"id": "r127", "question": "can I pay part with a voucher and part with card", "relevant": ["vouchers"]}
+{"id": "r128", "question": "my TV stopped working after 2 months", "relevant": ["warranty-defects"]}
+{"id": "r129", "question": "how long is the warranty on electronics", "relevant": ["warranty-defects"]}
+{"id": "r130", "question": "they sent me a different product than what I ordered", "relevant": ["wrong-item"]}
+{"id": "r131", "question": "I ordered a blue kettle and got a toaster", "relevant": ["wrong-item"]}

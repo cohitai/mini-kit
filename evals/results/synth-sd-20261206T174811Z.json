@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "method": "sd",
+    "n": 240,
+    "kept": 70,
+    "kept_share": 0.2917,
+    "dropped_not_visible": 170,
+    "inspector_false_alarm_outside": 15,
+    "kept_share_by_object": {
+      "candle": 0.45,
+      "capsules": 0.0,
+      "cashew": 0.1,
+      "chewinggum": 0.55,
+      "fryum": 0.45,
+      "macaroni1": 0.1,
+      "macaroni2": 0.1,
+      "pcb1": 0.2,
+      "pcb2": 0.35,
+      "pcb3": 0.2,
+      "pcb4": 0.55,
+      "pipe_fryum": 0.45
+    }
+  }
+}

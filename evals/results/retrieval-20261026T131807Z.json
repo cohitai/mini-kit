@@ -1,0 +1,1876 @@
+{
+  "meta": {
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": null,
+    "articles": 64,
+    "chunks": 210
+  },
+  "summary": {
+    "bm25": {
+      "n": 132,
+      "recall@1": 0.5758,
+      "recall@5": 0.8788,
+      "mrr@10": 0.6976
+    },
+    "dense": {
+      "n": 132,
+      "recall@1": 0.7955,
+      "recall@5": 0.9621,
+      "mrr@10": 0.8762
+    },
+    "dense-instr": {
+      "n": 132,
+      "recall@1": 0.7727,
+      "recall@5": 0.9697,
+      "mrr@10": 0.8637
+    },
+    "pgvector": {
+      "n": 132,
+      "recall@1": 0.7955,
+      "recall@5": 0.9621,
+      "mrr@10": 0.8762
+    }
+  },
+  "misses": {
+    "bm25": [
+      {
+        "id": "r000",
+        "rank": null,
+        "top3": [
+          "missed-delivery",
+          "out-of-stock",
+          "contact-support"
+        ],
+        "question": "is the shop the one actually selling me this or someone else?",
+        "relevant": [
+          "about-marketplace"
+        ]
+      },
+      {
+        "id": "r002",
+        "rank": 3,
+        "top3": [
+          "business-purchases",
+          "delivered-not-received",
+          "account-cpf"
+        ],
+        "question": "do I really have to give my CPF to buy something?",
+        "relevant": [
+          "account-cpf"
+        ]
+      },
+      {
+        "id": "r006",
+        "rank": 5,
+        "top3": [
+          "privacy-lgpd",
+          "returns-window",
+          "wrong-item"
+        ],
+        "question": "I no longer have access to the email on my account",
+        "relevant": [
+          "account-settings"
+        ]
+      },
+      {
+        "id": "r012",
+        "rank": 2,
+        "top3": [
+          "review-before-delivery",
+          "boleto-expired",
+          "delivered-not-received"
+        ],
+        "question": "paid on the last day but my order got cancelled anyway",
+        "relevant": [
+          "boleto-expired"
+        ]
+      },
+      {
+        "id": "r013",
+        "rank": 3,
+        "top3": [
+          "warranty-defects",
+          "account-cpf",
+          "business-purchases"
+        ],
+        "question": "I need the invoice in my company's name",
+        "relevant": [
+          "business-purchases"
+        ]
+      },
+      {
+        "id": "r014",
+        "rank": 4,
+        "top3": [
+          "edit-review",
+          "change-order",
+          "invoice-nota-fiscal"
+        ],
+        "question": "buying with CNPJ for my office, can I still return it if I change my mind?",
+        "relevant": [
+          "business-purchases"
+        ]
+      },
+      {
+        "id": "r015",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "cancel-after-shipping",
+          "review-before-delivery"
+        ],
+        "question": "the order is already on its way but I don't want it anymore",
+        "relevant": [
+          "cancel-after-shipping"
+        ]
+      },
+      {
+        "id": "r017",
+        "rank": 3,
+        "top3": [
+          "return-shipping-cost",
+          "double-charge",
+          "cancel-order"
+        ],
+        "question": "I want to cancel what I ordered an hour ago",
+        "relevant": [
+          "cancel-order"
+        ]
+      },
+      {
+        "id": "r019",
+        "rank": null,
+        "top3": [
+          "review-before-delivery",
+          "delivered-not-received",
+          "privacy-lgpd"
+        ],
+        "question": "my order got cancelled and I didn't do anything",
+        "relevant": [
+          "canceled-by-seller"
+        ]
+      },
+      {
+        "id": "r022",
+        "rank": 2,
+        "top3": [
+          "cancel-order",
+          "cancellation-refund",
+          "vouchers"
+        ],
+        "question": "how do you refund a cancelled boleto order",
+        "relevant": [
+          "cancellation-refund",
+          "refund-status"
+        ]
+      },
+      {
+        "id": "r023",
+        "rank": 9,
+        "top3": [
+          "refund-status",
+          "installments",
+          "payment-methods"
+        ],
+        "question": "my credit card keeps getting refused at checkout",
+        "relevant": [
+          "card-declined"
+        ]
+      },
+      {
+        "id": "r025",
+        "rank": 4,
+        "top3": [
+          "delivery-address",
+          "wrong-item",
+          "place-order"
+        ],
+        "question": "I put the wrong apartment number, can I fix the address?",
+        "relevant": [
+          "change-order"
+        ]
+      },
+      {
+        "id": "r026",
+        "rank": 8,
+        "top3": [
+          "exchange",
+          "price-change",
+          "order-unavailable"
+        ],
+        "question": "can I add another item to an order I already placed",
+        "relevant": [
+          "change-order"
+        ]
+      },
+      {
+        "id": "r030",
+        "rank": 4,
+        "top3": [
+          "scams-phishing",
+          "damaged-item",
+          "leave-review"
+        ],
+        "question": "how do I send a message to the seller of my order",
+        "relevant": [
+          "contact-seller"
+        ]
+      },
+      {
+        "id": "r031",
+        "rank": 4,
+        "top3": [
+          "returns-window",
+          "complaints-procon",
+          "invoice-nota-fiscal"
+        ],
+        "question": "how do I talk to a person?",
+        "relevant": [
+          "contact-support"
+        ]
+      },
+      {
+        "id": "r033",
+        "rank": 4,
+        "top3": [
+          "track-order",
+          "missing-parts",
+          "order-unavailable"
+        ],
+        "question": "my discount code says invalid",
+        "relevant": [
+          "coupons"
+        ]
+      },
+      {
+        "id": "r034",
+        "rank": 12,
+        "top3": [
+          "account-settings",
+          "vouchers",
+          "gift-orders"
+        ],
+        "question": "I forgot to apply the promo code, can you add it now?",
+        "relevant": [
+          "coupons"
+        ]
+      },
+      {
+        "id": "r037",
+        "rank": 2,
+        "top3": [
+          "return-conditions",
+          "damaged-item",
+          "account-cpf"
+        ],
+        "question": "what photos do you need for a broken product",
+        "relevant": [
+          "damaged-item"
+        ]
+      },
+      {
+        "id": "r041",
+        "rank": 5,
+        "top3": [
+          "missed-delivery",
+          "review-guidelines",
+          "gift-orders"
+        ],
+        "question": "someone signed for my package and it wasn't me",
+        "relevant": [
+          "delivered-not-received"
+        ]
+      },
+      {
+        "id": "r044",
+        "rank": null,
+        "top3": [
+          "returns-window",
+          "contact-seller",
+          "multiple-sellers"
+        ],
+        "question": "why is everything taking so long, is there a Correios strike?",
+        "relevant": [
+          "delivery-delays"
+        ]
+      },
+      {
+        "id": "r046",
+        "rank": 5,
+        "top3": [
+          "missed-delivery",
+          "remote-areas",
+          "warranty-defects"
+        ],
+        "question": "how many days to deliver to S\u00e3o Paulo",
+        "relevant": [
+          "delivery-times"
+        ]
+      },
+      {
+        "id": "r048",
+        "rank": 2,
+        "top3": [
+          "shipping-cost",
+          "double-charge",
+          "vouchers"
+        ],
+        "question": "I see two charges on my card for one purchase",
+        "relevant": [
+          "double-charge"
+        ]
+      },
+      {
+        "id": "r049",
+        "rank": 2,
+        "top3": [
+          "canceled-by-seller",
+          "double-charge",
+          "payment-methods"
+        ],
+        "question": "money taken twice",
+        "relevant": [
+          "double-charge"
+        ]
+      },
+      {
+        "id": "r051",
+        "rank": 2,
+        "top3": [
+          "review-guidelines",
+          "edit-review",
+          "out-of-stock"
+        ],
+        "question": "the seller offered me a discount to change my rating",
+        "relevant": [
+          "edit-review"
+        ]
+      },
+      {
+        "id": "r053",
+        "rank": 4,
+        "top3": [
+          "wrong-item",
+          "change-order",
+          "delivery-address"
+        ],
+        "question": "wrong size, how do I swap it",
+        "relevant": [
+          "exchange"
+        ]
+      },
+      {
+        "id": "r055",
+        "rank": 2,
+        "top3": [
+          "missing-parts",
+          "furniture-delivery",
+          "prices-and-taxes"
+        ],
+        "question": "is assembly included with the sofa",
+        "relevant": [
+          "furniture-delivery"
+        ]
+      },
+      {
+        "id": "r056",
+        "rank": 2,
+        "top3": [
+          "delivery-address",
+          "gift-orders",
+          "shipping-cost"
+        ],
+        "question": "can I ship a present straight to my mom's house?",
+        "relevant": [
+          "gift-orders"
+        ]
+      },
+      {
+        "id": "r060",
+        "rank": 2,
+        "top3": [
+          "remote-areas",
+          "international-shipping",
+          "missed-delivery"
+        ],
+        "question": "do you deliver to Portugal?",
+        "relevant": [
+          "international-shipping"
+        ]
+      },
+      {
+        "id": "r063",
+        "rank": null,
+        "top3": [
+          "account-cpf",
+          "privacy-lgpd",
+          "order-approval-delay"
+        ],
+        "question": "I need the receipt for my purchase for tax purposes",
+        "relevant": [
+          "invoice-nota-fiscal"
+        ]
+      },
+      {
+        "id": "r065",
+        "rank": 3,
+        "top3": [
+          "cancellation-refund",
+          "review-before-delivery",
+          "late-delivery"
+        ],
+        "question": "my order is a week late, can I get my money back?",
+        "relevant": [
+          "late-delivery"
+        ]
+      },
+      {
+        "id": "r067",
+        "rank": 4,
+        "top3": [
+          "seller-reputation",
+          "edit-review",
+          "returns-window"
+        ],
+        "question": "how long do I have to leave a review",
+        "relevant": [
+          "leave-review"
+        ]
+      },
+      {
+        "id": "r069",
+        "rank": 8,
+        "top3": [
+          "refund-status",
+          "leave-review",
+          "returns-window"
+        ],
+        "question": "where do I pick up my package from the post office?",
+        "relevant": [
+          "missed-delivery"
+        ]
+      },
+      {
+        "id": "r071",
+        "rank": 2,
+        "top3": [
+          "review-guidelines",
+          "missing-parts",
+          "return-conditions"
+        ],
+        "question": "the charger wasn't in the box",
+        "relevant": [
+          "missing-parts"
+        ]
+      },
+      {
+        "id": "r075",
+        "rank": 4,
+        "top3": [
+          "double-charge",
+          "leave-review",
+          "edit-review"
+        ],
+        "question": "payment under review for two days",
+        "relevant": [
+          "order-approval-delay"
+        ]
+      },
+      {
+        "id": "r079",
+        "rank": 2,
+        "top3": [
+          "cancel-order",
+          "order-status",
+          "price-change"
+        ],
+        "question": "what's the difference between processing and shipped",
+        "relevant": [
+          "order-status"
+        ]
+      },
+      {
+        "id": "r081",
+        "rank": 3,
+        "top3": [
+          "out-of-stock",
+          "order-status",
+          "canceled-by-seller"
+        ],
+        "question": "the seller says the item is out of stock after I paid",
+        "relevant": [
+          "order-unavailable",
+          "canceled-by-seller"
+        ]
+      },
+      {
+        "id": "r084",
+        "rank": 7,
+        "top3": [
+          "missing-parts",
+          "return-conditions",
+          "damaged-package"
+        ],
+        "question": "the box came but one of the items I ordered wasn't inside",
+        "relevant": [
+          "partial-delivery"
+        ]
+      },
+      {
+        "id": "r085",
+        "rank": 2,
+        "top3": [
+          "delivery-times",
+          "partial-delivery",
+          "order-status"
+        ],
+        "question": "received 2 of my 3 products",
+        "relevant": [
+          "partial-delivery",
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r087",
+        "rank": 3,
+        "top3": [
+          "installments",
+          "vouchers",
+          "payment-methods"
+        ],
+        "question": "what cards can I use",
+        "relevant": [
+          "payment-methods"
+        ]
+      },
+      {
+        "id": "r091",
+        "rank": null,
+        "top3": [
+          "account-settings",
+          "contact-support",
+          "leave-review"
+        ],
+        "question": "how do I buy something on your site?",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r092",
+        "rank": 2,
+        "top3": [
+          "return-conditions",
+          "place-order",
+          "cancel-order"
+        ],
+        "question": "what do I need to finish checkout",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r094",
+        "rank": 2,
+        "top3": [
+          "complaints-procon",
+          "price-change",
+          "boleto-expired"
+        ],
+        "question": "it's cheaper now, do you have price protection",
+        "relevant": [
+          "price-change"
+        ]
+      },
+      {
+        "id": "r101",
+        "rank": 6,
+        "top3": [
+          "return-rejected",
+          "remote-areas",
+          "wrong-item"
+        ],
+        "question": "I sent the item back two weeks ago and still no refund",
+        "relevant": [
+          "refund-status"
+        ]
+      },
+      {
+        "id": "r105",
+        "rank": null,
+        "top3": [
+          "review-guidelines",
+          "change-order",
+          "cancel-after-shipping"
+        ],
+        "question": "the courier won't come to my neighbourhood because it's dangerous",
+        "relevant": [
+          "remote-areas"
+        ]
+      },
+      {
+        "id": "r106",
+        "rank": null,
+        "top3": [
+          "cancel-after-shipping",
+          "price-change",
+          "damaged-package"
+        ],
+        "question": "can I return makeup I already opened",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r110",
+        "rank": 2,
+        "top3": [
+          "cancellation-refund",
+          "return-shipping-cost",
+          "about-marketplace"
+        ],
+        "question": "who pays the shipping when I send something back",
+        "relevant": [
+          "return-shipping-cost"
+        ]
+      },
+      {
+        "id": "r113",
+        "rank": null,
+        "top3": [
+          "cancel-after-shipping",
+          "damaged-package",
+          "change-order"
+        ],
+        "question": "I changed my mind about the purchase, can I still return it?",
+        "relevant": [
+          "returns-window"
+        ]
+      },
+      {
+        "id": "r117",
+        "rank": null,
+        "top3": [
+          "canceled-by-seller",
+          "card-declined",
+          "return-rejected"
+        ],
+        "question": "why was my comment removed",
+        "relevant": [
+          "review-guidelines"
+        ]
+      },
+      {
+        "id": "r119",
+        "rank": 2,
+        "top3": [
+          "payment-security",
+          "scams-phishing",
+          "card-declined"
+        ],
+        "question": "someone called asking for my card security code, was that you?",
+        "relevant": [
+          "scams-phishing"
+        ]
+      },
+      {
+        "id": "r120",
+        "rank": 5,
+        "top3": [
+          "review-before-delivery",
+          "damaged-package",
+          "payment-security"
+        ],
+        "question": "how can I tell if a store is trustworthy",
+        "relevant": [
+          "seller-reputation"
+        ]
+      },
+      {
+        "id": "r121",
+        "rank": 2,
+        "top3": [
+          "order-status",
+          "seller-reputation",
+          "leave-review"
+        ],
+        "question": "what do the seller stars mean",
+        "relevant": [
+          "seller-reputation"
+        ]
+      },
+      {
+        "id": "r122",
+        "rank": 4,
+        "top3": [
+          "multiple-sellers",
+          "about-marketplace",
+          "missing-parts"
+        ],
+        "question": "why is the freight so expensive",
+        "relevant": [
+          "shipping-cost"
+        ]
+      },
+      {
+        "id": "r123",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "multiple-sellers",
+          "boleto"
+        ],
+        "question": "why am I paying shipping twice in one order",
+        "relevant": [
+          "shipping-cost",
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r124",
+        "rank": 2,
+        "top3": [
+          "order-history",
+          "track-order",
+          "multiple-sellers"
+        ],
+        "question": "where's my tracking number",
+        "relevant": [
+          "track-order"
+        ]
+      },
+      {
+        "id": "r125",
+        "rank": 4,
+        "top3": [
+          "order-approval-delay",
+          "delivered-not-received",
+          "review-before-delivery"
+        ],
+        "question": "tracking hasn't updated in 3 days",
+        "relevant": [
+          "track-order"
+        ]
+      },
+      {
+        "id": "r130",
+        "rank": 9,
+        "top3": [
+          "out-of-stock",
+          "return-conditions",
+          "review-guidelines"
+        ],
+        "question": "they sent me a different product than what I ordered",
+        "relevant": [
+          "wrong-item"
+        ]
+      }
+    ],
+    "dense": [
+      {
+        "id": "r006",
+        "rank": 2,
+        "top3": [
+          "privacy-lgpd",
+          "account-settings",
+          "scams-phishing"
+        ],
+        "question": "I no longer have access to the email on my account",
+        "relevant": [
+          "account-settings"
+        ]
+      },
+      {
+        "id": "r012",
+        "rank": 3,
+        "top3": [
+          "cancellation-refund",
+          "canceled-by-seller",
+          "boleto-expired"
+        ],
+        "question": "paid on the last day but my order got cancelled anyway",
+        "relevant": [
+          "boleto-expired"
+        ]
+      },
+      {
+        "id": "r013",
+        "rank": 2,
+        "top3": [
+          "invoice-nota-fiscal",
+          "business-purchases",
+          "order-status"
+        ],
+        "question": "I need the invoice in my company's name",
+        "relevant": [
+          "business-purchases"
+        ]
+      },
+      {
+        "id": "r022",
+        "rank": 3,
+        "top3": [
+          "cancel-order",
+          "boleto-expired",
+          "cancellation-refund"
+        ],
+        "question": "how do you refund a cancelled boleto order",
+        "relevant": [
+          "cancellation-refund",
+          "refund-status"
+        ]
+      },
+      {
+        "id": "r025",
+        "rank": 2,
+        "top3": [
+          "delivery-address",
+          "change-order",
+          "delivered-not-received"
+        ],
+        "question": "I put the wrong apartment number, can I fix the address?",
+        "relevant": [
+          "change-order"
+        ]
+      },
+      {
+        "id": "r029",
+        "rank": 2,
+        "top3": [
+          "product-details",
+          "contact-seller",
+          "contact-support"
+        ],
+        "question": "I have a question about the voltage before I buy, can I ask the store?",
+        "relevant": [
+          "contact-seller"
+        ]
+      },
+      {
+        "id": "r032",
+        "rank": null,
+        "top3": [
+          "review-before-delivery",
+          "order-approval-delay",
+          "boleto-expired"
+        ],
+        "question": "are you open on saturday",
+        "relevant": [
+          "contact-support"
+        ]
+      },
+      {
+        "id": "r035",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "damaged-item",
+          "warranty-defects"
+        ],
+        "question": "the vase arrived shattered",
+        "relevant": [
+          "damaged-item"
+        ]
+      },
+      {
+        "id": "r041",
+        "rank": 2,
+        "top3": [
+          "missed-delivery",
+          "delivered-not-received",
+          "scams-phishing"
+        ],
+        "question": "someone signed for my package and it wasn't me",
+        "relevant": [
+          "delivered-not-received"
+        ]
+      },
+      {
+        "id": "r043",
+        "rank": 2,
+        "top3": [
+          "missed-delivery",
+          "delivery-address",
+          "delivered-not-received"
+        ],
+        "question": "my street has no number, how will the courier find me?",
+        "relevant": [
+          "delivery-address"
+        ]
+      },
+      {
+        "id": "r053",
+        "rank": 2,
+        "top3": [
+          "wrong-item",
+          "exchange",
+          "change-order"
+        ],
+        "question": "wrong size, how do I swap it",
+        "relevant": [
+          "exchange"
+        ]
+      },
+      {
+        "id": "r055",
+        "rank": 2,
+        "top3": [
+          "missing-parts",
+          "furniture-delivery",
+          "partial-delivery"
+        ],
+        "question": "is assembly included with the sofa",
+        "relevant": [
+          "furniture-delivery"
+        ]
+      },
+      {
+        "id": "r060",
+        "rank": 2,
+        "top3": [
+          "remote-areas",
+          "international-shipping",
+          "delivered-not-received"
+        ],
+        "question": "do you deliver to Portugal?",
+        "relevant": [
+          "international-shipping"
+        ]
+      },
+      {
+        "id": "r072",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "multiple-sellers",
+          "partial-delivery"
+        ],
+        "question": "why did I get two different tracking codes for one order",
+        "relevant": [
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r075",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "order-approval-delay",
+          "return-rejected"
+        ],
+        "question": "payment under review for two days",
+        "relevant": [
+          "order-approval-delay"
+        ]
+      },
+      {
+        "id": "r081",
+        "rank": 2,
+        "top3": [
+          "out-of-stock",
+          "canceled-by-seller",
+          "order-unavailable"
+        ],
+        "question": "the seller says the item is out of stock after I paid",
+        "relevant": [
+          "order-unavailable",
+          "canceled-by-seller"
+        ]
+      },
+      {
+        "id": "r087",
+        "rank": 2,
+        "top3": [
+          "vouchers",
+          "payment-methods",
+          "installments"
+        ],
+        "question": "what cards can I use",
+        "relevant": [
+          "payment-methods"
+        ]
+      },
+      {
+        "id": "r091",
+        "rank": 2,
+        "top3": [
+          "contact-seller",
+          "place-order",
+          "out-of-stock"
+        ],
+        "question": "how do I buy something on your site?",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r092",
+        "rank": 11,
+        "top3": [
+          "vouchers",
+          "business-purchases",
+          "order-history"
+        ],
+        "question": "what do I need to finish checkout",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r105",
+        "rank": 5,
+        "top3": [
+          "delivered-not-received",
+          "delivery-delays",
+          "damaged-package"
+        ],
+        "question": "the courier won't come to my neighbourhood because it's dangerous",
+        "relevant": [
+          "remote-areas"
+        ]
+      },
+      {
+        "id": "r106",
+        "rank": 2,
+        "top3": [
+          "damaged-item",
+          "return-conditions",
+          "exchange"
+        ],
+        "question": "can I return makeup I already opened",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r107",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "return-conditions",
+          "cancel-after-shipping"
+        ],
+        "question": "do I need the original box to send it back",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r113",
+        "rank": null,
+        "top3": [
+          "wrong-item",
+          "cancel-after-shipping",
+          "exchange"
+        ],
+        "question": "I changed my mind about the purchase, can I still return it?",
+        "relevant": [
+          "returns-window"
+        ]
+      },
+      {
+        "id": "r117",
+        "rank": 8,
+        "top3": [
+          "edit-review",
+          "canceled-by-seller",
+          "privacy-lgpd"
+        ],
+        "question": "why was my comment removed",
+        "relevant": [
+          "review-guidelines"
+        ]
+      },
+      {
+        "id": "r122",
+        "rank": 6,
+        "top3": [
+          "about-marketplace",
+          "return-shipping-cost",
+          "multiple-sellers"
+        ],
+        "question": "why is the freight so expensive",
+        "relevant": [
+          "shipping-cost"
+        ]
+      },
+      {
+        "id": "r123",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "shipping-cost",
+          "scams-phishing"
+        ],
+        "question": "why am I paying shipping twice in one order",
+        "relevant": [
+          "shipping-cost",
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r131",
+        "rank": 2,
+        "top3": [
+          "partial-delivery",
+          "wrong-item",
+          "late-delivery"
+        ],
+        "question": "I ordered a blue kettle and got a toaster",
+        "relevant": [
+          "wrong-item"
+        ]
+      }
+    ],
+    "dense-instr": [
+      {
+        "id": "r006",
+        "rank": 2,
+        "top3": [
+          "privacy-lgpd",
+          "account-settings",
+          "order-history"
+        ],
+        "question": "I no longer have access to the email on my account",
+        "relevant": [
+          "account-settings"
+        ]
+      },
+      {
+        "id": "r011",
+        "rank": 2,
+        "top3": [
+          "canceled-by-seller",
+          "boleto-expired",
+          "cancellation-refund"
+        ],
+        "question": "didn't pay the boleto on time, can you send me a new one?",
+        "relevant": [
+          "boleto-expired"
+        ]
+      },
+      {
+        "id": "r012",
+        "rank": 3,
+        "top3": [
+          "canceled-by-seller",
+          "cancellation-refund",
+          "boleto-expired"
+        ],
+        "question": "paid on the last day but my order got cancelled anyway",
+        "relevant": [
+          "boleto-expired"
+        ]
+      },
+      {
+        "id": "r013",
+        "rank": 2,
+        "top3": [
+          "invoice-nota-fiscal",
+          "business-purchases",
+          "account-cpf"
+        ],
+        "question": "I need the invoice in my company's name",
+        "relevant": [
+          "business-purchases"
+        ]
+      },
+      {
+        "id": "r017",
+        "rank": 2,
+        "top3": [
+          "canceled-by-seller",
+          "cancel-order",
+          "cancel-after-shipping"
+        ],
+        "question": "I want to cancel what I ordered an hour ago",
+        "relevant": [
+          "cancel-order"
+        ]
+      },
+      {
+        "id": "r025",
+        "rank": 2,
+        "top3": [
+          "delivery-address",
+          "change-order",
+          "wrong-item"
+        ],
+        "question": "I put the wrong apartment number, can I fix the address?",
+        "relevant": [
+          "change-order"
+        ]
+      },
+      {
+        "id": "r032",
+        "rank": null,
+        "top3": [
+          "boleto-expired",
+          "installments",
+          "order-approval-delay"
+        ],
+        "question": "are you open on saturday",
+        "relevant": [
+          "contact-support"
+        ]
+      },
+      {
+        "id": "r035",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "damaged-item",
+          "warranty-defects"
+        ],
+        "question": "the vase arrived shattered",
+        "relevant": [
+          "damaged-item"
+        ]
+      },
+      {
+        "id": "r041",
+        "rank": 2,
+        "top3": [
+          "missed-delivery",
+          "delivered-not-received",
+          "multiple-sellers"
+        ],
+        "question": "someone signed for my package and it wasn't me",
+        "relevant": [
+          "delivered-not-received"
+        ]
+      },
+      {
+        "id": "r043",
+        "rank": 3,
+        "top3": [
+          "missed-delivery",
+          "delivered-not-received",
+          "delivery-address"
+        ],
+        "question": "my street has no number, how will the courier find me?",
+        "relevant": [
+          "delivery-address"
+        ]
+      },
+      {
+        "id": "r053",
+        "rank": 2,
+        "top3": [
+          "wrong-item",
+          "exchange",
+          "change-order"
+        ],
+        "question": "wrong size, how do I swap it",
+        "relevant": [
+          "exchange"
+        ]
+      },
+      {
+        "id": "r055",
+        "rank": 2,
+        "top3": [
+          "missing-parts",
+          "furniture-delivery",
+          "partial-delivery"
+        ],
+        "question": "is assembly included with the sofa",
+        "relevant": [
+          "furniture-delivery"
+        ]
+      },
+      {
+        "id": "r060",
+        "rank": 2,
+        "top3": [
+          "remote-areas",
+          "international-shipping",
+          "delivered-not-received"
+        ],
+        "question": "do you deliver to Portugal?",
+        "relevant": [
+          "international-shipping"
+        ]
+      },
+      {
+        "id": "r063",
+        "rank": 2,
+        "top3": [
+          "account-cpf",
+          "invoice-nota-fiscal",
+          "business-purchases"
+        ],
+        "question": "I need the receipt for my purchase for tax purposes",
+        "relevant": [
+          "invoice-nota-fiscal"
+        ]
+      },
+      {
+        "id": "r065",
+        "rank": 2,
+        "top3": [
+          "boleto-expired",
+          "late-delivery",
+          "order-unavailable"
+        ],
+        "question": "my order is a week late, can I get my money back?",
+        "relevant": [
+          "late-delivery"
+        ]
+      },
+      {
+        "id": "r068",
+        "rank": 3,
+        "top3": [
+          "delivered-not-received",
+          "delivery-delays",
+          "missed-delivery"
+        ],
+        "question": "I wasn't home when they tried to deliver",
+        "relevant": [
+          "missed-delivery"
+        ]
+      },
+      {
+        "id": "r069",
+        "rank": 2,
+        "top3": [
+          "delivered-not-received",
+          "missed-delivery",
+          "invoice-nota-fiscal"
+        ],
+        "question": "where do I pick up my package from the post office?",
+        "relevant": [
+          "missed-delivery"
+        ]
+      },
+      {
+        "id": "r072",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "multiple-sellers",
+          "track-order"
+        ],
+        "question": "why did I get two different tracking codes for one order",
+        "relevant": [
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r081",
+        "rank": 2,
+        "top3": [
+          "out-of-stock",
+          "order-unavailable",
+          "canceled-by-seller"
+        ],
+        "question": "the seller says the item is out of stock after I paid",
+        "relevant": [
+          "order-unavailable",
+          "canceled-by-seller"
+        ]
+      },
+      {
+        "id": "r087",
+        "rank": 2,
+        "top3": [
+          "vouchers",
+          "payment-methods",
+          "installments"
+        ],
+        "question": "what cards can I use",
+        "relevant": [
+          "payment-methods"
+        ]
+      },
+      {
+        "id": "r088",
+        "rank": 2,
+        "top3": [
+          "gift-orders",
+          "payment-methods",
+          "place-order"
+        ],
+        "question": "can I pay cash on delivery",
+        "relevant": [
+          "payment-methods"
+        ]
+      },
+      {
+        "id": "r091",
+        "rank": 3,
+        "top3": [
+          "contact-seller",
+          "business-purchases",
+          "place-order"
+        ],
+        "question": "how do I buy something on your site?",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r092",
+        "rank": null,
+        "top3": [
+          "account-cpf",
+          "order-history",
+          "cancel-order"
+        ],
+        "question": "what do I need to finish checkout",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r105",
+        "rank": 7,
+        "top3": [
+          "furniture-delivery",
+          "delivered-not-received",
+          "damaged-package"
+        ],
+        "question": "the courier won't come to my neighbourhood because it's dangerous",
+        "relevant": [
+          "remote-areas"
+        ]
+      },
+      {
+        "id": "r107",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "return-conditions",
+          "return-shipping-cost"
+        ],
+        "question": "do I need the original box to send it back",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r113",
+        "rank": null,
+        "top3": [
+          "price-change",
+          "wrong-item",
+          "edit-review"
+        ],
+        "question": "I changed my mind about the purchase, can I still return it?",
+        "relevant": [
+          "returns-window"
+        ]
+      },
+      {
+        "id": "r117",
+        "rank": 5,
+        "top3": [
+          "edit-review",
+          "canceled-by-seller",
+          "privacy-lgpd"
+        ],
+        "question": "why was my comment removed",
+        "relevant": [
+          "review-guidelines"
+        ]
+      },
+      {
+        "id": "r122",
+        "rank": 3,
+        "top3": [
+          "about-marketplace",
+          "return-shipping-cost",
+          "shipping-cost"
+        ],
+        "question": "why is the freight so expensive",
+        "relevant": [
+          "shipping-cost"
+        ]
+      },
+      {
+        "id": "r123",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "shipping-cost",
+          "return-shipping-cost"
+        ],
+        "question": "why am I paying shipping twice in one order",
+        "relevant": [
+          "shipping-cost",
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r131",
+        "rank": 2,
+        "top3": [
+          "partial-delivery",
+          "wrong-item",
+          "double-charge"
+        ],
+        "question": "I ordered a blue kettle and got a toaster",
+        "relevant": [
+          "wrong-item"
+        ]
+      }
+    ],
+    "pgvector": [
+      {
+        "id": "r006",
+        "rank": 2,
+        "top3": [
+          "privacy-lgpd",
+          "account-settings",
+          "scams-phishing"
+        ],
+        "question": "I no longer have access to the email on my account",
+        "relevant": [
+          "account-settings"
+        ]
+      },
+      {
+        "id": "r012",
+        "rank": 3,
+        "top3": [
+          "cancellation-refund",
+          "canceled-by-seller",
+          "boleto-expired"
+        ],
+        "question": "paid on the last day but my order got cancelled anyway",
+        "relevant": [
+          "boleto-expired"
+        ]
+      },
+      {
+        "id": "r013",
+        "rank": 2,
+        "top3": [
+          "invoice-nota-fiscal",
+          "business-purchases",
+          "order-status"
+        ],
+        "question": "I need the invoice in my company's name",
+        "relevant": [
+          "business-purchases"
+        ]
+      },
+      {
+        "id": "r022",
+        "rank": 3,
+        "top3": [
+          "cancel-order",
+          "boleto-expired",
+          "cancellation-refund"
+        ],
+        "question": "how do you refund a cancelled boleto order",
+        "relevant": [
+          "cancellation-refund",
+          "refund-status"
+        ]
+      },
+      {
+        "id": "r025",
+        "rank": 2,
+        "top3": [
+          "delivery-address",
+          "change-order",
+          "delivered-not-received"
+        ],
+        "question": "I put the wrong apartment number, can I fix the address?",
+        "relevant": [
+          "change-order"
+        ]
+      },
+      {
+        "id": "r029",
+        "rank": 2,
+        "top3": [
+          "product-details",
+          "contact-seller",
+          "contact-support"
+        ],
+        "question": "I have a question about the voltage before I buy, can I ask the store?",
+        "relevant": [
+          "contact-seller"
+        ]
+      },
+      {
+        "id": "r032",
+        "rank": null,
+        "top3": [
+          "review-before-delivery",
+          "order-approval-delay",
+          "boleto-expired"
+        ],
+        "question": "are you open on saturday",
+        "relevant": [
+          "contact-support"
+        ]
+      },
+      {
+        "id": "r035",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "damaged-item",
+          "warranty-defects"
+        ],
+        "question": "the vase arrived shattered",
+        "relevant": [
+          "damaged-item"
+        ]
+      },
+      {
+        "id": "r041",
+        "rank": 2,
+        "top3": [
+          "missed-delivery",
+          "delivered-not-received",
+          "scams-phishing"
+        ],
+        "question": "someone signed for my package and it wasn't me",
+        "relevant": [
+          "delivered-not-received"
+        ]
+      },
+      {
+        "id": "r043",
+        "rank": 2,
+        "top3": [
+          "missed-delivery",
+          "delivery-address",
+          "delivered-not-received"
+        ],
+        "question": "my street has no number, how will the courier find me?",
+        "relevant": [
+          "delivery-address"
+        ]
+      },
+      {
+        "id": "r053",
+        "rank": 2,
+        "top3": [
+          "wrong-item",
+          "exchange",
+          "change-order"
+        ],
+        "question": "wrong size, how do I swap it",
+        "relevant": [
+          "exchange"
+        ]
+      },
+      {
+        "id": "r055",
+        "rank": 2,
+        "top3": [
+          "missing-parts",
+          "furniture-delivery",
+          "partial-delivery"
+        ],
+        "question": "is assembly included with the sofa",
+        "relevant": [
+          "furniture-delivery"
+        ]
+      },
+      {
+        "id": "r060",
+        "rank": 2,
+        "top3": [
+          "remote-areas",
+          "international-shipping",
+          "delivered-not-received"
+        ],
+        "question": "do you deliver to Portugal?",
+        "relevant": [
+          "international-shipping"
+        ]
+      },
+      {
+        "id": "r072",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "multiple-sellers",
+          "partial-delivery"
+        ],
+        "question": "why did I get two different tracking codes for one order",
+        "relevant": [
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r075",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "order-approval-delay",
+          "return-rejected"
+        ],
+        "question": "payment under review for two days",
+        "relevant": [
+          "order-approval-delay"
+        ]
+      },
+      {
+        "id": "r081",
+        "rank": 2,
+        "top3": [
+          "out-of-stock",
+          "canceled-by-seller",
+          "order-unavailable"
+        ],
+        "question": "the seller says the item is out of stock after I paid",
+        "relevant": [
+          "order-unavailable",
+          "canceled-by-seller"
+        ]
+      },
+      {
+        "id": "r087",
+        "rank": 2,
+        "top3": [
+          "vouchers",
+          "payment-methods",
+          "installments"
+        ],
+        "question": "what cards can I use",
+        "relevant": [
+          "payment-methods"
+        ]
+      },
+      {
+        "id": "r091",
+        "rank": 2,
+        "top3": [
+          "contact-seller",
+          "place-order",
+          "out-of-stock"
+        ],
+        "question": "how do I buy something on your site?",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r092",
+        "rank": 11,
+        "top3": [
+          "vouchers",
+          "business-purchases",
+          "order-history"
+        ],
+        "question": "what do I need to finish checkout",
+        "relevant": [
+          "place-order"
+        ]
+      },
+      {
+        "id": "r105",
+        "rank": 5,
+        "top3": [
+          "delivered-not-received",
+          "delivery-delays",
+          "damaged-package"
+        ],
+        "question": "the courier won't come to my neighbourhood because it's dangerous",
+        "relevant": [
+          "remote-areas"
+        ]
+      },
+      {
+        "id": "r106",
+        "rank": 2,
+        "top3": [
+          "damaged-item",
+          "return-conditions",
+          "exchange"
+        ],
+        "question": "can I return makeup I already opened",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r107",
+        "rank": 2,
+        "top3": [
+          "damaged-package",
+          "return-conditions",
+          "cancel-after-shipping"
+        ],
+        "question": "do I need the original box to send it back",
+        "relevant": [
+          "return-conditions"
+        ]
+      },
+      {
+        "id": "r113",
+        "rank": null,
+        "top3": [
+          "wrong-item",
+          "cancel-after-shipping",
+          "exchange"
+        ],
+        "question": "I changed my mind about the purchase, can I still return it?",
+        "relevant": [
+          "returns-window"
+        ]
+      },
+      {
+        "id": "r117",
+        "rank": 8,
+        "top3": [
+          "edit-review",
+          "canceled-by-seller",
+          "privacy-lgpd"
+        ],
+        "question": "why was my comment removed",
+        "relevant": [
+          "review-guidelines"
+        ]
+      },
+      {
+        "id": "r122",
+        "rank": 6,
+        "top3": [
+          "about-marketplace",
+          "return-shipping-cost",
+          "multiple-sellers"
+        ],
+        "question": "why is the freight so expensive",
+        "relevant": [
+          "shipping-cost"
+        ]
+      },
+      {
+        "id": "r123",
+        "rank": 2,
+        "top3": [
+          "double-charge",
+          "shipping-cost",
+          "scams-phishing"
+        ],
+        "question": "why am I paying shipping twice in one order",
+        "relevant": [
+          "shipping-cost",
+          "multiple-sellers"
+        ]
+      },
+      {
+        "id": "r131",
+        "rank": 2,
+        "top3": [
+          "partial-delivery",
+          "wrong-item",
+          "late-delivery"
+        ],
+        "question": "I ordered a blue kettle and got a toaster",
+        "relevant": [
+          "wrong-item"
+        ]
+      }
+    ]
+  }
+}

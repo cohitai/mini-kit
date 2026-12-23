@@ -1,0 +1,22 @@
+{
+  "base": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+  "prompt": "close-up photo of a {name} with {defect}",
+  "typed": true,
+  "sources": [
+    "visa",
+    "mvtec"
+  ],
+  "val_photos": 0,
+  "res": 768,
+  "rank": 16,
+  "steps": 20,
+  "batch": 4,
+  "lr": 0.0001,
+  "photos": 16,
+  "crops": 16,
+  "minutes": 0.4,
+  "loss_per_50_steps": [
+    0.0362
+  ],
+  "val_loss": []
+}

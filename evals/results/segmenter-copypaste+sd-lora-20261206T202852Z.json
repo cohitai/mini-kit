@@ -1,0 +1,109 @@
+{
+  "backbone": "nvidia/mit-b2",
+  "train": [
+    "copypaste",
+    "sd-lora"
+  ],
+  "size": [
+    768,
+    512
+  ],
+  "threshold": 0.0,
+  "pixel_threshold": 0.5,
+  "n_train": 2872,
+  "best_val_dice": 0.8569,
+  "epochs": 15,
+  "minutes": 13.1,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4879,
+      "val_dice": 0.6838,
+      "val_intact_score": 0.057
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3266,
+      "val_dice": 0.7643,
+      "val_intact_score": 0.0115
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1679,
+      "val_dice": 0.8023,
+      "val_intact_score": 0.0115
+    },
+    {
+      "epoch": 4,
+      "loss": 0.1441,
+      "val_dice": 0.8303,
+      "val_intact_score": 0.0115
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1313,
+      "val_dice": 0.829,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.123,
+      "val_dice": 0.8446,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1127,
+      "val_dice": 0.8437,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 8,
+      "loss": 0.1096,
+      "val_dice": 0.8531,
+      "val_intact_score": 0.0001
+    },
+    {
+      "epoch": 9,
+      "loss": 0.1036,
+      "val_dice": 0.8483,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 10,
+      "loss": 0.0995,
+      "val_dice": 0.8559,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 11,
+      "loss": 0.097,
+      "val_dice": 0.8546,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 12,
+      "loss": 0.0946,
+      "val_dice": 0.8559,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 13,
+      "loss": 0.0927,
+      "val_dice": 0.8566,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 14,
+      "loss": 0.0921,
+      "val_dice": 0.8567,
+      "val_intact_score": 0.0
+    },
+    {
+      "epoch": 15,
+      "loss": 0.0924,
+      "val_dice": 0.8569,
+      "val_intact_score": 0.0
+    }
+  ]
+}

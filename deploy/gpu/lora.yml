@@ -1,0 +1,36 @@
+# Model picker on the 4090: ONE base model plus each fine-tune as a LoRA adapter, so a chat can
+# pick v4 to v8 at no switching cost (app/versions.py). Started by `make gpu-lora`:
+#   docker compose -f docker-compose.yml -f deploy/gpu/lora.yml --profile gpu up -d --wait vllm
+# Names: "base" is the stock model; "minifin-vlm" is the default version (LORA_DEFAULT), so the
+# old routes (minifin, minifin-local) keep meaning "the version we stand behind".
+# vLLM 0.11 (our default image) CANNOT do this: an AssertionError in its LoRA kernel on Qwen3-VL
+# (found 4 Dec, scripts/merge_lora.py). Current vLLM lists Qwen3-VL as LoRA-capable, so this file
+# uses a newer image (VLLM_LORA_IMAGE): v0.34.0 serves base + v4-v8 adapters on the 4090 (14 Dec; v7 20 Dec, v8 21 Dec).
+# If a later image breaks it, serve the merged -fp8 models as before (one at a time).
+# The adapters are the unmerged LoRA folders (models/agent-lora-vN), not the -fp8 merges. An
+# adapter on the FP8 base is close to, not identical with, the merged FP8 model: the published
+# score of a version is the one measured this way (make eval V=vN).
+services:
+  vllm:
+    image: ${VLLM_LORA_IMAGE:-vllm/vllm-openai:v0.34.0}
+    command:
+      - --model=${LORA_BASE_MODEL:-Qwen/Qwen3-VL-8B-Instruct-FP8}
+      - --served-model-name=base
+      - --max-model-len=${VLLM_MAX_MODEL_LEN:-32768}
+      - --gpu-memory-utilization=${VLLM_GPU_MEM:-0.90}
+      - --enable-auto-tool-choice
+      - --tool-call-parser=${VLLM_TOOL_PARSER:-hermes}
+      - --api-key=${GPU_API_KEY:-local-dev}
+      - --enable-lora
+      - --max-lora-rank=16
+      - --max-loras=${LORA_MAX:-4}
+      - --lora-modules
+      - minifin-vlm=/models/agent-lora-${LORA_DEFAULT:-v8}
+      - v4=/models/agent-lora-v4
+      - v5=/models/agent-lora-v5
+      - v6=/models/agent-lora-v6
+      - v7=/models/agent-lora-v7
+      - v8=/models/agent-lora-v8
+      # Experiment slot: LORA_EXP=/models/<adapter> make gpu-lora, then make eval V=exp.
+      # Defaults to v8 so the server always starts. Not in the public picker.
+      - exp=${LORA_EXP:-/models/agent-lora-v8}

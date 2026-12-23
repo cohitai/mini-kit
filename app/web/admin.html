@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mini-kit · admin</title>
+<style>
+:root{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--card:#fff;--ok:#1E7A4C;--bad:#B3122E;--warn:#9A6400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Inter,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0}
+header h1{font-size:17px;margin:0;flex:1}
+header small{color:var(--faint)}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+section{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:20px;font-weight:600}
+.tile span{color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ok{background:var(--ok)}.bad{background:var(--bad)}.off{background:#C9C6BC}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:12px}
+td.num,th.num{text-align:right}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:12px;margin:2px 4px 2px 0}
+.pill.on{border-color:var(--ok);color:var(--ok)}
+.muted{color:var(--faint)}
+code{font-size:12px}
+svg{display:block}
+.err{color:var(--bad)}
+details summary{cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>Mini-kit · admin</h1><small id="stamp">loading…</small></header>
+<main>
+  <section><h2>System</h2><div class="grid" id="system"></div><div id="features" style="margin-top:10px"></div></section>
+  <section><h2>Demo activity <span class="muted" id="since"></span></h2><div class="scroll" id="demo"></div></section>
+  <section><h2>Quality · agent evals</h2><div id="trend"></div><div class="scroll" id="agent"></div></section>
+  <section><h2>Quality · damage detector (real VisA photos)</h2><div class="scroll" id="damage"></div></section>
+  <section><h2>Visitors · itaicohenai.com</h2><div id="visitors"></div></section>
+  <section><details><summary>Settings (secrets masked)</summary><div class="scroll" id="settings" style="margin-top:10px"></div></details></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = v => v == null ? "—" : (100 * v).toFixed(1) + "%";
+const num = v => v == null ? "—" : (+v).toFixed(3);
+const ago = ts => { const s = Date.now() / 1000 - ts; return s < 90 ? Math.round(s) + " s" : s < 5400 ? Math.round(s / 60) + " min" : s < 172800 ? (s / 3600).toFixed(1) + " h" : Math.round(s / 86400) + " days"; };
+const when = f => { const m = /(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(f || ""); return m ? `${m[3]}.${m[2]} ${m[4]}:${m[5]}` : esc(f); };
+const tile = (label, value, sub, ok) => `<div class="tile"><span>${ok === undefined ? "" : `<i class="dot ${ok ? "ok" : "bad"}"></i>`}${esc(label)}</span><b>${value}</b><span>${sub || ""}</span></div>`;
+
+function render(d) {
+  const s = d.system, pg = d.checks.postgres, llm = d.checks.llm;
+  $("system").innerHTML =
+    tile("Version", esc(s.commit), s.deployed_at ? "deployed " + esc(s.deployed_at.replace("T", " ").slice(0, 16)) + " UTC" : "") +
+    tile("Up for", ago(s.started_at), "on " + esc(s.host)) +
+    tile("Database", pg.ok ? pg.ms + " ms" : "down", pg.ok ? pg.orders.toLocaleString() + " orders" : esc(pg.error), pg.ok) +
+    tile("LLM gateway", llm.ok ? llm.ms + " ms" : "down", llm.ok ? esc(llm.models.join(", ")) : esc(llm.error), llm.ok);
+  $("features").innerHTML = Object.entries(s.features).map(([k, v]) =>
+    `<span class="pill ${v ? "on" : ""}">${esc(k)}: ${v === true ? "on" : v === false ? "off" : esc(v)}</span>`).join("");
+
+  const ev = ["chat", "chat_photo", "handoff", "gate_open", "gate_fail", "lab_check", "rate_limited"];
+  const lab = {chat: "chats", chat_photo: "with photo", handoff: "hand-offs", gate_open: "gate opened", gate_fail: "gate refused", lab_check: "lab checks", rate_limited: "rate-limited"};
+  $("since").textContent = "· since the API started, " + ago(d.demo.since) + " ago (in memory)";
+  const row = r => `<tr><td>${esc(r.day)}</td>${ev.map(e => `<td class="num">${r[e] || ""}</td>`).join("")}</tr>`;
+  $("demo").innerHTML = `<table><tr><th>Day (UTC)</th>${ev.map(e => `<th class="num">${lab[e]}</th>`).join("")}</tr>` +
+    d.demo.per_day.map(row).join("") +
+    `<tr><th>Total</th>${ev.map(e => `<th class="num">${d.demo.totals[e]}</th>`).join("")}</tr></table>`;
+
+  const ag = d.quality.agent || [];
+  if (!ag.length) { $("agent").innerHTML = `<p class="muted">No eval results on this server.</p>`; $("trend").innerHTML = ""; }
+  else {
+    const runs = ag.filter(r => !r.sealed).reverse(), W = 560, H = 70, xs = i => 10 + i * (W - 20) / Math.max(1, runs.length - 1);
+    const ys = v => H - 8 - (H - 16) * Math.max(0, Math.min(1, (v - 0.6) / 0.4));
+    const pts = runs.map((r, i) => `${xs(i)},${ys(r.resolution_rate)}`).join(" ");
+    $("trend").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto" role="img" aria-label="Resolution rate per eval run">
+      <line x1="10" x2="${W - 10}" y1="${ys(0.9)}" y2="${ys(0.9)}" stroke="#E2E0D8" stroke-dasharray="4 4"/>
+      <text x="${W - 10}" y="${ys(0.9) - 4}" text-anchor="end" font-size="10" fill="#6B6F77">90%</text>
+      <polyline points="${pts}" fill="none" stroke="#14181F" stroke-width="1.6"/>
+      ${runs.map((r, i) => `<circle cx="${xs(i)}" cy="${ys(r.resolution_rate)}" r="2.6" fill="#14181F"><title>${when(r.file)}: ${pct(r.resolution_rate)}</title></circle>`).join("")}
+    </svg><p class="muted" style="margin:4px 0 12px">Resolution rate per dev-eval run, oldest to newest (axis 60–100%). Sealed runs (real customers, never tuned on) are marked in the table.</p>`;
+    const kinds = [...new Set(ag.flatMap(r => Object.keys(r.resolution_by_kind || {})))].sort();
+    $("agent").innerHTML = `<table><tr><th>Run (UTC)</th><th class="num">cases</th><th class="num">resolved</th><th class="num">95% CI</th><th class="num">no human</th><th class="num">grounded</th><th class="num">tools</th><th class="num">citations</th><th class="num">hand-off P / R</th>${kinds.map(k => `<th class="num">${esc(k)}</th>`).join("")}</tr>` +
+      ag.map(r => `<tr><td>${when(r.file)}${r.sealed ? " · <b>sealed</b>" : ""}</td><td class="num">${r.n ?? "—"}</td><td class="num"><b>${pct(r.resolution_rate)}</b></td><td class="num">${r.resolution_ci95 ? pct(r.resolution_ci95[0]) + "–" + pct(r.resolution_ci95[1]) : "—"}</td><td class="num">${pct(r.automated_resolution_rate)}</td><td class="num">${pct(r.groundedness)}</td><td class="num">${pct(r.tool_choice_accuracy)}</td><td class="num">${pct(r.citation_accuracy)}</td><td class="num">${pct(r.escalation_precision)} / ${pct(r.escalation_recall)}</td>${kinds.map(k => `<td class="num">${pct((r.resolution_by_kind || {})[k])}</td>`).join("")}</tr>`).join("") + "</table>";
+  }
+
+  const dm = d.quality.damage || [];
+  $("damage").innerHTML = dm.length ? `<table><tr><th>Run (UTC)</th><th>Model</th><th class="num">AUROC</th><th class="num">recall</th><th class="num">false alarms</th><th class="num">region IoU</th></tr>` +
+    dm.map(r => `<tr><td>${when(r.file)}</td><td>${esc((r.model || r.method || "").slice(0, 70))}</td><td class="num">${num(r.auroc)}</td><td class="num">${pct(r.recall)}</td><td class="num">${pct(r.false_alarm_rate)}</td><td class="num">${num(r.pixel_iou)}</td></tr>`).join("") + "</table>"
+    : `<p class="muted">No damage results on this server.</p>`;
+
+  $("visitors").innerHTML = d.visitors.configured ? "" : `<p class="muted">${esc(d.visitors.note)}. Until then: <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Web Analytics</a>.</p>`;
+
+  $("settings").innerHTML = `<table>${Object.entries(d.settings).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td><code>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</code></td></tr>`).join("")}</table>`;
+  $("stamp").textContent = "updated " + new Date(d.now * 1000).toLocaleTimeString() + " · refreshes every 30 s";
+}
+
+async function load() {
+  try {
+    const r = await fetch("/admin/data", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) { $("stamp").innerHTML = `<span class="err">could not load (${esc(e.message)})</span>`; }
+}
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

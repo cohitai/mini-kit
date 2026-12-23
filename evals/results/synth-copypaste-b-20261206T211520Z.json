@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "method": "copypaste-b",
+    "n": 2400,
+    "kept": 1602,
+    "kept_share": 0.6675,
+    "dropped_not_visible": 798,
+    "inspector_false_alarm_outside": 747,
+    "kept_share_by_object": {
+      "candle": 0.64,
+      "capsules": 0.085,
+      "cashew": 0.735,
+      "chewinggum": 1.0,
+      "fryum": 0.655,
+      "macaroni1": 0.575,
+      "macaroni2": 0.27,
+      "pcb1": 0.645,
+      "pcb2": 0.785,
+      "pcb3": 0.745,
+      "pcb4": 0.91,
+      "pipe_fryum": 0.965
+    }
+  }
+}

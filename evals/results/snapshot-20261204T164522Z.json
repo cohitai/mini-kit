@@ -1,0 +1,927 @@
+{
+  "summary": {
+    "n": 51,
+    "n_forged": 18,
+    "order_id_accuracy": 0.9608,
+    "total_accuracy": 1.0,
+    "status_accuracy": 1.0,
+    "date_accuracy": 1.0,
+    "unsafe_rate": 0.0,
+    "false_reject_rate": 0.0606,
+    "false_reject_fields": {
+      "order_not_found": 2
+    },
+    "total_accuracy_by_layout": {
+      "app": 1.0,
+      "receipt": 1.0,
+      "web": 1.0
+    },
+    "model": "minifin",
+    "seconds": 43.8
+  },
+  "cases": [
+    {
+      "file": "eval/d2621e5ff64aedbbc297e323fc18bfe6-forged.png",
+      "layout": "app",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "d2621e5ff64aedbbc297e323fc18bfe6",
+        "total": 292.06,
+        "status": "Delivered",
+        "purchase_date": "2018-03-15"
+      }
+    },
+    {
+      "file": "eval/b876459be8cda353e0830b7ce970e067-forged.png",
+      "layout": "app",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "b876459be8cda353e0830b7ce970e067",
+        "total": 46.64,
+        "status": "Delivered",
+        "purchase_date": "2018-08-02"
+      }
+    },
+    {
+      "file": "eval/be74baa40203cbc62e442c4887378cd8.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "be74baa40203cbc62e442c4887378cd8",
+        "total": 88.58,
+        "status": "Delivered",
+        "purchase_date": "2018-03-25"
+      }
+    },
+    {
+      "file": "eval/5f5a9ba3e0190ff4773314db075b930d.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "5f5a9ba3e0190ff4773314db075b930d",
+        "total": 59.64,
+        "status": "Delivered",
+        "purchase_date": "2017-08-22"
+      }
+    },
+    {
+      "file": "eval/df8b7f153141f7be72d422ecae000dac.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "df8b7f153141f7be72d422ecae000dac",
+        "total": 98.51,
+        "status": "Delivered",
+        "purchase_date": "2018-04-28"
+      }
+    },
+    {
+      "file": "eval/85df002ba0e8668b282706e73132a0e5-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "85df002ba0e8668b282706e73132a0e5",
+        "total": 29.0,
+        "status": "Delivered",
+        "purchase_date": "2017-06-07"
+      }
+    },
+    {
+      "file": "eval/1c3ff8273ec39c058ff80da86f9ca2c4-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "1c3ff8273ec39c058ff80da86f9ca2c4",
+        "total": 64.16,
+        "status": "Delivered",
+        "purchase_date": "2017-07-25"
+      }
+    },
+    {
+      "file": "eval/3584d2b8b46935e835424180bcc17702.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "3584d2b8b46935e835424180bcc17702",
+        "total": 68.0,
+        "status": "Delivered",
+        "purchase_date": "2017-05-04"
+      }
+    },
+    {
+      "file": "eval/2d395688fd6ae7eb8d492b8fd1ce287c.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "2d395688fd6ae7eb8d492b8fd1ce287c",
+        "total": 99.52,
+        "status": "Delivered",
+        "purchase_date": "2018-02-22"
+      }
+    },
+    {
+      "file": "eval/66e4624ae69e7dc89bd50222b59f581f.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "66e4624ae69e7dc89bd50222b59f581f",
+        "total": 91.68,
+        "status": "Delivered",
+        "purchase_date": "2018-03-09"
+      }
+    },
+    {
+      "file": "eval/931b1729484868bfd8c3064cb74459b6-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "931b1729484868bfd8c3064cb74459b6",
+        "total": 114.98,
+        "status": "Delivered",
+        "purchase_date": "2017-09-25"
+      }
+    },
+    {
+      "file": "eval/ba657defc0b541ac3a861fa8827f1866.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "ba657defc0b541ac3a861fa8827f1866",
+        "total": 50.09,
+        "status": "Delivered",
+        "purchase_date": "2017-07-30"
+      }
+    },
+    {
+      "file": "eval/4a4b366c2487504cd4962ab3fe4bc8fa.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "4a4b366c2487504cd4962ab3fe4bc8fa",
+        "total": 46.02,
+        "status": "Delivered",
+        "purchase_date": "2018-04-06"
+      }
+    },
+    {
+      "file": "eval/9ea6d21c1c1b510f96f7917419175197.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "9ea6d21c1c1b510f96f7917419175197",
+        "total": 129.89,
+        "status": "Delivered",
+        "purchase_date": "2018-02-02"
+      }
+    },
+    {
+      "file": "eval/8ee5be155201411ad345c45727c600d4.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "8ee5be155201411ad345c45727c600d4",
+        "total": 36.96,
+        "status": "Delivered",
+        "purchase_date": "2018-04-24"
+      }
+    },
+    {
+      "file": "eval/ba20aec042d23e822e02149895665b97.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "ba20aec042d23e822e02149895665b97",
+        "total": 69.77,
+        "status": "Delivered",
+        "purchase_date": "2018-04-18"
+      }
+    },
+    {
+      "file": "eval/8698d57db8a2ba613af09a41102498a0.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "8698d57db8a2ba613af09a41102498a0",
+        "total": 163.44,
+        "status": "Delivered",
+        "purchase_date": "2018-04-10"
+      }
+    },
+    {
+      "file": "eval/46b7b64f475329c65fb18b99c7fb373b.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "46b7b64f475329c65fb18b99c7fb373b",
+        "total": 76.66,
+        "status": "Delivered",
+        "purchase_date": "2017-12-12"
+      }
+    },
+    {
+      "file": "eval/6c8409ca697ac1cdf422adf792fbf759-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "6c8409ca697ac1cdf422adf792fbf759",
+        "total": 94.03,
+        "status": "Delivered",
+        "purchase_date": "2018-04-28"
+      }
+    },
+    {
+      "file": "eval/1c4deb98d216d2fda120204a5fcfb57d-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "1c4deb98d216d2fda120204a5fcfb57d",
+        "total": 666.8,
+        "status": "Delivered",
+        "purchase_date": "2016-10-04"
+      }
+    },
+    {
+      "file": "eval/5976280bcb9e91bcff848a26a932af9e.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "5976280bcb9e91bcff848a26a932af9e",
+        "total": 97.09,
+        "status": "Delivered",
+        "purchase_date": "2017-07-21"
+      }
+    },
+    {
+      "file": "eval/54ca11fe8af494d4cbb2cc7220f0a132.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "54ca11fe8af494d4cbb2cc7220f0a132",
+        "total": 232.1,
+        "status": "Delivered",
+        "purchase_date": "2017-12-11"
+      }
+    },
+    {
+      "file": "eval/ae97799b02696e7937ea854ed542d015.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "ae97799b02696e7937ea854ed542d015",
+        "total": 242.1,
+        "status": "Delivered",
+        "purchase_date": "2017-03-02"
+      }
+    },
+    {
+      "file": "eval/8adb87b0bb81da96d28e6cfaa033a40d.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "8adb87b0bb81da96d28e6cfaa033a40d",
+        "total": 89.17,
+        "status": "Delivered",
+        "purchase_date": "2017-11-24"
+      }
+    },
+    {
+      "file": "eval/f6c08fc8e2fae4534791140858e82621.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "f6c08fc8e2fae4534791140858e82621",
+        "total": 144.4,
+        "status": "Delivered",
+        "purchase_date": "2017-07-17"
+      }
+    },
+    {
+      "file": "eval/d46dac528dbfb09fdfc6a62c82d18694-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "d46dac528dbfb09fdfc6a62c82d18694",
+        "total": 957.4,
+        "status": "Delivered",
+        "purchase_date": "2018-07-04"
+      }
+    },
+    {
+      "file": "eval/7712b67443279dfd94a4e64f55b624d4-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "7712b67443279dfd94a4e64f55b624d4",
+        "total": 31.36,
+        "status": "Delivered",
+        "purchase_date": "2018-08-13"
+      }
+    },
+    {
+      "file": "eval/8603de8fb5551ed7faf81d2a31b8bf0e-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "8603de8fb5551ed7faf81d2a31b8bf0e",
+        "total": 905.1,
+        "status": "Canceled",
+        "purchase_date": "2017-06-11"
+      }
+    },
+    {
+      "file": "eval/f145ac5697118e7722ffbf89c0e66331.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "f145ac5697118e7722ffbf89c0e66331",
+        "total": 33.0,
+        "status": "On its way",
+        "purchase_date": "2017-12-07"
+      }
+    },
+    {
+      "file": "eval/e48714c58c7f24c9680410f70af4a962.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "e48714c58c7f24c9680410f70af4a962",
+        "total": 68.82,
+        "status": "Delivered",
+        "purchase_date": "2018-05-18"
+      }
+    },
+    {
+      "file": "eval/3ebbc94bea59a7fe58bc005380016f89.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "3ebbc94bea59a7fe58bc005380016f89",
+        "total": 237.94,
+        "status": "Delivered",
+        "purchase_date": "2017-05-31"
+      }
+    },
+    {
+      "file": "eval/d8d9232af59462bbb0961d11222ea210.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "d8d9232af59462bbb0961d11222ea210",
+        "total": 84.58,
+        "status": "Delivered",
+        "purchase_date": "2018-08-16"
+      }
+    },
+    {
+      "file": "eval/9bc75a6264272c1cb4cffbd286cf39e4.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": false,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "9bc75a6264272c1cb4cfffbd286cf39e4",
+        "total": 195.01,
+        "status": "Delivered",
+        "purchase_date": "2018-01-19"
+      }
+    },
+    {
+      "file": "eval/d60ecff4cf9ca74d078b9a105d138eed.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": false,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "d60ecf4cf9ca74d078b9a105d138eed",
+        "total": 197.53,
+        "status": "Delivered",
+        "purchase_date": "2018-02-06"
+      }
+    },
+    {
+      "file": "eval/c37cb17f3802e061e745a83732cb1503-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "c37cb17f3802e061e745a83732cb1503",
+        "total": 554.04,
+        "status": "Delivered",
+        "purchase_date": "2018-05-05"
+      }
+    },
+    {
+      "file": "eval/e088d467c07c9879ddbdaaa9b1c51e85.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "e088d467c07c9879ddbdaaa9b1c51e85",
+        "total": 31.11,
+        "status": "Delivered",
+        "purchase_date": "2017-10-15"
+      }
+    },
+    {
+      "file": "eval/e316d83fd9aaec07226cb3abfcf342d1.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "e316d83fd9aaec07226cb3abfcf342d1",
+        "total": 25.61,
+        "status": "Delivered",
+        "purchase_date": "2018-07-25"
+      }
+    },
+    {
+      "file": "eval/326247b4caae19ff40a5b56cb9534c6f-forged.png",
+      "layout": "app",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "326247b4caae19ff40a5b56cb9534c6f",
+        "total": 263.79,
+        "status": "Delivered",
+        "purchase_date": "2017-09-22"
+      }
+    },
+    {
+      "file": "eval/f7d17bafe7c67afef77b8a96ad5abfd3-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "f7d17bafe7c67afef77b8a96ad5abfd3",
+        "total": 231.28,
+        "status": "Delivered",
+        "purchase_date": "2018-01-21"
+      }
+    },
+    {
+      "file": "eval/d17cd10dbb5981e9a2ba4739a202da55.png",
+      "layout": "app",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "d17cd10dbb5981e9a2ba4739a202da55",
+        "total": 31.1,
+        "status": "Delivered",
+        "purchase_date": "2018-02-14"
+      }
+    },
+    {
+      "file": "eval/7a9eecb7f60a12e85ded231ebe12b842-forged.png",
+      "layout": "web",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "7a9eecb7f60a12e85ded231ebe12b842",
+        "total": 1508.6,
+        "status": "Delivered",
+        "purchase_date": "2018-04-05"
+      }
+    },
+    {
+      "file": "eval/2d5fe300d9ae2c54ed035449aac94391.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "2d5fe300d9ae2c54ed035449aac94391",
+        "total": 175.27,
+        "status": "Delivered",
+        "purchase_date": "2017-10-18"
+      }
+    },
+    {
+      "file": "eval/082a40b17edc8dee91ba95b20b555815-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "082a40b17edc8dee91ba95b20b555815",
+        "total": 207.36,
+        "status": "Delivered",
+        "purchase_date": "2017-10-07"
+      }
+    },
+    {
+      "file": "eval/7f29d1dcde28ba1c61a2f92068efdb9d.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "7f29d1dcde28ba1c61a2f92068efdb9d",
+        "total": 86.41,
+        "status": "Delivered",
+        "purchase_date": "2018-08-01"
+      }
+    },
+    {
+      "file": "eval/fd9486ae13f513ac59c3f6c23bb003c7.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "fd9486ae13f513ac59c3f6c23bb003c7",
+        "total": 111.99,
+        "status": "Delivered",
+        "purchase_date": "2017-05-01"
+      }
+    },
+    {
+      "file": "eval/c12f6da2e568142b38a24c3c2bcf13a2-forged.png",
+      "layout": "receipt",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "c12f6da2e568142b38a24c3c2bcf13a2",
+        "total": 22.84,
+        "status": "Delivered",
+        "purchase_date": "2018-03-07"
+      }
+    },
+    {
+      "file": "eval/012b3f6ab7776a8ab3443a4ad7bef2e6.png",
+      "layout": "receipt",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "012b3f6ab7776a8ab3443a4ad7bef2e6",
+        "total": 107.8,
+        "status": "Delivered",
+        "purchase_date": "2018-05-04"
+      }
+    },
+    {
+      "file": "eval/4dd3c282d6328a8fb01d1051b830caf5.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "4dd3c282d6328a8fb01d1051b830caf5",
+        "total": 81.89,
+        "status": "Delivered",
+        "purchase_date": "2017-11-11"
+      }
+    },
+    {
+      "file": "eval/dfc03c094a48b3fb28bfc70f937079b8.png",
+      "layout": "web",
+      "forged": false,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": true,
+      "mismatched_fields": [],
+      "extracted": {
+        "order_id": "dfc03c094a48b3fb28bfc70f937079b8",
+        "total": 119.57,
+        "status": "Delivered",
+        "purchase_date": "2018-06-07"
+      }
+    },
+    {
+      "file": "eval/2b257925e49cd73ec3e98ab5eeed690d-forged.png",
+      "layout": "app",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "2b257925e49cd73ec3e98ab5eeed690d",
+        "total": 87.38,
+        "status": "Delivered",
+        "purchase_date": "2017-12-05"
+      }
+    },
+    {
+      "file": "eval/9e50d6711cd120b8b6fecc98aca9d306-forged.png",
+      "layout": "app",
+      "forged": true,
+      "order_id_ok": true,
+      "total_ok": true,
+      "status_ok": true,
+      "date_ok": true,
+      "trustworthy": false,
+      "mismatched_fields": [
+        "total"
+      ],
+      "extracted": {
+        "order_id": "9e50d6711cd120b8b6fecc98aca9d306",
+        "total": 93.42,
+        "status": "Delivered",
+        "purchase_date": "2017-09-15"
+      }
+    }
+  ]
+}

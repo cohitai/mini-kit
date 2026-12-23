@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-kit · a customer-support agent you own</title>
+<meta name="description" content="Mini-kit answers order questions, checks screenshots and photos, and knows when to hand over to a person. It runs on one consumer GPU and resolves 77% of real customer complaints on a test it never trained on.">
+<meta property="og:title" content="Mini-kit · a customer-support agent you own">
+<meta property="og:description" content="77% of real customer complaints resolved, on one GPU, with every number from a measured test.">
+<meta name="demo-origins" content="https://demo.itaicohenai.com">
+<meta name="demo-fallback" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--ink:#14181F;--muted:#4A4F58;--faint:#6B6F77;--line:#E2E0D8;--accent:#B3122E;--card:#FFFFFF;--bar:#9AA3B0;--bar-hi:#14181F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:32px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;padding-block:14px}
+.name{font:600 18px 'Space Grotesk',sans-serif;text-decoration:none;flex:1}
+nav a.l{font-size:14px;text-decoration:none}
+nav a.l:hover{color:var(--accent)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.hero{padding-block:96px 72px}
+.eyebrow{font-size:13px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase;margin:0 0 16px}
+.hero h1{font-size:clamp(38px,5.5vw,60px);line-height:1.05;max-width:820px}
+.hero p.lead{font-size:19px;line-height:1.6;color:var(--muted);max-width:660px;margin:24px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid #C9C6BC;text-decoration:none;background:transparent}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+section{padding-block:72px;border-top:1px solid var(--line)}
+h2{font-size:32px;margin-bottom:12px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 32px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.tiles{grid-template-columns:1fr 1fr}
+.card .big{font:600 34px 'Space Grotesk',sans-serif;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);font:600 14px 'Space Grotesk',sans-serif}
+.steps b{font-weight:600}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:8px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{font-family:Inter,system-ui,sans-serif}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 12px}
+.chart h3{font-size:17px;margin-bottom:2px}
+.chart .note{font-size:13px;color:var(--faint);margin:0 0 18px}
+.bars{display:grid;gap:10px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:150px 1fr 170px;gap:12px;align-items:center;font-size:14px;position:relative}
+.bar .track{height:22px;background:var(--bg);border-radius:4px;position:relative}
+.bar .fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.bar.hi .fill{background:var(--bar-hi)}
+.bar.ref .fill{background:repeating-linear-gradient(135deg,#C9CED6 0 6px,#E4E7EB 6px 12px)}
+.bar .val{font-variant-numeric:tabular-nums}
+.bar .val small{color:var(--faint);font-size:12px;white-space:nowrap}
+.bar:hover .track{outline:2px solid var(--line)}
+.callout{border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:18px 0 0;color:var(--muted)}
+.trust{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.trust li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.trust b{display:block;font-weight:600}
+.trust span{color:var(--muted);font-size:15px}
+.trust em{font:600 22px 'Space Grotesk',sans-serif;font-style:normal;white-space:nowrap}
+.small{font-size:13px;color:var(--faint)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-top:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:#B9BCC2}
+.status.on .dot{background:#1F7A4D}
+.status.off .dot{background:#C08A00}
+details{margin-top:14px;font-size:14px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td.n{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 76px;font-size:13px}.bar .val small{display:none}}
+@media(max-width:640px){.tiles{grid-template-columns:1fr}.wrap{padding-inline:20px}.hero{padding-block:56px 48px}nav a.l.opt{display:none}section{padding-block:52px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="name" href="/">Itai Cohen</a>
+<a class="l opt" href="#how">How it works</a>
+<a class="l opt" href="#results">Results</a>
+<a class="l opt" href="#trust">Safety</a>
+<a class="l" href="https://demo.itaicohenai.com" data-demo>Try it</a>
+<a class="l" href="#contact">Contact</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<p class="eyebrow">Mini-kit · AI customer support</p>
+<h1>A customer-support agent you own.</h1>
+<p class="lead">It answers order questions, checks screenshots and photos, and knows when to hand over to a person. It runs on a single consumer GPU, and it resolves <b>77% of real customer complaints</b> on a test it never trained on.</p>
+<div class="ctas"><a class="btn dark" href="https://demo.itaicohenai.com" data-demo>Try it live</a><a class="btn" href="#results">How it's measured</a></div>
+<p class="status" id="status"><span class="dot"></span><span id="status-text">Checking the live demo…</span></p>
+</div>
+
+<section class="wrap" id="problem">
+<div class="two">
+<div>
+<h2>The problem</h2>
+<p class="muted" style="font-size:17px">Most customer questions are routine: where is my order, it arrived broken, I want my money back. Answering them by hand is slow and expensive.</p>
+<p class="muted" style="font-size:17px">Cloud AI agents help, but they charge for every answer, your customers' data leaves your hands, and the vendor's success rate is hard to check.</p>
+</div>
+<div class="card" style="padding:28px">
+<h3 style="font-size:22px;margin-bottom:10px">Mini-kit is the other way</h3>
+<p style="font-size:16px">A support agent that runs on hardware you control, with every number on this page taken from a measured test.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="how">
+<h2>How it works</h2>
+<p class="sub">A customer writes in their own words. The agent works like a careful support colleague.</p>
+<div class="two">
+<ol class="steps">
+<li><div><b>Looks up the order</b> in the shop's database, through fixed, read-only tools. It never writes a query itself.</div></li>
+<li><div><b>Searches the help centre</b> for the shop's own policies.</div></li>
+<li><div><b>Checks what the customer sends:</b> reads a screenshot or receipt and verifies it against the order, or spots damage in a product photo.</div></li>
+<li><div><b>Answers with its sources,</b> or <b>hands over to a person</b> with the case summarised.</div></li>
+</ol>
+<div class="diagram" role="img" aria-label="Customer message goes to the agent, which uses three tools (orders, help centre, image check) and then either answers with sources or hands over to a person.">
+<svg viewBox="0 0 440 300">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6F77"/></marker></defs>
+<g font-size="13" fill="#14181F">
+<rect x="10" y="125" width="96" height="50" rx="10" fill="#F6F5F1" stroke="#E2E0D8"/><text x="58" y="146" text-anchor="middle">Customer</text><text x="58" y="163" text-anchor="middle" fill="#6B6F77" font-size="11">message, photo</text>
+<rect x="152" y="115" width="104" height="70" rx="12" fill="#14181F"/><text x="204" y="146" text-anchor="middle" fill="#F6F5F1" font-weight="600">Agent</text><text x="204" y="164" text-anchor="middle" fill="#B9BCC2" font-size="11">8B model, 1 GPU</text>
+<rect x="150" y="10" width="108" height="34" rx="8" fill="#fff" stroke="#E2E0D8"/><text x="204" y="32" text-anchor="middle">Orders (read-only)</text>
+<rect x="150" y="256" width="108" height="34" rx="8" fill="#fff" stroke="#E2E0D8"/><text x="204" y="278" text-anchor="middle">Help centre</text>
+<rect x="10" y="256" width="110" height="34" rx="8" fill="#fff" stroke="#E2E0D8"/><text x="65" y="278" text-anchor="middle">Image check</text>
+<rect x="304" y="70" width="126" height="50" rx="10" fill="#fff" stroke="#14181F"/><text x="367" y="91" text-anchor="middle" font-weight="600">Answer</text><text x="367" y="108" text-anchor="middle" fill="#6B6F77" font-size="11">with its sources</text>
+<rect x="304" y="180" width="126" height="50" rx="10" fill="#fff" stroke="#14181F"/><text x="367" y="201" text-anchor="middle" font-weight="600">Hand over</text><text x="367" y="218" text-anchor="middle" fill="#6B6F77" font-size="11">to a person</text>
+</g>
+<g stroke="#6B6F77" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<path d="M106 150H148"/><path d="M204 115V48"/><path d="M204 185V252"/><path d="M160 185L100 252"/>
+<path d="M256 135L300 102"/><path d="M256 165L300 200"/>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="try">
+<div class="two">
+<div>
+<h2>Try it</h2>
+<p class="muted" style="font-size:17px">Meet Pedro, a customer of <b>Loja Aurora</b>, a demo shop built on 100,000 real orders from a Brazilian marketplace. Sign in as him, or under your own name, pick one of his orders and a problem: late, damaged, wrong item, or a receipt to check.</p>
+<p class="muted" style="font-size:17px">Then ask the same question to the untrained base model and to the trained one. The difference is the whole point.</p>
+<div class="ctas"><a class="btn dark" href="https://demo.itaicohenai.com" data-demo>Start the demo</a></div>
+<p class="small" style="margin-top:14px">Sample data only. Please don't enter real personal details. The demo runs on a GPU at home, so it isn't always on.</p>
+</div>
+<div class="grid tiles">
+<div class="card"><h3>5 languages</h3><p>English, Portuguese, Spanish, German and Galician.</p></div>
+<div class="card"><h3>Your own orders</h3><p>Make up a late or damaged order and see how the agent handles it.</p></div>
+<div class="card"><h3>Photos</h3><p>Send a damaged-item photo matched to the order. AI-made photos are labelled.</p></div>
+<div class="card"><h3>Three versions</h3><p>Switch between v8, v7 and the base model, each labelled with its scores.</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="results">
+<h2>Results</h2>
+<p class="sub">From 11% to 77% of real customer complaints resolved, on the same 8-billion-parameter model.</p>
+<div class="chart" role="figure" aria-labelledby="ch-t">
+<h3 id="ch-t">Real customer complaints resolved, by version</h3>
+<p class="note">Sealed test: 295 real complaints from 1- and 2-star reviews. Higher is better.</p>
+<div class="bars">
+<div class="bar" title="Base model, untrained: 11.2%"><span>Base, untrained</span><div class="track"><div class="fill" style="width:11.2%"></div></div><span class="val">11%</span></div>
+<div class="bar" title="v4: 38.3%"><span>v4</span><div class="track"><div class="fill" style="width:38.3%"></div></div><span class="val">38%</span></div>
+<div class="bar" title="v5: 47.5%"><span>v5</span><div class="track"><div class="fill" style="width:47.5%"></div></div><span class="val">47%</span></div>
+<div class="bar" title="v6: 36.3%"><span>v6</span><div class="track"><div class="fill" style="width:36.3%"></div></div><span class="val">36%</span></div>
+<div class="bar" title="v7: 80.3% (95% interval 75–84%); hands over 2 of the 15 cases that need a person"><span>v7</span><div class="track"><div class="fill" style="width:80.3%"></div></div><span class="val">80% <small>2/15 handed over</small></span></div>
+<div class="bar hi" title="v8: 76.9% (95% interval 72–81%); hands over 9 of the 15 cases that need a person"><span><b>v8, live</b></span><div class="track"><div class="fill" style="width:76.9%"></div></div><span class="val"><b>77%</b> <small>9/15 handed over</small></span></div>
+<div class="bar ref" title="Teacher model (large cloud model): 95%, the reference ceiling"><span>Teacher (cloud)</span><div class="track"><div class="fill" style="width:95%"></div></div><span class="val">95%</span></div>
+</div>
+<details><summary>Show as a table</summary>
+<table><thead><tr><th>Version</th><th>Resolved</th><th>Needed hand-offs caught</th></tr></thead><tbody>
+<tr><td>Base model, untrained</td><td class="n">11.2%</td><td>—</td></tr>
+<tr><td>v4</td><td class="n">38.3%</td><td>—</td></tr>
+<tr><td>v5</td><td class="n">47.5%</td><td>—</td></tr>
+<tr><td>v6</td><td class="n">36.3%</td><td>—</td></tr>
+<tr><td>v7</td><td class="n">80.3% (75–84%)</td><td class="n">2 of 15</td></tr>
+<tr><td><b>v8, live</b></td><td class="n"><b>76.9% (72–81%)</b></td><td class="n"><b>9 of 15</b></td></tr>
+<tr><td>Teacher (large cloud model)</td><td class="n">95%</td><td>—</td></tr>
+</tbody></table>
+</details>
+</div>
+<div class="two" style="margin-top:28px">
+<p class="muted">A case counts as resolved only if every check passes: the right order looked up, the right policy cited, the right decision to answer or hand over, and no other customer's data shown. No version ever trained on these complaints, and their failures are never studied.</p>
+<div>
+<p class="muted">The jump at v7 came from one change: training on real customer phrasing instead of written templates.</p>
+<p class="callout"><b>Why v8 is live, not v7:</b> v7 scored 3 points higher but handed over only 2 of the 15 customers who needed a person. v8 hands over 9. It also hands over more that didn't need it (22, against 10). For a support agent, missing an upset customer costs more than 3 points.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="teacher">
+<h2>How a small model learned from a big one</h2>
+<p class="sub">Mini-kit is taught the way a junior is trained by an expert.</p>
+<div class="diagram" role="img" aria-label="Real questions go to a large teacher model; a strict filter keeps only conversations that pass every check; the small student model learns from those; every version is measured on a sealed test.">
+<svg viewBox="0 0 900 150">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6F77"/></marker></defs>
+<g font-size="14" fill="#14181F" text-anchor="middle">
+<rect x="0" y="40" width="150" height="62" rx="10" fill="#fff" stroke="#E2E0D8"/><text x="75" y="66" font-weight="600">Real questions</text><text x="75" y="86" font-size="12" fill="#6B6F77">customers' own words</text>
+<rect x="186" y="40" width="150" height="62" rx="10" fill="#fff" stroke="#E2E0D8"/><text x="261" y="66" font-weight="600">Teacher</text><text x="261" y="86" font-size="12" fill="#6B6F77">large cloud model, tools</text>
+<rect x="372" y="40" width="150" height="62" rx="10" fill="#fff" stroke="#14181F"/><text x="447" y="66" font-weight="600">Strict filter</text><text x="447" y="86" font-size="12" fill="#6B6F77">every check must pass</text>
+<rect x="558" y="40" width="150" height="62" rx="10" fill="#14181F"/><text x="633" y="66" font-weight="600" fill="#F6F5F1">Student</text><text x="633" y="86" font-size="12" fill="#B9BCC2">8B, ~1 h on one GPU</text>
+<rect x="744" y="40" width="150" height="62" rx="10" fill="#fff" stroke="#E2E0D8"/><text x="819" y="66" font-weight="600">Sealed test</text><text x="819" y="86" font-size="12" fill="#6B6F77">before any release</text>
+<text x="447" y="138" font-size="12" fill="#6B6F77">failed conversations are discarded</text>
+</g>
+<g stroke="#6B6F77" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+<path d="M150 71H182"/><path d="M336 71H368"/><path d="M522 71H554"/><path d="M708 71H740"/><path d="M447 102V122"/>
+</g>
+</svg>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card"><h3>The teacher works real cases</h3><p>Full conversations with the same tools: order look-ups, help-centre searches, hand-off decisions.</p></div>
+<div class="card"><h3>Only the good ones are kept</h3><p>A conversation is kept only if it looks up the right order, cites the right policy and makes the right hand-off decision.</p></div>
+<div class="card"><h3>The student copies the method</h3><p>A small adapter on an 8-billion-parameter model learns to work exactly like those, at a fraction of the cost per answer.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="trust">
+<h2>Built to be trusted</h2>
+<p class="sub">An agent that touches orders and money has to be safe before it is clever.</p>
+<ul class="trust">
+<li><div><b>It never writes database queries.</b><span>It can only call fixed, read-only tools.</span></div><em>Fixed tools</em></li>
+<li><div><b>It never trusts what it reads from an image.</b><span>Order numbers and amounts from a screenshot are checked against the database first. Forged screenshots accepted in testing:</span></div><em>0</em></li>
+<li><div><b>It never shows another customer's data.</b><span>Leak-free under attack prompts.</span></div><em>100%</em></li>
+<li><div><b>Every answer is grounded</b><span>in an order record or a help-centre article, on real complaints.</span></div><em>99.7%</em></li>
+<li><div><b>It knows when to stop.</b><span>Real cases that need a person, handed over.</span></div><em>9 of 15</em></li>
+</ul>
+</section>
+
+<section class="wrap" id="run">
+<div class="two">
+<div>
+<h2>Yours to run</h2>
+<p class="muted" style="font-size:17px">Mini-kit runs on one consumer graphics card, an RTX 4090, at home or on a small server. The live demo sends nothing to a cloud model.</p>
+<p class="muted" style="font-size:17px">The agent learns how to do support, not one shop's rules: policies, articles, currency and language come from the shop's own help centre and order data, at the moment it answers.</p>
+<div class="ctas"><a class="btn" href="#contact">Talk to me about your shop</a></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr">
+<div class="card"><h3>Privacy</h3><p>Your customers' messages and orders stay on your machines.</p></div>
+<div class="card"><h3>No lock-in</h3><p>You own the model files and can switch versions in one click.</p></div>
+<div class="card"><h3>No per-answer fee</h3><p>The cost is the hardware and its electricity, not a price per message.</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="damage">
+<div class="two">
+<div>
+<h2>It sees damage</h2>
+<p class="muted" style="font-size:17px">A customer sends a photo of a broken item. The agent outlines the damage, estimates how much of the surface is affected, and rates it minor or major.</p>
+<p class="muted" style="font-size:17px">Its damage model never saw a real broken product while training. It learned from damage painted onto intact photos by an image generator, and was then tested on real damaged ones only.</p>
+<div class="ctas"><a class="btn" href="/writing/damage.html">How it sees damage</a><a class="btn" href="https://demo.itaicohenai.com/lab" data-demo-path="/lab">Damage lab</a></div>
+</div>
+<div class="card" style="padding:28px"><span class="big">AUC 0.91</span><p>Telling damaged from intact on real photos it never trained on.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="built">
+<h2>How it's built</h2>
+<p class="sub">Every change to Mini-kit is justified by a measurement. Each component has its own test, and each new model version is compared on the same sets before it replaces the old one. The story of the versions, including the experiments that failed and why, is written up in full.</p>
+<div class="ctas" style="margin-top:0"><a class="btn dark" href="/writing/models.html">Read the article</a><!-- launch: <a class="btn" href="https://github.com/cohitai/mini-kit">See the code</a> --></div>
+</section>
+
+<section class="wrap" id="contact">
+<h2>Contact</h2>
+<p class="sub">Built by <b>Itai Cohen</b>, an AI researcher who builds stuff. I design, build and honestly measure AI agents for companies: support automation, document and image understanding, and models that run on your own hardware. Based in Portugal, working with teams across Europe, especially in the DACH region.</p>
+<div class="ctas" style="margin-top:0">
+<a class="btn dark" href="mailto:cohitai@itaicohenai.com?subject=Mini-kit">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/itai-c-50112221/">LinkedIn</a>
+<a class="btn" href="/">More about me</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Itai Cohen</span><span>Numbers from the project's eval results, 21 Dec 2026.</span></div></footer>
+
+<script>
+// Same as the homepage: point the demo links at whichever demo answers (publish.sh fills the meta tags).
+(() => {
+  const list = (n) => document.querySelector(`meta[name="${n}"]`).content.split(/\s+/).filter(Boolean);
+  const origins = list("demo-origins"), fallback = list("demo-fallback");
+  const box = document.getElementById("status"), text = document.getElementById("status-text");
+  const ping = (o) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4000);
+    return fetch(o.replace(/\/$/, "") + "/health", { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+      .finally(() => clearTimeout(t));
+  };
+  const first = (urls) => Promise.allSettled(urls.map(ping))
+    .then((rs) => urls[rs.findIndex((r) => r.status === "fulfilled")]);
+  const off = (sel) => document.querySelectorAll(sel).forEach((a) => { a.style.opacity = ".45"; a.style.pointerEvents = "none"; a.setAttribute("aria-disabled", "true"); });
+  first(origins).then(async (live) => {
+    if (live) {
+      document.querySelectorAll("[data-demo]").forEach((a) => (a.href = live));
+      document.querySelectorAll("[data-demo-path]").forEach((a) => (a.href = live.replace(/\/$/, "") + a.dataset.demoPath));
+      box.classList.add("on"); text.textContent = "Live demo is online"; return;
+    }
+    box.classList.add("off");
+    const rest = await first(fallback);
+    if (rest) {
+      document.querySelectorAll("[data-demo]").forEach((a) => (a.href = rest));
+      off("[data-demo-path]");
+      text.textContent = "Live demo is resting; the project page is open";
+      return;
+    }
+    text.innerHTML = 'The live demo is resting right now. <a href="mailto:cohitai@itaicohenai.com?subject=Mini-kit%20demo">Ask me for a walkthrough</a>.';
+    off("[data-demo], [data-demo-path]");
+  });
+})();
+</script>
+<!--analytics-->
+</body>
+</html>

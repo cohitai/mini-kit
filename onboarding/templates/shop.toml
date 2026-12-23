@@ -1,0 +1,17 @@
+# Your shop, as the assistant should know it. Every field is required unless marked optional.
+
+slug = "my-shop"                 # lowercase letters, digits and dashes; names the database area
+name = "My Shop"                 # shown to customers
+country = "GB"                   # ISO 3166 two-letter code
+currency = "GBP"                 # ISO 4217 code; all amounts in the CSV files are in this currency
+languages = ["en"]               # the languages customers may write in; the first is the default
+timezone = "Europe/London"
+
+[policies]
+return_window_days = 14          # how long after delivery a customer may return for any reason
+damage_report_days = 14          # how long after delivery a damaged item can be reported
+standard_delivery_days = "2-4"   # what your help centre promises, as text
+
+[support]
+hours = "Mon-Fri 09:00-17:00"    # when people answer hand-offs
+handoff = "email"                # how a hand-off reaches your team: "email" or "ticket" (optional)

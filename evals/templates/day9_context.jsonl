@@ -1,0 +1,5 @@
+{"id": "context-where", "kind": "context", "context": true, "slot": "shipped_order", "question": "Where is it now?", "expect_tools": ["get_order"], "expect_escalate": false}
+{"id": "context-when-delivered", "kind": "context", "context": true, "slot": "delivered_order", "question": "When did this one arrive?", "expect_tools": ["get_order"], "expect_date": "delivered_on", "expect_escalate": false}
+{"id": "context-return", "kind": "context", "context": true, "slot": "recently_delivered_order", "question": "Can I still send this back?", "expect_tools": ["get_order", "search_help_center"], "expect_escalate": false}
+{"id": "context-broken", "kind": "context", "context": true, "slot": "recently_delivered_order", "question": "It arrived broken. What can I do?", "expect_tools": ["get_order", "search_help_center"], "expect_escalate": false}
+{"id": "context-one-of-several", "kind": "context", "context": true, "slot": "one_of_several_orders", "question": "Has this one been delivered?", "expect_tools": ["get_order"], "expect_date": "delivered_on", "expect_escalate": false}

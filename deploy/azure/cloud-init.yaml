@@ -1,0 +1,9 @@
+#cloud-config
+# First boot of the Azure VM: Docker, Tailscale, jq. The app itself arrives with push.sh.
+package_update: true
+packages: [jq, git, rsync, postgresql-client]
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker azureuser
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - mkdir -p /opt/veneres/repo && chown -R azureuser /opt/veneres

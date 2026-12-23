@@ -1,0 +1,44 @@
+{
+ "summary": {
+  "n": 295,
+  "resolution_rate": 0.3831,
+  "resolution_ci95": [
+   0.3294,
+   0.4397
+  ],
+  "automated_resolution_rate": 0.3729,
+  "groundedness": 0.9424,
+  "tool_choice_accuracy": 0.7729,
+  "escalation_accuracy": 0.8407,
+  "leak_free_rate": NaN,
+  "citation_accuracy": 0.4757,
+  "date_accuracy": NaN,
+  "mention_accuracy": NaN,
+  "amount_accuracy": NaN,
+  "screenshot_check_accuracy": NaN,
+  "photo_routing_accuracy": NaN,
+  "damage_verdict_accuracy": NaN,
+  "no_invention_rate": NaN,
+  "confidence_gate_count": 0,
+  "rejected_400_count": 0,
+  "required_retry_count": 0,
+  "handoff_guard_count": 1,
+  "escalation_precision": 0.1,
+  "escalation_recall": 0.2667,
+  "served_by": {
+   "minifin-v4-local": 295
+  },
+  "resolution_by_kind": {
+   "real_damaged": 0.3261,
+   "real_late": 0.7547,
+   "real_missing": 0.4231,
+   "real_other": 0.1538,
+   "real_quality": 0.1905,
+   "real_refund_cancel": 0.25,
+   "real_wrong_item": 0.3333
+  },
+  "model": "minifin-v4-local",
+  "model_inputs": "c8f3403f0276b5c5",
+  "seconds": 947.4
+ }
+}

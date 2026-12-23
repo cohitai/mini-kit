@@ -1,0 +1,122 @@
+# Hybrid: vLLM on the 4090 (over Tailscale) is primary, FALLBACK_MODEL (OpenRouter or Bedrock)
+# takes over when it fails.
+model_list:
+  - model_name: minifin
+    litellm_params:
+      model: openai/minifin-vlm
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  # The same vLLM with NO fallback: evals use it (scripts/run_eval.py), so a vLLM failure is a
+  # failure and never a silent cloud answer (the 8-9 Dec evals were the fallback, not the 8B).
+  - model_name: minifin-local
+    litellm_params:
+      model: openai/minifin-vlm
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  # Model picker (app/versions.py): one route per version, served by vLLM as a LoRA adapter of
+  # the same name (make gpu-lora). `-local` has no fallback, for evals (make eval V=v6).
+  - model_name: minifin-base
+    litellm_params:
+      model: openai/base
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-base-local
+    litellm_params:
+      model: openai/base
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-v4
+    litellm_params:
+      model: openai/v4
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-v4-local
+    litellm_params:
+      model: openai/v4
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-v5
+    litellm_params:
+      model: openai/v5
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-v5-local
+    litellm_params:
+      model: openai/v5
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-v6
+    litellm_params:
+      model: openai/v6
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-v6-local
+    litellm_params:
+      model: openai/v6
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-v7
+    litellm_params:
+      model: openai/v7
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-v7-local
+    litellm_params:
+      model: openai/v7
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-v8
+    litellm_params:
+      model: openai/v8
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-v8-local
+    litellm_params:
+      model: openai/v8
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-exp
+    litellm_params:
+      model: openai/exp
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 60
+  - model_name: minifin-exp-local
+    litellm_params:
+      model: openai/exp
+      api_base: os.environ/GPU_API_BASE
+      api_key: os.environ/GPU_API_KEY
+      timeout: 120
+  - model_name: minifin-fallback
+    litellm_params:
+      model: os.environ/FALLBACK_MODEL
+
+router_settings:
+  fallbacks:
+    - {"minifin": ["minifin-fallback"]}
+    - {"minifin-base": ["minifin-fallback"]}
+    - {"minifin-v4": ["minifin-fallback"]}
+    - {"minifin-v5": ["minifin-fallback"]}
+    - {"minifin-v6": ["minifin-fallback"]}
+    - {"minifin-v7": ["minifin-fallback"]}
+    - {"minifin-v8": ["minifin-fallback"]}
+  allowed_fails: 2
+  cooldown_time: 30
+  num_retries: 1
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

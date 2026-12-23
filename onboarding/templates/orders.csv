@@ -1,0 +1,4 @@
+order_id,customer_id,status,ordered_at,paid_at,shipped_at,delivered_at,estimated_delivery,postcode,city,region,country
+MS-260001,C-501,delivered,2026-11-02 10:14,2026-11-02 10:15,2026-11-03,2026-11-05,2026-11-06,SW1A 1AA,London,England,GB
+MS-260002,C-502,shipped,2026-11-20 18:40,2026-11-20 18:41,2026-11-21,,2026-11-25,M1 1AE,Manchester,England,GB
+MS-260003,C-501,canceled,2026-11-22 09:03,,,,2026-11-27,SW1A 1AA,London,England,GB
